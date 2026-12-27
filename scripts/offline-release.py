@@ -15,7 +15,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 TOP = "积木工厂"
-FOLDERS = ("web", "vendor", "scripts", "data", "docs", "samples", "output", "outputs")
+FOLDERS = ("web", "vendor", "scripts", "data", "docs", "samples", "output", "outputs", "海风生日街", "publish")
 PAGES = ("开始游玩.html", "street.html", "index.html", "照片工坊.html",
          "实物试拼记录台.html", "组合实验室.html")
 COMMANDS = ("启动共建.command", "体验双端沙盘.command", "安装本机AI.command")
@@ -31,7 +31,7 @@ def require(ok, message):
 
 
 def collect():
-    paths = {ROOT / name for name in (*PAGES, *COMMANDS, "README.md")}
+    paths = {ROOT / name for name in (*PAGES, *COMMANDS, "README.md", "AGENTS.md")}
     for d in FOLDERS:
         require((ROOT / d).is_dir() and not (ROOT / d).is_symlink(), "源目录缺失或为链接 " + d)
         for base, dirs, files in os.walk(ROOT / d, followlinks=False):

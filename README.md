@@ -1,4 +1,10 @@
-# 积木工厂 · 我的第一条街
+# 一块世界 · OneBlock
+
+把我们一起搭的世界，带一块回家。
+
+[公开试玩](https://qiuyiwu1989-star.github.io/oneblock/)　·　[共创纪要](docs/共创纪要.md)　·　[Agent Bus](AGENTS.md)　·　[网站与部署](publish/README.md)　·　[生日街样例](海风生日街/先读我.md)
+
+## 我的第一条街
 
 [开始游玩](开始游玩.html)　·　[双人试玩册 PDF](samples/双人试玩/乘风去寄信.pdf)　·　[直接进街](street.html)　·　[一起造城](street.html?play=city)　·　[查零件](index.html#library)　·　[从样品到首单](docs/从样品到首单.md)
 
