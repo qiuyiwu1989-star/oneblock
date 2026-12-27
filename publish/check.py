@@ -18,5 +18,5 @@ for f in root.rglob('*'):
     assert f.suffix not in ('.key','.sqlite','.sqlite3','.log','.pem','.command','.py','.cjs','.gguf')
 for row in json.loads((root/'agent.json').read_text())['documents']:
     assert (root/row['url']).is_file() and (root/row['source']).is_file()
-assert not errors,sorted(errors)[:10]
+assert not errors,sorted(errors)[:50]
 print('Public links, Agent index and file boundaries OK')

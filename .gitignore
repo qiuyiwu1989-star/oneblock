@@ -15,3 +15,4 @@ tmp/
 !data/bricks.sqlite
 *.sock
 /dist/
+/部署一块世界.command

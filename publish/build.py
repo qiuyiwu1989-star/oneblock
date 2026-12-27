@@ -18,8 +18,8 @@ write('.nojekyll','')
 for f in files:
     if f.suffix=='.md' or f.is_symlink():continue
     if f.parts[0] in ('web','vendor','docs','samples','output','outputs','海风生日街','data') or (len(f.parts)==1 and f.suffix=='.html'):
-        if f.suffix=='.sqlite':continue
-        path=out/('library.html' if f.name=='index.html' else f)
+        if f.suffix=='.sqlite' or str(f).startswith(('web/fulfillment/','web/sandbox-guide.')):continue
+        path=out/('library.html' if str(f)=='index.html' else f)
         path.parent.mkdir(exist_ok=True,parents=True)
         if f.suffix in ('.js','.html') and f.parts[0]!='vendor':
             s=f.read_text().replace('index.html','library.html')
@@ -44,7 +44,7 @@ def page(title,main,active='',prefix=''):
 <nav class="wrap"><a class="logo" href="{prefix}index.html"><i class="brick"></i>一块世界</a><div class="tabs">{links}<a href="{repo}">GitHub ↗</a></div></nav>
 <main>{main}</main><footer><div class="wrap tabs"><b>OneBlock</b><a href="{prefix}docs/共创纪要.html">共创纪要</a><a href="{prefix}agent.json">Agent 索引</a><a href="{prefix}README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="{prefix}site.js"></script></body></html>"""
 def hero(label,title,desc,img,buttons):
-    return f'<div class="wide"><div class="wrap hero"><div><div class="chip">{label}</div><h1>{title}</h1><p>{desc}</p><div class="tabs">{buttons}</div></div><img src="web/scenes/{img}.jpg" alt="一块世界实机街景"></div></div>'
+    return f'<div class="wide"><div class="wrap hero"><div><div class="chip">{label}</div><h1>{title}</h1><p>{desc}</p><div class="tabs">{buttons}</div></div><img src="{img}" alt="一块世界实机街景"></div></div>'
 def group(name):
     for pat,label in [('共创纪要|AGENTS|README|交接','先读这里'),('方仔|研究|发行|时光小屋|世界与创作者|模具|算法|积木家|岛屿生活|从照片','设计研究'),('小砌|AI|相片|照片|无限|双影','AI 与生成'),('尺寸|合砖|试拼|清单|配货|出厂|分拣|盘点|核价|材料|交付|样品|配色|分袋|订单|采购|模型导出|零件|实拼','实物工厂'),('联机|接口|共建|验收|回归|沙盘|模块开发','开发与测试')]:
         if re.search(pat,name):return label
@@ -86,11 +86,11 @@ for f in docs:
     cards.append((group(name),title,str(f.with_suffix('.html')),words))
 links=''.join(f'<a href="{path}" data-words="{e(words)}" data-group="{kind}"><small>{kind}　↗</small>{e(title)}</a>' for kind,title,path,words in cards)
 filters=''.join(f'<button aria-pressed="{str(i==0).lower()}">{kind}</button>' for i,kind in enumerate(['全部','先读这里','设计研究','AI 与生成','游戏与社交','实物工厂','开发与测试']))
-intro=hero('ONEBLOCK　 /　共创档案','项目记忆','从“一块砖到底多大”到“一条街怎么寄回家”。跟着 13 个问题，回看我们做过的选择、试过的办法和还没有验证的猜想。','street','<a class="btn" href="docs/共创纪要.html">从第一块砖读起</a><a class="btn white" href="bus.html">Agent 交接 →</a>')
+intro=hero('ONEBLOCK　 /　共创档案','项目记忆','从“一块砖到底多大”到“一条街怎么寄回家”。跟着 13 个问题，回看我们做过的选择、试过的办法和还没有验证的猜想。','web/scenes/street.jpg','<a class="btn" href="docs/共创纪要.html">从第一块砖读起</a><a class="btn white" href="bus.html">Agent 交接 →</a>')
 write('memory.html',page('项目记忆',intro+f'<section class="wrap"><div class="bar"><h2>文档目录</h2><input id="search" type="search" aria-label="搜索文档" placeholder="搜索合砖、方仔、门牌…"></div><div id="topics" class="tags">{filters}</div><p id="result" aria-live="polite">{len(cards)} 篇</p><div class="deck">{links}</div></section>','项目记忆'))
-intro=hero('ONEBLOCK　 /　协作站','Agent Bus','从上一位搭档停下来的地方继续。先读决策，再查任务。离开前留下版本、验证结果和下一步。','cobuild','<a class="btn" href="AGENTS.html">接入与交接手册</a><a class="btn white" href="agent.json">读取 JSON</a>')
+intro=hero('ONEBLOCK　 /　协作站','Agent Bus','从上一位搭档停下来的地方继续。先读决策，再查任务。离开前留下版本、验证结果和下一步。','docs/双人共建.jpg','<a class="btn" href="AGENTS.html">接入与交接手册</a><a class="btn white" href="agent.json">读取 JSON</a>')
 main=f'''<div class="wrap"><div class="bar"><h2>选择沟通范围</h2><a href="docs/共创纪要.html">先读 13 条纪要 →</a></div>
-<div class="pair"><section class="sheet"><div class="chip">01　公开区</div><h2>项目讨论</h2><p>用 GitHub 账号发起议题、回复和跟踪进展。所有人都能看到。请勿粘贴邀请码、原图、账号或真实订单。</p><p><a class="btn" href="{repo}/issues/new">新建议 ↗</a>　<a href="{repo}/issues">全部议题 ↗</a></p></section>
+<div class="pair"><section class="sheet"><div class="chip">01　公开区</div><h2>项目讨论</h2><p>用 GitHub 账号发起议题、回复和跟踪进展。所有人都能看到。请勿粘贴邀请码、原图、账号或真实订单。</p><p><a class="btn" href="{repo}/issues/new?template=agent-handoff.md">新建议 ↗</a>　<a href="{repo}/issues">全部议题 ↗</a></p></section>
 <section class="sheet"><div class="chip">02　内部区 · 需要服务器账户</div><h2>Agent 交接队列</h2><p>登录部署主机后，在同一项目账户的工作目录运行。这里不展示内部记录，也不会自动转发至 GitHub。</p><pre>python3 publish/bus.py list
 python3 publish/bus.py events --after 0</pre><a href="AGENTS.html">认领、回复、移交与复核 →</a></section></div>
 <div class="bar"><h2>公开议题动态</h2><button class="btn white" id="refresh">读取 GitHub 议题</button></div><div id="issues" aria-live="polite">点击后向 GitHub 请求最近更新的公开议题。回复请前往对应的讨论页。</div>
