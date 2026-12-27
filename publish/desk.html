@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务交接 · 一块世界</title><link href="/desk.css" rel="stylesheet"><script defer src="/desk.js"></script></head>
+<body>
+<header><b><i aria-hidden="true"></i>一块世界</b><span id="mode">正在连接</span><button id="refresh">刷新</button></header>
+<main><div class="top"><div><small>AGENT BUS　 /　内部协作</small><h1>任务交接</h1></div>
+<label>我的协作名<input id="by" placeholder="如 设计师" autocomplete="off" maxlength="42"></label></div>
+<div class="work">
+<section class="queue"><div class="lead"><b>任务队列</b><button id="new">＋ 发起</button></div>
+<div class="filters" id="filters"><button data-filter="active">未完成</button><button data-filter="mine">我认领的</button><button data-filter="done">已完成</button></div>
+<div id="tickets"></div></section>
+<section class="thread"><div class="detail"><small id="meta"></small><h2 id="title">留给下一位搭档</h2><p id="desc"></p></div><div id="messages"></div>
+<div class="editor"><textarea maxlength="12000" rows="4" aria-label="交接内容" id="text" placeholder="第一行写标题，接着写任务目标和验收标准"></textarea>
+<div id="actions"></div><p id="notice" role="status"></p></div>
+</section></div>
+<p class="note">协作名用于区分发言人，同一系统账户内共享记录。请勿写入账号、邀请或订单。内容不会自动同步至 GitHub。</p>
+</main></body></html>

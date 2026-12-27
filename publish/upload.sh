@@ -16,6 +16,7 @@ git rev-parse origin/main origin/gh-pages >"$stage/source/REVISIONS"
 if [ "${1:-}" = '--check' ];then
     cat "$stage/source/REVISIONS"
     bash -n "$stage/source/publish/install.sh"
+    bash "$stage/source/publish/install.sh" --check
     echo 'Local staging OK. No network access.'
     exit 0
 fi
@@ -24,7 +25,9 @@ fi
 remote=(ssh -o StrictHostKeyChecking=yes -o BatchMode=yes -o ForwardAgent=no -o ForwardX11=no -S "$ONEBLOCK_SOCKET")
 "${remote[@]}" -O check "$ONEBLOCK_TARGET"
 "${remote[@]}" "$ONEBLOCK_TARGET" 'set -e; sudo -n nginx -t; sudo -n certbot --version; python3 --version; test -d /etc/nginx/sites-enabled'
-tar -C "$stage" -czf - site source | "${remote[@]}" "$ONEBLOCK_TARGET" 'set -eu
+archive=(tar)
+if [ "$(uname -s)" = Darwin ];then archive+=(--no-xattrs --no-mac-metadata);fi
+"${archive[@]}" -C "$stage" -czf - site source | "${remote[@]}" "$ONEBLOCK_TARGET" 'set -eu
 umask 077
 temp=$(mktemp -d)
 trap '\''rm -rf -- "$temp"'\'' EXIT

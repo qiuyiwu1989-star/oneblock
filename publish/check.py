@@ -16,6 +16,7 @@ for f in root.rglob('*.html'):
     c=Check();c.path=f;c.feed(f.read_text())
 for f in root.rglob('*'):
     assert f.suffix not in ('.key','.sqlite','.sqlite3','.log','.pem','.command','.py','.cjs','.gguf')
+assert not any((root/'publish'/name).exists() for name in ('desk.html','desk.css','desk.js','bus.py','desk.py'))
 for row in json.loads((root/'agent.json').read_text())['documents']:
     assert (root/row['url']).is_file() and (root/row['source']).is_file()
 assert not errors,sorted(errors)[:50]

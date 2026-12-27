@@ -1,10 +1,13 @@
 #!/bin/bash
 # Run on the target Ubuntu server as the project SSH account, never from the web root.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 domain=oneblock.chaoneng.net
-test -f site/agent.json && test -f site/index.html && test -f source/AGENTS.md || exit 2
+for f in site/agent.json site/index.html source/AGENTS.md source/publish/bus.py; do
+    test -f "$f" || { echo "Missing staged file: $f" >&2; exit 2; }
+done
 python3 source/publish/test_bus.py
+if [ "${1:-}" = "--check" ];then echo 'Installer layout verified'; exit 0;fi
 sudo -n true
 sudo -n bash -se -- "$PWD" "$domain" <<'REMOTE'
 set -euo pipefail
@@ -107,6 +110,10 @@ reload
 for path in index.html memory.html bus.html agent.json street.html web/street-api.js;do
     curl --noproxy '*' --resolve "$host:443:127.0.0.1" --retry 3 --retry-all-errors --max-time 15 -fsS "https://$host/$path" | cmp - "$web/current/$path"
 done
+hook=/etc/letsencrypt/renewal-hooks/deploy/66-oneblock-nginx
+if [ ! -e "$hook" ] && [ ! -L "$hook" ];then
+    install -m 0755 "$src/source/publish/renew-oneblock.sh" "$hook"
+fi
 trap - ERR
 printf 'Installed %s on %s\n' "$id" "$host"
 REMOTE

@@ -18,7 +18,7 @@ TOP = "积木工厂"
 FOLDERS = ("web", "vendor", "scripts", "data", "docs", "samples", "output", "outputs", "海风生日街", "publish")
 PAGES = ("开始游玩.html", "street.html", "index.html", "照片工坊.html",
          "实物试拼记录台.html", "组合实验室.html")
-COMMANDS = ("启动共建.command", "体验双端沙盘.command", "安装本机AI.command")
+COMMANDS = ("打开交接台.command", "启动共建.command", "体验双端沙盘.command", "安装本机AI.command")
 SKIP = {"__pycache__", "node_modules", "orders", "rooms", "fulfillment-progress",
         "market-snapshots", "post", "cobuild", "relay", "exhibitions", "retail",
         "towers", "tmp", "dist", "build"}
