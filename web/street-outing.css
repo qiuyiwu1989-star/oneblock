@@ -1,0 +1,61 @@
+#mission.outBusy{display:none!important}
+#outingLive{position:absolute;top:calc(78px + var(--p));left:var(--p);box-shadow:var(--shadow);background:#ffe191;color:#563913;font-size:13px;padding:7px 13px;min-height:36px}
+#outingLive.win{background:#1f675f;color:#ffef95}
+#outingLive.newStep{animation:ouSpring .8s cubic-bezier(.32,1.75,.41,1)}
+@keyframes ouSpring{50%{transform:translateY(-4px) scale(1.08)}}
+.indoors #outingLive,.build #outingLive{display:none}
+.ou{color:#22434c}
+.ou p{font-size:13px;line-height:1.65;color:#576c79;margin:12px 0 0}
+.ou small{font-size:12px;line-height:1.4;font-weight:550;color:#546775}
+.ouCast,.ouSmall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ouCast button{gap:6px;justify-content:flex-start;padding:5px 9px;text-align:left;background:#f4f7f5;border:2px solid transparent;min-width:0}
+.ouCast span,.ouHistory span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ouCast img,.ouHistory img{width:61px;height:61px;border-radius:12px;background:#e7eee8}
+.ou [aria-pressed=true]{border-color:#257e71;background:#e1faf1;color:#19574e}
+.ouLine{display:flex;gap:12px;padding:14px 18px;background:linear-gradient(126deg,#fff3d1,#fff9eb);border-radius:18px;margin:10px 0 15px;align-items:center}
+.ouLine b{font-size:13px;color:#a34b27}.ouLine p{font-size:16px;font-weight:650;margin:4px 0;color:#4f361d}
+.ouLine img{width:81px;height:81px;object-fit:contain;background:#ffda7b;border-radius:50%}
+.ou label{display:block;font-size:13px;font-weight:700}
+.ou input,.ou select{margin:7px 0 0;width:100%;padding:11px 12px;border:1px solid #c7d9d8;background:#f7faf9;border-radius:12px;font-size:15px;color:#254450}
+.ouHints{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 16px}
+.ouSmall button{background:#e7f3f1;color:#205c55;font-size:13px;min-width:0;padding:10px 7px}
+.ouRoute{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.ouChoice{display:grid;gap:13px;min-width:0}
+.ouChoice select{margin-bottom:5px}
+.ouChoice small{display:block}
+.ouPrize{display:flex;flex-direction:column;align-items:center;border-radius:18px;background:#e6f1f2;padding:8px 10px 14px;gap:5px}
+.ouPrize img{width:100%;max-height:202px;object-fit:contain}
+.ouPrize b{font-size:13px}
+.ouGoals,.ouHistory{display:grid;gap:10px}
+.ouGoals button,.ouHistory button{display:flex;gap:14px;text-align:left;justify-content:flex-start;width:100%;padding:15px;min-width:0}
+.ouGoals button>svg:last-child,.ouHistory button>svg:last-child{margin-left:auto}
+.ouGoals button>div{display:flex;flex-direction:column;gap:5px}
+.ouGoals .done{background:#ddf3e8;color:#175b43}
+#ouViewer{height:310px;overflow:hidden;background:radial-gradient(ellipse at 48% 66%,#fff6d9,#fbebcd);border-radius:17px}
+#ouViewer canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.ouFrame h2{font-size:23px;line-height:1.3;margin:5px 0 9px}
+.ouThemes{display:grid;grid-template-columns:1fr 1fr;margin-top:13px;gap:8px}
+.ouThemes button{font-size:13px;border:2px solid transparent}
+@media(max-width:620px){
+ #outingLive{top:68px;min-height:30px;font-size:11px;padding:4px 9px;border-radius:10px}
+ .ouCast button{flex-direction:column;font-size:14px;gap:4px;padding:7px 4px}
+ .ouCast img{width:54px;height:54px}
+ .ouCast span{text-align:center;gap:1px}.ouCast small{font-size:10px}
+ .ouLine{padding:11px 12px;gap:9px}
+ .ouLine img{width:61px;height:61px}
+ .ouLine p{font-size:14px}
+ .ouSmall button,.ouHints button{padding:9px 6px;gap:4px;font-size:12px}
+ .ouHints button{min-height:31px}
+ .ouSmall button svg{display:none}
+ .ouRoute{grid-template-columns:minmax(0,1fr)}
+ .ouPrize{display:flex;flex-direction:row;justify-content:center;padding:8px 10px}
+ .ouPrize img{max-width:46%;height:124px}
+ .ouChoice select{padding:9px}
+ .ouChoice small{font-size:12px}
+ .ouGoals button{padding:11px;gap:9px}
+ .ouPanel .foot button{font-size:12px;padding:10px 5px;gap:4px}
+ .ouPanel .foot svg{width:15px}
+ #ouViewer{height:clamp(202px,31svh,271px)}
+}
+@media(max-height:490px){#outingLive{top:calc(var(--p) + 72px)}}
+@media(prefers-reduced-motion:reduce){#outingLive.newStep{animation:none}}

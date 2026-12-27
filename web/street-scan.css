@@ -1,0 +1,115 @@
+/* Tabletop photo review. Keep the frame and action bar local to the street dialog. */
+.sr button.srMini.srPhoto{background:#0e7560;color:#fff}
+.sc,.scFoot{--sea:#087456;--pool:#e0f5ee;--ink:#193b51;--grey:#506c7d;--line:#dde9ef;--frost:#eff5f9;--signal:#8b4f11;font-variant-numeric:tabular-nums}
+.sc,.scCard,.sc #scDetails{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;color:var(--ink)}
+.sc p{margin:0;color:var(--grey);font-size:13px;line-height:1.65}
+.sc small,.sc b,.sc strong{display:block}
+.sc label{font-size:12px;font-weight:650;color:var(--grey);line-height:1.4;min-width:0}
+.sc input,.sc select{padding:8px 10px;width:100%;min-width:0;font-size:14px;color:var(--ink);border:1px solid #cddee7;border-radius:10px;background:white;letter-spacing:0}
+.sc input[type=range]{border:none;padding:0;accent-color:var(--sea);min-height:30px;cursor:pointer}
+.sc select{cursor:pointer}
+.sc button,.scFoot button{box-shadow:none}
+.sc button.primary,.scFoot button.primary{background:var(--sea);color:white}
+.sc button:disabled,.scFoot button:disabled{opacity:.48;cursor:default}
+.scWelcome,.scSummary{background:linear-gradient(110deg,#124354,#0c695e);border-radius:20px;color:white;padding:21px;display:grid;align-items:center;gap:16px;grid-template-columns:1fr 44%;overflow:hidden}
+.scWelcome span{font-size:12px;font-weight:600;color:#c3f3da}
+.scWelcome h3{font-size:23px;line-height:1.3;margin:6px 0;color:white}
+.scWelcome p,.scSummary small{color:#d0f5e8}
+#scTray{display:block;width:100%;transform:rotate(4deg);border-radius:13px;box-shadow:0 8px 0 #adc7c7,0 18px 20px #001f2544}
+.scStart,.scGrid,.scTips,.scFamilies,.scColors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8px}
+.scTips,.scFamilies{grid-template-columns:repeat(3,minmax(0,1fr))}
+.scTips{align-items:stretch}
+.scTips>div,.scPractice,.scCard{background:var(--frost);padding:13px;border-radius:14px}
+.scTips b{font-size:14px;margin-bottom:5px}
+.scTips p{font-size:12px}
+.scPractice,.scBar,.scBetween,.scTools,.scNav,.scFoot>div,.scEntry{display:flex;align-items:center;gap:8px}
+.scPractice,.scBetween,.scBar,.scFoot>div{justify-content:space-between}
+.scPractice{background:#fff3dd}
+.scPractice>div,.scBar>div,.scEntry>div:nth-child(2){flex:1;min-width:0}
+.sc button.scTiny,.sc button.scFamily,.sc button.scChoice{font-size:13px;min-height:35px;padding:7px 12px;border-radius:10px;background:#edf4f9;color:#284e64;gap:5px}
+.scPractice button.scTiny,.scCard button.scTiny,.scCard button.scFamily,.scCard button.scChoice{background:white}
+.sc button[aria-pressed=true]{color:var(--sea);outline:2px solid #18a784;outline-offset:-2px;background:#e2f9f1}
+.sc button.scTiny svg{width:16px;height:16px}
+.scBoard{background:radial-gradient(#8199a543 1px,transparent 1.5px) 0 0/11px 11px,#183239;display:grid;place-items:center;border-radius:14px;overflow:hidden}
+#scImage{display:block;width:100%;min-width:0;touch-action:none;user-select:none;cursor:crosshair}
+#scImage.scMode-inspect{cursor:pointer;touch-action:pan-y}
+#scImage.scMode-edit{cursor:move}
+.scTools{flex-wrap:wrap;gap:6px}
+.scTools button{flex:auto}
+.scCard{gap:9px}
+.scBetween>b,.scBar b{font-size:16px}
+.scBar button{flex:none}
+.scMeasured,.scIdentity{display:grid;align-items:center;gap:10px;grid-template-columns:110px 1fr 34%}
+.scMeasured #scCrop{border-radius:10px;width:100%;display:block;background:white}
+.scMeasured b{font-size:15px}
+.scMeasured small{margin-top:3px}
+.scColors{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(85px,1.1fr)}
+.scColors i{width:14px;height:14px;border:1px solid #13243235;flex:none;border-radius:50%}
+.scIdentity{grid-template-columns:76px minmax(0,1fr)}
+.scHelp{font-size:13px;color:var(--signal)}
+.scPiece{background:white;border-radius:12px;width:100%;display:grid;place-items:center;height:55px}
+.scPiece svg{width:72%;height:43px}
+.scPiece svg:not(.brick){width:25px}
+.scCard .scWarn,.sc p.scWarn{padding:8px 10px;background:#fff0d2;color:var(--signal);border-radius:9px;font-size:12px}
+.scCard #scScale{font-size:13px;color:var(--sea)}
+.scCard #scGap{display:inline}
+.sc .scEdit label{display:grid;grid-template-columns:70px minmax(0,1fr) 40px;gap:8px;align-items:center}
+.sc summary{font-size:13px;color:var(--grey)}
+.scSummary{grid-template-columns:1fr;gap:3px;padding:17px}
+.scSummary strong{font-size:22px}
+.scEntry{border-bottom:1px solid var(--line);padding-bottom:9px}
+.scEntry .scPiece{background:var(--frost);width:74px}
+.scEntry>div:last-child{text-align:right}
+.sc label.scAgree{display:flex;align-items:flex-start;background:var(--pool);color:var(--sea);padding:12px;gap:12px;border-radius:12px;cursor:pointer;font-size:14px;line-height:1.5}
+.sc .scAgree input{flex:none;accent-color:var(--sea);width:20px;height:20px;margin:0}
+.scFoot{width:100%}
+.scFoot>div>button{flex:auto}
+.scFoot p{padding:8px 12px;margin:0 0 6px;background:#fff3d9;color:#814909;border-radius:11px;font-size:13px;line-height:1.55}
+@media(max-width:580px){
+ .sc,.scCard,.sc #scDetails{gap:8px}
+ .sc p,.sc small{font-size:12px}
+ .scWelcome{padding:16px 13px;gap:10px;grid-template-columns:minmax(0,1fr) 41%;border-radius:16px}
+ .scWelcome h3{font-size:17px}
+ #scTray{border-radius:8px}
+ .scTips{grid-template-columns:minmax(0,1fr);gap:6px}
+ .scTips>div{padding:10px 12px}
+ .scTips b{font-size:13px;margin-bottom:2px}
+ .sc button.scTiny,.sc button.scFamily,.sc button.scChoice{padding:6px 9px;font-size:12px;gap:4px}
+ .sc button.scTiny svg{width:14px;height:14px}
+ .scBar button.scTiny svg,.scFoot button svg{display:none}
+ .scBar,.scTools,.scPractice,.scNav,.scColors,.scFamilies,.scFoot>div{gap:5px}
+ .scCard,.scPractice{padding:10px}
+ .scBar b,.scBetween>b{font-size:14px}
+ .scBar small{font-size:11px}
+ .sc select,.sc input{padding:8px 5px;font-size:13px}
+ .scMeasured{grid-template-columns:22% minmax(0,1fr) 34%;gap:7px}
+ .scMeasured b{font-size:13px}
+ .scColors{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(71px,1.2fr)}
+ .sc .scColors button.scChoice{font-size:11px;padding:5px;gap:3px;white-space:normal}
+ .sc .scColors i{width:11px;height:11px}
+ .scIdentity{grid-template-columns:54px minmax(0,1fr)}
+ .scPiece{height:48px}
+ .scPiece svg{height:34px}
+ .scEntry b{font-size:13px}
+ .scEntry>.scPiece{width:56px}
+ .scFoot button{font-size:13px;padding:8px 10px;min-height:41px}
+}
+@media(max-width:355px){
+ .sc button.scTiny,.scFoot button{padding-inline:6px}
+ .sc button.scTiny svg{display:none}
+ .scColors{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .scColors select{grid-column:1/-1}
+ .scMeasured b{font-size:12px}
+}
+@media(min-width:690px){
+ .scCurrent{grid-template-columns:1fr 1fr;align-items:center;gap:7px 14px}
+ .scCurrent .scBetween,.scCurrent .scWarn,.scCurrent>small{grid-column:1/-1}
+ .scCurrent .scMeasured{grid-template-columns:69px minmax(0,1fr) 93px;gap:7px}
+ .scCurrent .scMeasured b{font-size:14px}
+ .scCurrent .scColors{grid-template-columns:repeat(3,minmax(0,1fr)) 75px;gap:5px}
+ .scCurrent .scColors button{font-size:12px;padding:6px 3px;white-space:normal}
+ .scCurrent .scColors i{width:12px;height:12px}
+ .scCurrent select{font-size:13px;padding:8px 5px}
+ .scCurrent .scIdentity{grid-template-columns:55px minmax(0,1fr)}
+ .scCurrent .scIdentity>.scPiece{height:50px}
+}

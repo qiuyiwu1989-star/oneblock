@@ -1,0 +1,23 @@
+{
+  "format": "brick-picking-simulation/v1",
+  "module_id": "0_0",
+  "revision": "6f1172c5",
+  "simulation_only": true,
+  "dispatch_allowed": false,
+  "status": "blocked",
+  "requested_qty": 123,
+  "planned_qty": 0,
+  "shortages": [
+    {
+      "id": "3001",
+      "color": 15,
+      "element_id": "300101",
+      "qty": 2,
+      "available": 1,
+      "missing": 1
+    }
+  ],
+  "unmapped": [],
+  "tasks": [],
+  "plan_id": "SIM-eb7dce82add13c8eedfeb752"
+}

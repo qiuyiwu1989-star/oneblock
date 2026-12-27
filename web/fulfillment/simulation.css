@@ -1,0 +1,72 @@
+.robot-entry{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:12px;background:linear-gradient(125deg,#143842,#185952);color:white;padding:11px 16px;margin-top:17px;text-align:left;border:0}
+.robot-entry:hover:not(:disabled){background:#1a5b52}
+.robot-entry b{font-size:14px}
+.robot-entry small{color:#d0ebe6;font-size:11px;margin-top:1px}
+.robot-entry svg:first-child{width:36px;height:36px;color:#fed278;padding:6px;background:#ffffff14;border-radius:10px}
+.robot-entry svg:last-child{margin-left:auto}
+#robot{width:min(1190px,96vw);max-width:96vw;max-height:95dvh;padding:0;overflow:auto;border-radius:20px;overscroll-behavior:contain}
+#robot::backdrop{background:#0c2232aa}
+.simHead,.simViews,.simNav,.simTime,.simTransport,.simKey,.simTransport label{display:flex;align-items:center;gap:8px}
+.simHead{padding:15px 21px;justify-content:space-between}
+.simHead h2{margin:0 0 3px}
+.simHead h2 .pill{margin-left:6px;vertical-align:2px}
+.simHead button{width:36px;height:36px;padding:6px}
+.simBody{display:grid;grid-template-columns:minmax(0,1fr) 235px;border-block:1px solid var(--line)}
+.simStage{position:relative;min-height:clamp(380px,55vh,565px);overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#eff9f9,#c4d8db)}
+#simCanvas,#simCanvas canvas{position:absolute;inset:0;width:100%;height:100%}
+#simCanvas canvas{display:block;touch-action:none;cursor:grab}
+#simCanvas canvas:active{cursor:grabbing}
+.simViews,.simKey,#sPhase{position:absolute;border-radius:10px;box-shadow:0 2px 9px #1538450c}
+.simViews{top:15px;right:15px;background:#ffffffcf;padding:4px;gap:1px}
+.simViews button{font-size:12px;padding:5px 11px;min-height:30px;background:none;border:0;border-radius:7px}
+.simViews [aria-pressed=true],.simViews [aria-pressed=true]:hover{background:#174e4a;color:white}
+.simKey{bottom:15px;left:15px;padding:6px 10px;font-size:11px;background:#fffe;pointer-events:none}
+.simKey span:before{display:inline-block;content:'';width:9px;height:9px;border-radius:3px;margin-right:4px;background:#0fba9a}
+.simKey span+span:before{background:#f7b72f}
+#sPhase{left:15px;top:15px;color:#dcfff7;background:#122f3fea;font-size:13px;font-weight:680;padding:9px 12px;pointer-events:none}
+.simInfo{align-self:stretch;display:flex;flex-direction:column;gap:16px;padding:20px;overflow-wrap:anywhere}
+.simInfo small{margin:3px 0}
+.simInfo h3{font-size:17px;margin:5px 0;color:#123f47}
+.simInfo b{font-size:14px}
+.simPart,.simBag{border-bottom:1px solid var(--line);padding-bottom:13px}
+.simBag b{font-size:22px}
+.simStats .progress{margin:7px 0 14px}
+#sXYZ{font-size:12px;color:#315058;letter-spacing:0}
+.simNav{margin-top:auto}
+.simNav button{font-size:12px;padding:6px 8px;flex:1}
+.simFoot{padding:15px 21px}
+.simTime{gap:12px;font-size:12px;color:var(--muted)}
+#sSeek{padding:0;border:0;accent-color:#108471;cursor:pointer}
+.simTransport{margin-top:12px}
+.simTransport button{min-width:37px;padding:7px 12px}
+.simTransport button.primary{min-width:96px}
+.simTransport label{margin:0 0 0 8px;font-size:12px;color:var(--muted)}
+.simTransport select{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:white;font:inherit;color:var(--ink)}
+.simTransport small{margin-left:auto}
+.simFoot p{margin:9px 0 0}
+@media(max-width:820px){
+ .simBody{display:block}
+ .simStage{min-height:0;height:clamp(245px,40dvh,390px)}
+ .simInfo{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 14px}
+ .simInfo h3{font-size:14px;margin:3px 0}
+ .simInfo small{font-size:10.5px}
+ .simInfo b{font-size:12px}
+ .simPart,.simBag{padding-bottom:4px}
+ .simBag b{font-size:16px}
+ #sXYZ{font-size:10px}
+ .simStats .progress{margin:3px 0 6px}
+ .simNav{align-self:center;margin:0;gap:5px}
+ .simNav button{padding:5px 3px}
+ .simHead,.simFoot{padding:10px 14px}
+ .simHead h2{font-size:16px}
+ .simHead small,.simFoot p{font-size:11px}
+ .simTransport{gap:5px;flex-wrap:wrap;margin-top:9px}
+ .simTransport label{font-size:0;gap:0;margin:0}
+ .simTransport select{font-size:13px;padding-inline:6px}
+ .simTransport button{padding:6px 9px}
+ .simTransport button.primary{min-width:74px}
+ .simViews{top:9px;right:9px}
+ .simViews button{font-size:11px;padding:4px 9px;min-height:26px}
+ #sPhase{left:9px;top:9px;padding:7px 9px;font-size:12px}
+ .simKey{bottom:8px;left:9px;padding:4px 8px}
+}

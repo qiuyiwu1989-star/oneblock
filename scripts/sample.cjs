@@ -1,0 +1,16 @@
+const fs=require('node:fs'), path=require('node:path'),assert=require('node:assert/strict')
+global.window=global
+for(const file of ['library','model','print'])require('../web/'+file+'.js')
+const P=B.generate(0,0),doc=B.pack(0,0,P)
+const folder=path.resolve(__dirname,'../samples')
+fs.mkdirSync(folder,{recursive:true})
+const emit=(name,body)=>fs.writeFileSync(path.join(folder,name),body)
+const fields=['id','rb_part','color','design_id','element_id','qty']
+emit('松林小屋.json',JSON.stringify(doc,null,2)+'\n')
+emit('松林小屋.ldr',B.ldr(0,0,P))
+emit('备料清单.csv','\uFEFF'+fields+'\r\n'+doc.bom.map(q=>fields.map(k=>q[k]).join(',')).join('\r\n')+'\r\n')
+const cart=new Map()
+for(const item of doc.bom)cart.set(item.element_id,(cart.get(item.element_id)||0)+item.qty)
+emit('Pick-a-Brick.csv','elementId,quantity\r\n'+[...cart].map(a=>a.join(',')).join('\r\n')+'\r\n')
+emit('松林小屋说明书.html',manualHTML(doc))
+console.log(doc.revision,P.length,doc.steps.length,doc.bom.length)

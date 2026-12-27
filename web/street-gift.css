@@ -1,0 +1,65 @@
+.giftMaker{--heart:#963d30;--paper:#fff6ec;--blush:#f5dcc1;--ink:#472827;--muted:#765f52;color:var(--ink)}
+.giftMaker .giftHeading{padding:14px 18px;display:flex;align-items:center;gap:16px;background:linear-gradient(110deg,#fff3e3,#f6dfca);color:var(--heart);border-radius:16px;margin:0 0 14px}
+.giftHeading svg{width:30px;height:30px}
+.giftHeading b{font-size:17px;display:block}
+.giftHeading small{display:block;margin-top:2px}
+.giftOptions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.giftOptions button{flex-direction:column;white-space:normal;background:#f9f4ec;border:1px solid #eadfcd;padding:10px 8px 12px;gap:4px;justify-content:flex-start;color:var(--ink)}
+.giftOptions b,.giftOptions small{display:block}
+.giftOptions b{font-size:14px}
+.giftOptions canvas{margin:0 auto;display:block;width:100%;max-height:134px;object-fit:contain}
+.giftOptions button:first-of-type{background:var(--paper);border-color:#e2ac71;color:var(--heart)}
+.giftOptions button:hover{border-color:var(--heart);filter:none}
+#giftEditor{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.24fr);gap:18px}
+#giftEditor[data-t=ink]{--heart:#254972;--paper:#f8fbfd;--blush:#dae9f6;--ink:#1d344e;--muted:#5d6f84}
+#giftEditor[data-t=mint]{--heart:#166452;--paper:#f1fbf4;--blush:#c7e7d0;--ink:#153d32;--muted:#567264}
+.giftPaper{padding:19px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border:1px solid var(--blush);background:radial-gradient(ellipse at 50% 37%,var(--paper),transparent 68%),var(--blush);border-radius:17px;position:relative}
+.giftPaper:before{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--heart) 28%,transparent);border-radius:12px;pointer-events:none}
+.giftPaper canvas{width:100%;display:block;object-fit:contain;max-height:250px;flex:1}
+.giftCap{display:flex;align-items:center;justify-content:space-between;color:var(--heart);width:100%;padding:0 12px;gap:8px}
+.giftCap b{letter-spacing:.1em}
+.giftCap span{font:12px ui-monospace,monospace}
+.giftLabel{text-align:center;padding:0 10px}
+.giftLabel b{font:700 20px/1.4 "Songti SC",STSong,serif;color:var(--ink);display:block;overflow-wrap:anywhere;margin-bottom:4px}
+.giftForm{display:grid;gap:11px}
+.giftForm input,.giftForm textarea{font:400 14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:block;color:var(--ink);background:#fffcf7;border:1px solid #e7ddce;border-radius:12px;padding:9px 11px;width:100%;margin-top:5px;resize:vertical}
+.giftForm textarea{min-height:86px;max-height:176px;user-select:text}
+.giftNames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.giftCount{display:flex;justify-content:space-between;align-items:center}
+.giftCount button{min-height:26px;padding:3px 0;background:transparent;color:var(--heart);font-size:12px}
+.giftThemes{display:flex;gap:6px}
+.giftThemes button{flex:1;border:1px solid #dfdfda;gap:6px;padding:6px 8px;min-height:36px;background:white;border-radius:10px;font-size:12px}
+.giftThemes button[aria-pressed=true]{background:var(--paper);border-color:var(--heart);color:var(--heart)}
+.giftThemes i{width:13px;height:13px;border-radius:4px;background:#963d30}
+.giftThemes [data-theme=ink] i{background:#254972}
+.giftThemes [data-theme=mint] i{background:#166452}
+.giftPrivacy{padding:12px 14px;margin:16px 0 0;background:#faf5ed;color:#6c5546;font-size:12px;border-radius:12px}
+#giftFeedback:not(:empty){font-size:13px;margin-top:11px;padding:9px 10px;border-radius:11px;scroll-margin-bottom:84px}
+#giftFeedback.ok{color:#145749;background:#e3f5ed}
+#giftFeedback.bad{color:#902f22;background:#fff0db}
+button.giftPrimary{color:#fff;background:#963d30}
+@media(max-width:590px){
+ .giftOptions{grid-template-columns:repeat(2,1fr);gap:7px}
+ .giftMaker .giftHeading{padding:12px;gap:9px}
+ .giftHeading b{font-size:15px}
+ .giftOptions button{padding:7px 5px 11px}
+ .giftOptions b{font-size:13px}
+ #giftEditor{display:block}
+ .giftPaper{display:grid;grid-template-columns:minmax(0,1fr) 1.18fr;grid-template-rows:auto auto;gap:8px;padding:18px 15px;margin-bottom:13px}
+ .giftPaper canvas{grid-area:1 / 1 / 3 / 2;max-height:112px}
+ .giftCap{padding:0;flex-wrap:wrap;align-self:end;justify-content:center;font-size:12px;gap:5px}
+ .giftCap span{font-size:10px}
+ .giftLabel{align-self:start;padding:0}
+ .giftLabel b{font-size:17px}
+ .giftLabel small{font-size:11px}
+ .giftNames{gap:8px}
+ .giftForm input,.giftForm textarea{font-size:16px;padding:8px}
+ #giftBack,#giftTry,#giftDownload,#giftSample{padding:9px;font-size:13px;gap:5px}
+ .giftThemes button{padding:6px 3px;gap:4px}
+ .giftForm{gap:8px}
+}
+@media(max-width:365px){
+ #giftDownload svg{display:none}
+ .giftForm input{font-size:14px}
+ .giftHeading svg{display:none}
+}

@@ -1,0 +1,80 @@
+#pop.ptDialog{width:min(964px,95vw);max-width:none;max-height:94dvh;border-radius:29px;padding:0;background:#f7f7eb;color:#183646}
+.ptDialog>.head{background:#f7f7eb;padding:19px 25px 13px}
+.ptDialog>.body{padding:0 24px 22px;overflow:visible}
+.ptTabs,.ptPaint,.ptControls,.ptPoints,.ptTake,.ptDest,.ptGoal,#ptBar{display:flex;align-items:center;gap:8px}
+.ptTabs{position:absolute;top:16px;right:80px;gap:4px}
+.ptPanel button{font-size:14px;font-weight:700;min-height:38px;padding:8px 13px;background:#e5ece5;border:1px solid transparent;white-space:nowrap}
+.ptPanel svg{width:17px;height:17px}.ptPanel button:hover{border-color:#bfcfca}
+.ptTabs button[aria-pressed=true],.ptPanel button.ptGo{background:#126761;color:white}
+.ptMain{display:grid;grid-template-columns:1.07fr 1fr;align-items:stretch;gap:24px}
+.ptLeft{display:grid;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;gap:12px;min-width:0;min-height:405px;padding:21px 12px;border-radius:23px;background:radial-gradient(circle,#ffffff15 0 2px,transparent 2.5px) 0 0 / 18px 18px,linear-gradient(145deg,#193f58,#117375);color:white}
+.ptCaption{font-size:14px;font-weight:770;letter-spacing:.08em}
+#ptSurface{width:100%;display:grid;place-items:center;perspective:980px;padding:10px 0 24px}
+.ptBoard{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:min(95%,370px,48vh);aspect-ratio:1;position:relative;gap:1px;background:#32414a;border:4px solid #225b74;border-radius:8px;box-shadow:0 4px #68d3eb,0 7px #2696c1,0 10px #145781,0 28px 26px #0a263e85;transform:rotateX(9deg) rotateZ(-4deg)}
+.ptPanel .ptBrick{position:relative;display:grid;place-items:center;min-height:0;min-width:0;transition:background .2s;box-shadow:inset 0 2px 1px #fff8,inset 1px 0 #fff6,inset 0 -3px 1px #0003,inset -2px 0 #0002;background:linear-gradient(145deg,#fff1,#fff0 60%),var(--d);padding:0;border:0;border-radius:3px}
+.ptPanel button.ptBrick:hover,.ptPanel button.ptBrick:focus-visible{filter:none;outline:3px solid #55f1be;outline-offset:-3px;z-index:2}
+.ptBoard .locked i{width:4px;height:4px;border-radius:50%;background:#bdbfbf;box-shadow:0 0 0 2px #18344055}
+.ptBrick i{background:#ffe282;color:#143847;font-weight:800;font-style:normal;border-radius:100%;width:18px;line-height:18px;font-size:13px}
+.ptPanel .ptSwitch{position:absolute;inset:12.5%;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.ptPanel .ptSwitch button{border:2px solid #54f7be;background:none;min-width:0;min-height:0;padding:0;box-shadow:0 0 0 1px #172c41;opacity:1;position:relative;border-radius:8px}
+.ptPanel .ptSwitch button.unlit{background:#061b3263;border-color:#182e46}
+.ptPanel .ptSwitch button.unlit:after{content:"";display:block;width:9px;height:9px;border-radius:50%;background:#ffe983;box-shadow:0 0 0 3px #072039db}
+.ptPanel .ptSwitch button:hover,.ptPanel .ptSwitch button.ptHint{border:4px solid #fff;box-shadow:0 0 22px 4px #ffe853,inset 0 0 12px #ffef63;z-index:2}
+.ptBoard.win{box-shadow:0 6px #39bed2,0 0 53px 3px #a6ffba}
+#ptBar button{color:#1c404d;background:#fdf9e9;padding:6px 11px;border-radius:11px;min-height:40px;font-size:13px}
+#ptBar .ptGo{background:#ffdb52}
+#ptBar .ptPaint{gap:5px}#ptBar .ptPaint button{padding-inline:10px;gap:5px}
+#ptBar button[aria-pressed=true]{background:#ffda53;box-shadow:0 0 0 2px #122939}
+.ptPaint i,.ptPoints i{display:inline-block;width:17px;height:17px;border-radius:5px;vertical-align:middle;background:var(--d);box-shadow:inset 0 0 0 1px #17354835}
+.ptRight{display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0;padding:15px 0}
+.ptPanel h3{font-size:23px;font-weight:820;line-height:1.34}
+.ptPanel p,.ptPanel small{color:#526a70;line-height:1.65;font-size:14px;font-weight:530}
+.ptPanel small{font-size:12px}
+.ptRight h3+p{margin-top:7px}
+.ptPresets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:17px 0 10px}
+.ptPresets button{display:block;border-radius:10px;padding:5px 5px 2px;border:2px solid transparent;background:#efeede;font-size:12px;min-width:0}
+.ptPresets button[aria-pressed=true]{border-color:#008572;background:#c4ede2}
+.ptPresets button span+span{display:block;margin-top:4px}
+.ptTile{display:grid;width:100%;grid-template-columns:repeat(var(--cols),1fr);border-radius:4px;overflow:hidden;aspect-ratio:1;border:1px solid #1c405455}
+.ptTile i{background:var(--d)}
+.ptControls,.ptTake,.ptPoints{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+.ptControls button,.ptTake button{min-width:0;padding:6px 4px}
+.ptRight .ptControls{margin-top:11px}
+.ptPoints{gap:5px;padding:16px 0}.ptPoints span{background:#e9eddf;font-size:13px;font-weight:700;text-align:center;border-radius:10px;padding:6px 1px}
+.ptPoints .next{outline:2px solid #18867b}.ptPoints i{margin-right:5px}
+.ptGoal{gap:14px;margin:0 0 14px}.ptGoal .ptTile{width:106px;flex:none}.ptGoal h3{font-size:21px;margin:4px 0 0}.ptGoal h3+p{margin:4px 0 0}
+#ptFeedback{font-size:13px;padding:10px 13px;border-radius:13px;color:#126760;background:#daf4e7}
+#ptFeedback.warn,.ptFix button{background:#fee1c1;color:#6a3c08}.ptFix{margin-top:12px}
+#ptAddress{background:#fffefa;padding:15px;border-radius:20px;border:1px solid #e2e4d5}
+.ptDest{justify-content:space-between}
+.ptDest small{overflow-wrap:anywhere;font-variant-numeric:tabular-nums;display:block}
+.ptDest h3{font-size:20px;margin-top:2px}
+#ptAddress p{font-size:12px;line-height:1.55}
+.ptTake{margin:13px 0 10px;gap:5px}.ptTake button{font-size:13px;gap:4px;min-height:36px}
+#ptSurface.ptPhoto{padding:0}.ptPhoto canvas{width:auto;height:auto;max-width:100%;max-height:min(50vh,430px);display:block;touch-action:none;border-radius:8px;cursor:crosshair}
+@media(max-width:900px),(max-height:680px){
+ #pop.ptDialog{width:98vw;max-height:98dvh}.ptDialog>.head{padding:12px 18px}.ptDialog>.body{padding:0 14px 14px}
+ .ptTabs{top:12px;right:66px}.ptMain{gap:13px}.ptPanel h3{font-size:19px}
+ .ptLeft{padding:14px 6px;min-height:345px;gap:6px}.ptRight{padding:6px 0;gap:7px}.ptPresets{gap:2px;margin:10px 0}
+ .ptPresets button{padding:3px 3px 2px}.ptControls button,.ptTake button{gap:3px;font-size:12px}.ptPanel p{font-size:13px}
+ #ptAddress{padding:11px}#ptBar button,#ptBar .ptPaint button{padding:5px 7px}
+ .ptPaint i{width:13px;height:13px}.ptPanel svg{width:14px;height:14px}
+}
+@media(max-width:695px){
+ #pop.ptDialog{max-height:100dvh;width:100vw;border-radius:20px}
+ .ptDialog>.head{padding:9px 13px 7px}.ptDialog>.body{padding:0 11px 14px}
+ .ptTabs{position:static;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:9px}.ptTabs button{min-height:35px;padding:5px 4px;gap:5px;font-size:13px}
+ .ptLeft{padding:10px 6px;gap:0;min-height:0;border-radius:18px}
+ .ptCaption{font-size:12px}.ptMain{display:block}.ptRight{padding:12px 3px 1px}
+ #ptSurface{padding:4px 0 20px}#ptSurface.ptPhoto{padding:6px}.ptPhoto canvas{max-height:42dvh}
+ .ptBoard{width:min(82%,33dvh,300px);transform:rotateX(7deg) rotateZ(-2deg);border-width:3px}
+ .ptPanel[data-tab="1"] .ptBoard{transform:none}
+ #ptBar button,#ptBar .ptPaint button{min-height:32px}
+ .ptGoal{margin:0 0 8px}.ptGoal .ptTile{width:75px}
+ .ptPresets{margin:9px 0 7px}.ptPresets button span+span{margin-top:2px;font-size:11px}
+ .ptRight h3+p{margin-top:4px}.ptControls,.ptPoints,.ptTake{gap:4px}
+ #ptFeedback{padding:7px 10px}.ptPanel p{line-height:1.5}
+ .ptPoints{padding:10px 0}.ptTake{margin:10px 0}.ptDest h3{font-size:18px}
+}
+@media(max-width:350px){.ptControls svg,.ptTake svg,.ptTabs svg{display:none}.ptDest small{font-size:11px}.ptDest button{padding-inline:8px;font-size:13px}}
+@media(min-width:696px){.ptDialog>.head{position:static}.ptTabs{z-index:3}}

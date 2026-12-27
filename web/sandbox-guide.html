@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>双端沙盘 · 积木工厂</title>
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="/page.css">
+ <script src="/page.js" defer></script>
+</head>
+<body>
+ <header class="mast">
+  <div class="brand"><svg viewBox="0 0 44 44" width="43" height="43" aria-hidden="true">
+    <rect width="44" height="44" rx="13" fill="#113f40"/>
+    <path d="m7 18 17-9 13 7-17 10Z" fill="#ffd767"/><path d="m7 18 13 8v10L7 28Z" fill="#f19935"/>
+    <path d="m20 26 17-10v10L20 36Z" fill="#ffbe48"/>
+    <path d="M13 14v3a4 2 0 0 0 8 0v-3m1-5v3a4 2 0 0 0 8 0V9" fill="#ec9536"/>
+    <ellipse cx="17" cy="14" rx="4" ry="2" fill="#fff3c0"/><ellipse cx="26" cy="9" rx="4" ry="2" fill="#fff3c0"/>
+   </svg><b>积木工厂</b><span>双端沙盘</span></div>
+   <div id="local"><i></i><span>连接中</span></div>
+ </header>
+ <main>
+  <section class="stage">
+   <div class="hero">
+    <div>
+     <p class="eyebrow">第一笔合单练习</p>
+     <h1>星灯路牌<span>从街角到分袋</span></h1>
+     <p class="intro">用同一浏览器的两个页面，分别扮演买家和商家。<br>模拟拣件要你亲手确认，不会收款或发货。</p>
+     <div class="tags"><b>5 件积木</b><b>5 个步骤袋</b><b id="price">模拟估价 ¥23.89</b></div>
+    </div>
+    <svg id="lamp" viewBox="0 0 410 217" role="img" aria-label="五件积木组成的沙盘示例，红色顶板、黄色灯头、蓝色柱和沙绿底板"></svg>
+   </div>
+   <ol id="path" aria-label="最近一单进度"><li>申请</li><li>核价</li><li>答复</li><li>拣件</li><li>复核</li></ol>
+  </section>
+  <section class="progress">
+   <div class="signal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></div>
+   <div role="status" aria-live="polite"><b id="headline">正在检查两个入口</b><p id="hint">请稍候。</p></div>
+   <button id="refresh">刷新进度</button>
+  </section>
+  <div class="doors">
+   <article id="buyerCard">
+    <div class="role">
+     <div class="symbol"><svg viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 0 1 8 0v4"/></svg></div>
+     <div><small>买家端</small><h2>街区材料篮</h2></div>
+     <em>轮到这里</em>
+    </div>
+    <div class="note"><b>① 选作品</b><p>点「星灯路牌」，再点「核对合单」和「提交待核价单」。保留回执页。</p></div>
+    <div class="note"><b>③ 看报价</b><p>商家出价后点「刷新回执」→「核对报价」。可退回修改，或勾选确认后同意。</p></div>
+    <nav><a id="buy" target="_blank" rel="noopener noreferrer">打开材料篮<span>↗</span></a><a id="receipts" target="_blank" rel="noopener noreferrer">合单记录<span>↗</span></a></nav>
+   </article>
+   <article id="sellerCard">
+    <div class="role">
+     <div class="symbol"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg></div>
+     <div><small>商家端</small><h2>本机配货台</h2></div>
+     <em>轮到这里</em>
+    </div>
+    <div class="note"><b>② 出具报价</b><p>点「最新一单」→「出具报价」。核实单价和数量，填写说明，点「核对差额」。输入单号末四位，勾选后确认出价。</p></div>
+    <div class="note"><b>④ 逐袋拣件</b><p>买家同意后再点「最新一单」。逐袋点「+ 1」并封袋，最后点「整单已核对」。</p></div>
+    <nav><a id="sell" target="_blank" rel="noopener noreferrer">打开最新一单<span>↗</span></a></nav>
+   </article>
+  </div>
+  <details>
+   <summary>换个玩法，试一次缺料退回</summary>
+   <p>为星灯路牌出第一版报价时，把蓝色 2 × 2 砖的可用量填成 1，说明「蓝砖缺一件」。买家会看到缺口，需要退回说明。商家点「重新核价」，把蓝色砖的可用量改回 2，再出一版。买家可以翻阅上一版，再决定是否同意。</p>
+   <p>想试试两款一起配？在材料篮点「继续选作品」，再选「晴空长椅」。本页价格和 5 袋说明只针对一套星灯路牌。最新合单的进度会单独显示。</p>
+  </details>
+  <details>
+   <summary>找回合单或结束沙盘</summary>
+   <p>请在同一台电脑的同一浏览器操作。买家页关闭后，点「合单记录」打开第一条，按单号核对。商家页点「最新一单」可刷新并回到最近提交的合单。进度提示会自动刷新，原页面的回执和队列需要手动刷新。</p>
+   <p>本次使用独立临时目录和三个本机端口。在启动终端按 Control + C 正常退出，会清理沙盘的服务端资料。浏览器本地记录和手动下载的文件仍可能保留。下次运行将创建新沙盘，旧回执无法在新沙盘中查询。</p>
+  </details>
+ </main>
+ <footer><b>仅限本机演练</b><span>临时图纸和模拟库存。不会收款、扣库存、发货或驱动设备。</span></footer>
+</body>
+</html>

@@ -1,0 +1,915 @@
+{
+  "format": "brick-picking-simulation/v1",
+  "module_id": "studio-18482a9f",
+  "revision": "18482a9f",
+  "simulation_only": true,
+  "dispatch_allowed": false,
+  "status": "ready",
+  "requested_qty": 146,
+  "planned_qty": 146,
+  "shortages": [],
+  "unmapped": [],
+  "tasks": [
+    {
+      "id": "3034",
+      "color": 4,
+      "element_id": "303421",
+      "qty": 3,
+      "bin": "DEMO-002",
+      "bags": [
+        {
+          "step": 10,
+          "qty": 2
+        },
+        {
+          "step": 16,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0001"
+    },
+    {
+      "id": "3005",
+      "color": 2,
+      "element_id": "300528",
+      "qty": 11,
+      "bin": "DEMO-003",
+      "bags": [
+        {
+          "step": 4,
+          "qty": 5
+        },
+        {
+          "step": 5,
+          "qty": 1
+        },
+        {
+          "step": 7,
+          "qty": 4
+        },
+        {
+          "step": 10,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0002"
+    },
+    {
+      "id": "3022",
+      "color": 2,
+      "element_id": "302228",
+      "qty": 6,
+      "bin": "DEMO-004",
+      "bags": [
+        {
+          "step": 2,
+          "qty": 5
+        },
+        {
+          "step": 4,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0003"
+    },
+    {
+      "id": "3004",
+      "color": 19,
+      "element_id": "4109995",
+      "qty": 4,
+      "bin": "DEMO-006",
+      "bags": [
+        {
+          "step": 18,
+          "qty": 2
+        },
+        {
+          "step": 21,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0004"
+    },
+    {
+      "id": "3023b",
+      "color": 19,
+      "element_id": "4113917",
+      "qty": 8,
+      "bin": "DEMO-007",
+      "bags": [
+        {
+          "step": 19,
+          "qty": 4
+        },
+        {
+          "step": 20,
+          "qty": 2
+        },
+        {
+          "step": 22,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0005"
+    },
+    {
+      "id": "3022",
+      "color": 27,
+      "element_id": "4203892",
+      "qty": 6,
+      "bin": "DEMO-009",
+      "bags": [
+        {
+          "step": 7,
+          "qty": 1
+        },
+        {
+          "step": 8,
+          "qty": 1
+        },
+        {
+          "step": 10,
+          "qty": 3
+        },
+        {
+          "step": 13,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0006"
+    },
+    {
+      "id": "3622",
+      "color": 70,
+      "element_id": "4211220",
+      "qty": 6,
+      "bin": "DEMO-010",
+      "bags": [
+        {
+          "step": 18,
+          "qty": 2
+        },
+        {
+          "step": 21,
+          "qty": 2
+        },
+        {
+          "step": 23,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0007"
+    },
+    {
+      "id": "3623",
+      "color": 70,
+      "element_id": "4211152",
+      "qty": 6,
+      "bin": "DEMO-011",
+      "bags": [
+        {
+          "step": 19,
+          "qty": 2
+        },
+        {
+          "step": 20,
+          "qty": 2
+        },
+        {
+          "step": 22,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0008"
+    },
+    {
+      "id": "3024",
+      "color": 14,
+      "element_id": "302424",
+      "qty": 3,
+      "bin": "DEMO-014",
+      "bags": [
+        {
+          "step": 9,
+          "qty": 1
+        },
+        {
+          "step": 11,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0009"
+    },
+    {
+      "id": "3795",
+      "color": 70,
+      "element_id": "4211247",
+      "qty": 5,
+      "bin": "DEMO-015",
+      "bags": [
+        {
+          "step": 25,
+          "qty": 5
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0010"
+    },
+    {
+      "id": "2456",
+      "color": 19,
+      "element_id": "4143256",
+      "qty": 4,
+      "bin": "DEMO-018",
+      "bags": [
+        {
+          "step": 18,
+          "qty": 2
+        },
+        {
+          "step": 21,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0011"
+    },
+    {
+      "id": "3007",
+      "color": 70,
+      "element_id": "6096701",
+      "qty": 4,
+      "bin": "DEMO-019",
+      "bags": [
+        {
+          "step": 23,
+          "qty": 1
+        },
+        {
+          "step": 26,
+          "qty": 3
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0012"
+    },
+    {
+      "id": "3010",
+      "color": 2,
+      "element_id": "4112838",
+      "qty": 4,
+      "bin": "DEMO-020",
+      "bags": [
+        {
+          "step": 3,
+          "qty": 4
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0013"
+    },
+    {
+      "id": "3001",
+      "color": 19,
+      "element_id": "4114319",
+      "qty": 1,
+      "bin": "DEMO-027",
+      "bags": [
+        {
+          "step": 23,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0014"
+    },
+    {
+      "id": "3010",
+      "color": 15,
+      "element_id": "301001",
+      "qty": 1,
+      "bin": "DEMO-028",
+      "bags": [
+        {
+          "step": 15,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0015"
+    },
+    {
+      "id": "3024",
+      "color": 4,
+      "element_id": "302421",
+      "qty": 2,
+      "bin": "DEMO-029",
+      "bags": [
+        {
+          "step": 11,
+          "qty": 1
+        },
+        {
+          "step": 14,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0016"
+    },
+    {
+      "id": "3069b",
+      "color": 15,
+      "element_id": "306901",
+      "qty": 2,
+      "bin": "DEMO-030",
+      "bags": [
+        {
+          "step": 6,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0017"
+    },
+    {
+      "id": "2456",
+      "color": 4,
+      "element_id": "245621",
+      "qty": 3,
+      "bin": "DEMO-031",
+      "bags": [
+        {
+          "step": 12,
+          "qty": 2
+        },
+        {
+          "step": 15,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0018"
+    },
+    {
+      "id": "3008",
+      "color": 70,
+      "element_id": "4263776",
+      "qty": 3,
+      "bin": "DEMO-032",
+      "bags": [
+        {
+          "step": 18,
+          "qty": 1
+        },
+        {
+          "step": 21,
+          "qty": 1
+        },
+        {
+          "step": 23,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0019"
+    },
+    {
+      "id": "3020",
+      "color": 70,
+      "element_id": "4211186",
+      "qty": 3,
+      "bin": "DEMO-033",
+      "bags": [
+        {
+          "step": 24,
+          "qty": 1
+        },
+        {
+          "step": 28,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0020"
+    },
+    {
+      "id": "3032",
+      "color": 19,
+      "element_id": "4114001",
+      "qty": 3,
+      "bin": "DEMO-034",
+      "bags": [
+        {
+          "step": 19,
+          "qty": 1
+        },
+        {
+          "step": 20,
+          "qty": 1
+        },
+        {
+          "step": 22,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0021"
+    },
+    {
+      "id": "3034",
+      "color": 19,
+      "element_id": "4113988",
+      "qty": 3,
+      "bin": "DEMO-035",
+      "bags": [
+        {
+          "step": 17,
+          "qty": 3
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0022"
+    },
+    {
+      "id": "3034",
+      "color": 70,
+      "element_id": "4211211",
+      "qty": 3,
+      "bin": "DEMO-036",
+      "bags": [
+        {
+          "step": 27,
+          "qty": 3
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0023"
+    },
+    {
+      "id": "3460",
+      "color": 70,
+      "element_id": "4216945",
+      "qty": 3,
+      "bin": "DEMO-037",
+      "bags": [
+        {
+          "step": 19,
+          "qty": 1
+        },
+        {
+          "step": 20,
+          "qty": 1
+        },
+        {
+          "step": 22,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0024"
+    },
+    {
+      "id": "3024",
+      "color": 15,
+      "element_id": "302401",
+      "qty": 1,
+      "bin": "DEMO-046",
+      "bags": [
+        {
+          "step": 8,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0025"
+    },
+    {
+      "id": "3001",
+      "color": 1,
+      "element_id": "300123",
+      "qty": 2,
+      "bin": "DEMO-047",
+      "bags": [
+        {
+          "step": 6,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0026"
+    },
+    {
+      "id": "3003",
+      "color": 4,
+      "element_id": "300321",
+      "qty": 2,
+      "bin": "DEMO-048",
+      "bags": [
+        {
+          "step": 15,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0027"
+    },
+    {
+      "id": "3003",
+      "color": 19,
+      "element_id": "4114306",
+      "qty": 2,
+      "bin": "DEMO-049",
+      "bags": [
+        {
+          "step": 12,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0028"
+    },
+    {
+      "id": "3005",
+      "color": 0,
+      "element_id": "300526",
+      "qty": 2,
+      "bin": "DEMO-050",
+      "bags": [
+        {
+          "step": 21,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0029"
+    },
+    {
+      "id": "3005",
+      "color": 4,
+      "element_id": "300521",
+      "qty": 2,
+      "bin": "DEMO-051",
+      "bags": [
+        {
+          "step": 15,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0030"
+    },
+    {
+      "id": "3010",
+      "color": 19,
+      "element_id": "4113916",
+      "qty": 2,
+      "bin": "DEMO-052",
+      "bags": [
+        {
+          "step": 21,
+          "qty": 1
+        },
+        {
+          "step": 23,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0031"
+    },
+    {
+      "id": "3020",
+      "color": 15,
+      "element_id": "302001",
+      "qty": 2,
+      "bin": "DEMO-053",
+      "bags": [
+        {
+          "step": 5,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0032"
+    },
+    {
+      "id": "3020",
+      "color": 72,
+      "element_id": "4211065",
+      "qty": 2,
+      "bin": "DEMO-054",
+      "bags": [
+        {
+          "step": 4,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0033"
+    },
+    {
+      "id": "3022",
+      "color": 19,
+      "element_id": "4114084",
+      "qty": 2,
+      "bin": "DEMO-055",
+      "bags": [
+        {
+          "step": 11,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0034"
+    },
+    {
+      "id": "3023b",
+      "color": 4,
+      "element_id": "302321",
+      "qty": 2,
+      "bin": "DEMO-056",
+      "bags": [
+        {
+          "step": 16,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0035"
+    },
+    {
+      "id": "3023b",
+      "color": 15,
+      "element_id": "302301",
+      "qty": 2,
+      "bin": "DEMO-057",
+      "bags": [
+        {
+          "step": 5,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0036"
+    },
+    {
+      "id": "3023b",
+      "color": 72,
+      "element_id": "4211063",
+      "qty": 2,
+      "bin": "DEMO-058",
+      "bags": [
+        {
+          "step": 4,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0037"
+    },
+    {
+      "id": "3034",
+      "color": 15,
+      "element_id": "303401",
+      "qty": 2,
+      "bin": "DEMO-059",
+      "bags": [
+        {
+          "step": 2,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0038"
+    },
+    {
+      "id": "3666",
+      "color": 19,
+      "element_id": "4124067",
+      "qty": 2,
+      "bin": "DEMO-060",
+      "bags": [
+        {
+          "step": 20,
+          "qty": 1
+        },
+        {
+          "step": 22,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0039"
+    },
+    {
+      "id": "3795",
+      "color": 1,
+      "element_id": "379523",
+      "qty": 2,
+      "bin": "DEMO-061",
+      "bags": [
+        {
+          "step": 9,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0040"
+    },
+    {
+      "id": "87079",
+      "color": 2,
+      "element_id": "4566179",
+      "qty": 2,
+      "bin": "DEMO-062",
+      "bags": [
+        {
+          "step": 2,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0041"
+    },
+    {
+      "id": "87079",
+      "color": 15,
+      "element_id": "4560178",
+      "qty": 2,
+      "bin": "DEMO-063",
+      "bags": [
+        {
+          "step": 2,
+          "qty": 2
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0042"
+    },
+    {
+      "id": "2456",
+      "color": 70,
+      "element_id": "4216615",
+      "qty": 1,
+      "bin": "DEMO-074",
+      "bags": [
+        {
+          "step": 26,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0043"
+    },
+    {
+      "id": "3002",
+      "color": 70,
+      "element_id": "4216668",
+      "qty": 1,
+      "bin": "DEMO-075",
+      "bags": [
+        {
+          "step": 23,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0044"
+    },
+    {
+      "id": "3009",
+      "color": 4,
+      "element_id": "300921",
+      "qty": 1,
+      "bin": "DEMO-076",
+      "bags": [
+        {
+          "step": 15,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0045"
+    },
+    {
+      "id": "3009",
+      "color": 19,
+      "element_id": "4112982",
+      "qty": 1,
+      "bin": "DEMO-077",
+      "bags": [
+        {
+          "step": 18,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0046"
+    },
+    {
+      "id": "3023b",
+      "color": 70,
+      "element_id": "4211150",
+      "qty": 1,
+      "bin": "DEMO-078",
+      "bags": [
+        {
+          "step": 19,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0047"
+    },
+    {
+      "id": "3024",
+      "color": 70,
+      "element_id": "4221744",
+      "qty": 1,
+      "bin": "DEMO-079",
+      "bags": [
+        {
+          "step": 24,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0048"
+    },
+    {
+      "id": "3032",
+      "color": 4,
+      "element_id": "303221",
+      "qty": 1,
+      "bin": "DEMO-080",
+      "bags": [
+        {
+          "step": 11,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0049"
+    },
+    {
+      "id": "3035",
+      "color": 70,
+      "element_id": "4211207",
+      "qty": 1,
+      "bin": "DEMO-081",
+      "bags": [
+        {
+          "step": 24,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0050"
+    },
+    {
+      "id": "3460",
+      "color": 4,
+      "element_id": "346021",
+      "qty": 1,
+      "bin": "DEMO-082",
+      "bags": [
+        {
+          "step": 16,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0051"
+    },
+    {
+      "id": "3623",
+      "color": 19,
+      "element_id": "4121921",
+      "qty": 1,
+      "bin": "DEMO-083",
+      "bags": [
+        {
+          "step": 24,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0052"
+    },
+    {
+      "id": "3710",
+      "color": 15,
+      "element_id": "371001",
+      "qty": 1,
+      "bin": "DEMO-084",
+      "bags": [
+        {
+          "step": 16,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0053"
+    },
+    {
+      "id": "3710",
+      "color": 70,
+      "element_id": "4211190",
+      "qty": 1,
+      "bin": "DEMO-085",
+      "bags": [
+        {
+          "step": 24,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0054"
+    },
+    {
+      "id": "41539",
+      "color": 15,
+      "element_id": "4163586",
+      "qty": 1,
+      "bin": "DEMO-086",
+      "bags": [
+        {
+          "step": 2,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0055"
+    },
+    {
+      "id": "91405",
+      "color": 378,
+      "element_id": "6382507",
+      "qty": 1,
+      "bin": "DEMO-087",
+      "bags": [
+        {
+          "step": 1,
+          "qty": 1
+        }
+      ],
+      "task_id": "SIM-e69ae7808b1699e9f2dd2a81-0056"
+    }
+  ],
+  "plan_id": "SIM-e69ae7808b1699e9f2dd2a81"
+}

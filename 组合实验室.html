@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>积木组合实验室 · 我的第一条街</title>
+<link rel="stylesheet" href="web/cohesion.css">
+</head>
+<body>
+<header><div class="wrap line">
+ <div class="brand"><span class="mark"><i></i><i></i><i></i><i></i></span>积木工厂 <span class="slash">/</span><span>组合实验室</span></div>
+ <div class="line"><button id="open"><i data-i="upload"></i>导入作品</button><input hidden id="file" type="file" accept=".json,application/json"><a href="street.html"><i data-i="map"></i>去街区</a></div>
+</div></header>
+<main class="wrap">
+ <div class="intro line">
+  <div><h1>我的第一条街</h1><p id="story"></p></div>
+  <nav id="shops" class="line" aria-label="选择作品"></nav>
+ </div>
+ <section class="toolbar line">
+  <nav id="modes" class="line" aria-label="观察方式">
+   <button data-mode="shape"><i data-i="box"></i>立体</button>
+   <button data-mode="islets"><i data-i="paint-bucket"></i>小色块</button>
+   <button data-mode="seams"><i data-i="ruler"></i>接缝</button>
+  </nav>
+  <div class="line"><small id="tip"></small><button id="reset" aria-label="恢复视角" title="恢复视角"><i data-i="rotate-ccw"></i></button></div>
+ </section>
+ <div id="deck"></div>
+ <section class="save line">
+  <div class="outcome"><b id="summary"></b><p id="note"></p></div>
+  <div class="line actions">
+   <select id="edition" aria-label="导出版本"><option value="2">C · 分区配色 ＋ 合砖</option><option value="1">B · 同色合砖</option><option value="0">A · 原版</option></select>
+   <button id="manual"><i data-i="book-open"></i>拼搭说明书</button>
+   <button id="save"><i data-i="download"></i>导出模组</button>
+  </div>
+ </section>
+ <details><summary>如何读这些数字，怎样带回街区？</summary>
+  <p>小色块从正面投影计算。横向一格是一个凸点间距，竖向一格是一层薄板。上下左右相连、颜色相同的区域只计一次，面积不超过三格就标成小色块。钟针等有意保留的细节也会计入。</p>
+  <p>接缝只计正面同一深度的相邻零件边界。零件种类按形状与颜色配对计数。支撑提醒检查单点连接的大件及支撑面积不足一半的件，不能替代实物试拼。</p>
+  <p>导出模组后，在街区选择一块地，打开搭建台，点「导入模组」。导入自定义作品只提供保色合砖，分区配色使用了五栋样板专属的区域标注。所有处理在本机进行，不会自动修改街区。</p>
+ </details>
+ <div id="status" role="status"></div>
+</main>
+<script src="vendor/three.min.js"></script><script src="vendor/icons.js"></script>
+<script src="web/library.js"></script><script src="web/model.js"></script><script src="web/print.js"></script>
+<script src="web/street-builds.js"></script><script src="web/street-art.js"></script>
+<script src="web/street-review.js"></script><script src="web/street-cohesion.js"></script>
+<script src="web/street-finishes.js"></script><script src="web/cohesion-ui.js"></script>
+</body></html>

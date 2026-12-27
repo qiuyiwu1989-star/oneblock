@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>本机配货台 · 积木工厂</title>
+ <link rel="stylesheet" href="/style.css">
+ <link rel="stylesheet" href="/simulation.css">
+ <link rel="stylesheet" href="/quote.css">
+ <script src="/three.min.js" defer></script>
+ <script src="/motion.js" defer></script>
+ <script src="/simulation.js" defer></script>
+ <script src="/audit.js" defer></script>
+ <script src="/supply.js" defer></script>
+ <script src="/quote.js" defer></script>
+ <script src="/app.js" defer></script>
+</head>
+<body>
+ <header class="mast">
+  <div class="brand">
+   <svg aria-hidden="true" viewBox="0 0 42 42" width="42" height="42">
+    <rect x="1" y="1" width="40" height="40" rx="11" fill="#164d48"/>
+    <path d="M9 16 21 10 33 16 21 22Z" fill="#ffc762"/><path d="M9 16 21 22 21 34 9 28Z" fill="#f5a43e"/><path d="M33 16 21 22 21 34 33 28Z" fill="#ffdf98"/>
+    <path d="M16 12v-2h10v2a5 2.4 0 0 1-10 0" fill="#ed8f22"/><ellipse cx="21" cy="10" rx="5" ry="2.4" fill="#ffe2a1"/>
+   </svg>
+   <div><strong>本机配货台</strong><small>积木工厂</small></div>
+  </div>
+  <div class="bar"><span id="mode" class="pill">载入中</span><button id="mobileQueue" data-act="queue">切换订单</button><button data-act="refresh" id="refresh">刷新队列</button></div>
+ </header>
+ <div id="pairBar" hidden><div><b>买家与商家共用临时沙盘</b><small>模拟库存。材料篮合单经买家同意后才可拣件。</small></div><button data-act="latest" class="primary">最新一单</button></div>
+ <div class="frame">
+  <aside id="queue">
+   <div class="between"><h2>订单队列</h2><span class="muted" id="size"></span></div>
+   <input id="search" type="search" placeholder="搜索单号、作品或昵称" aria-label="搜索订单" maxlength="80">
+   <div id="filters" class="tabs"></div>
+   <div id="orders"></div>
+  </aside>
+  <main id="work" aria-label="当前订单"><div class="plain">正在读取订单…</div></main>
+ </div>
+ <div id="feedback" role="status" hidden></div>
+ <footer>本机模拟 · 不收款、不扣库存、不发货、不驱动硬件。<span id="privacy"></span></footer>
+ <dialog id="confirm"></dialog>
+ <dialog id="quotes" aria-label="合单人工核价"></dialog>
+ <dialog id="robot" aria-label="只读机器人预演"></dialog>
+</body>
+</html>

@@ -1,0 +1,59 @@
+.gd{color:#254451}
+.gd h2{font-size:23px;font-weight:850;line-height:1.3;margin:7px 0;letter-spacing:.01em}
+.gd p{font-size:13px;line-height:1.65;margin:12px 0;color:#507069}
+.gd small{font-size:12px;line-height:1.5;color:#56716d;font-weight:580}
+.gd[aria-busy=true]{opacity:.72;pointer-events:none}
+.gdBanner{display:flex;align-items:center;position:relative;background:linear-gradient(130deg,#143f3c,#347560);color:#fff7d6;isolation:isolate;overflow:hidden;border-radius:18px;padding:22px 25px;margin-bottom:14px}
+.gdBanner:after{content:'';position:absolute;border-radius:50%;right:34px;top:20px;width:135px;height:135px;background:#ffe385;z-index:-1;box-shadow:0 0 0 15px #f9ef9e21,0 0 0 30px #fff6e116,0 0 0 45px #fff5dc08}
+.gdBanner img{position:absolute;right:3px;top:-12px;width:198px;transform:rotate(8deg)}
+.gdBanner div{max-width:calc(100% - 169px)}
+.gdBanner small{color:#a6ead7}
+.gdBanner p{color:#f5ffed;margin:6px 0 0}
+.gdList,.gdBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gdList button.gdCell,.gdBar button{display:flex;flex-direction:column;background:#f2f7f3;padding:13px 5px;min-width:0;gap:4px;border-radius:14px;line-height:1.25}
+.gdCell.filled{background:#ffefd2!important}
+.gdCell>b,.gdCell>small{max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gdCell svg{background:#d8eee1;border-radius:50%;padding:9px;color:#2b655c;width:46px;height:46px;margin:14px}
+.gdCell img{width:92px;height:92px;margin:-11px 0 -7px}
+.gdCell b{font-size:14px}
+.gdBar{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px;gap:6px}
+.gdBar button{padding:6px;gap:0}.gdBar img{width:82px;max-width:100%;margin:-7px 0 -4px}
+.gdLayout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.gdLayout>div{min-width:0}
+.gdViewer{position:relative;align-self:stretch;background:radial-gradient(ellipse at 48% 68%,#fff6df,#e2f1d8 63%,#c2e8cf);border-radius:18px;min-height:303px}
+.gdViewer>small{position:absolute;bottom:8px;left:0;width:100%;text-align:center;color:#46664e;pointer-events:none}
+#gd3d{position:absolute;inset:0 0 18px}
+#gd3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.gdRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 9px}
+.gd label{display:block;font-size:12px;font-weight:650;color:#55716f;min-width:0}
+.gd input,.gd select{box-sizing:border-box;min-width:0;width:100%;height:39px;padding:8px 9px;font:inherit;font-size:14px;border-radius:10px;border:1px solid #dae4df;background:#f4f8f6;color:#25434a}
+.gd select{margin-top:4px;padding-right:0}
+.gd label.gdAddress{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.gdAddress select{flex:1;margin-top:0}
+.gdAsk{display:flex;gap:8px;margin:14px 0 7px}
+.gdAsk button{background:#d5f2d6;color:#20564e;padding:9px 12px;font-size:13px}
+.gdAsk input{flex:1}
+.gdTools,.gdPhases{display:flex;gap:8px;margin:10px 0}
+.gdTools button,.gdPhases b{flex:1;min-width:0;white-space:nowrap;padding:10px 5px;font-size:14px}
+.gdPhases b{font-size:12px;text-align:center;background:#f2f5f5;border-radius:8px;color:#6d8288}
+.gdPhases .on{background:#daf3db;color:#176852}
+.gdParents{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.gdParents label{display:flex;flex-direction:column;align-items:center}
+.gdParents img{width:114px;max-width:100%}.gdParents select{font-size:13px}
+#gdBees{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+#gdBees button{overflow:hidden;aspect-ratio:1/1.06;padding:0;min-width:0;background:linear-gradient(45deg,#1d564a,#45856d);color:#ffecaa;border-radius:14px}
+#gdBees button.up{background:#fff1cd}#gdBees .up:disabled{background:#d6f1dd;opacity:.79}
+#gdBees img{width:104%}#gdBees svg{width:32px;height:32px}
+@media(max-width:680px){
+ .gdList{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .gdBanner{padding:16px}.gdBanner p{font-size:12px}.gdBanner h2,.gdLayout h2{font-size:19px}
+ .gdBanner div{max-width:calc(100% - 75px)}.gdBanner img{width:124px;right:-16px;top:12px}
+ .gdBanner:after{width:76px;height:76px;right:1px;top:35px}
+ .gdLayout{grid-template-columns:minmax(0,1fr);gap:9px}
+ .gdViewer{min-height:clamp(176px,27svh,260px)}.gdViewer>small{font-size:10px;bottom:4px}
+ .gdRow{gap:6px;margin:8px 0}.gdRow select{padding-left:6px;font-size:13px}
+ .gdBar{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gdBar img{width:65px}.gdAsk{margin-top:9px}
+ .gdPop .foot button{padding:10px 5px;gap:4px;font-size:12px}
+ .gdPop .foot svg{display:none}
+ .gdParents img{width:88px}
+}

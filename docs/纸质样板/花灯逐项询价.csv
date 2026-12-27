@@ -1,0 +1,41 @@
+request_ref,element_id,quantity,unit_cents,available,design_id,rb_part,rb_color_id,rb_color_name,shape,evidence,check_mold,evidence_url
+personal,300421,3,,,3004,3004,4,Red,Brick 1x2,official_image,,https://www.lego.com/cdn/product-assets/product.bi.core.pdf/4653006.pdf#page=15
+personal,300424,3,,,3004,3004,14,Yellow,Brick 1x2,official_image,,https://www.lego.com/cdn/product-assets/product.bi.core.pdf/4653006.pdf#page=15
+personal,300521,4,,,3005,3005,4,Red,Brick 1x1,official_image,,https://www.lego.com/cdn/product-assets/product.bi.core.pdf/4653006.pdf#page=15
+personal,300821,5,,,3008,3008,4,Red,Brick 1x8,official_image,,https://www.lego.com/cdn/product-assets/product.bi.core.pdf/4653006.pdf#page=15
+personal,300824,2,,,3008,3008,14,Yellow,Brick 1x8,community,,
+personal,300921,3,,,3009,3009,4,Red,Brick 1x6,community,,
+personal,300924,1,,,3009,3009,14,Yellow,Brick 1x6,community,,
+personal,301021,3,,,3010,3010,4,Red,Brick 1x4,official_image,,https://www.lego.com/cdn/product-assets/product.bi.core.pdf/4653006.pdf#page=15
+personal,301024,1,,,3010,3010,14,Yellow,Brick 1x4,official_image,,https://www.lego.com/cdn/product-assets/product.bi.core.pdf/4653006.pdf#page=15
+personal,302228,4,,,3022,3022,2,Green,Plate 2x2,official_text_image,,https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt20437cbdbeb79220/5ebab39d2a79326d92da13ff/element-survey.pdf?locale=en-us#page=1
+personal,302401,2,,,3024,3024,15,White,Plate 1x1,official_image,,https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6330113.pdf#page=54
+personal,302424,2,,,3024,3024,14,Yellow,Plate 1x1,official_image,,https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6330113.pdf#page=54
+personal,362221,2,,,3622,3622,4,Red,Brick 1x3,community,,
+personal,416201,2,,,4162,4162,15,White,Tile 1x8,community,,
+personal,4167302,8,,,3010,3010,320,Dark Red,Brick 1x4,community,,
+personal,4203892,4,,,3022,3022,27,Lime,Plate 2x2,community,,
+personal,4211134,2,,,3958,3958,72,Dark Bluish Gray,Plate 6x6,community,,
+personal,4211210,1,,,3003,3003,70,Reddish Brown,Brick 2x2,official_image,,https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6662388.pdf#page=38
+personal,4211404,1,,,3032,3032,71,Light Bluish Gray,Plate 4x6,community,,
+personal,4211474,1,,,3958,3958,71,Light Bluish Gray,Plate 6x6,community,,
+personal,4216695,2,,,3022,3022,70,Reddish Brown,Plate 2x2,community,,
+personal,4221744,4,,,3024,3024,70,Reddish Brown,Plate 1x1,community,,
+personal,4243838,3,,,3031,3031,70,Reddish Brown,Plate 4x4,community,,
+personal,4243921,1,,,3031,3031,191,Bright Light Orange,Plate 4x4,community,,
+personal,4243929,1,,,3032,3032,191,Bright Light Orange,Plate 4x6,community,,
+personal,4256094,1,,,3035,3035,320,Dark Red,Plate 4x8,community,,
+personal,4266895,2,,,3003,3003,288,Dark Green,Brick 2x2,official_image,,https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6020858.pdf#page=69
+personal,4271874,3,,,3032,3032,70,Reddish Brown,Plate 4x6,community,,
+personal,4525871,1,,,3068,3068b,191,Bright Light Orange,Tile 2x2,community,,
+personal,4560183,4,,,87079,87079,71,Light Bluish Gray,Tile 2x4,community,,
+personal,4610209,2,,,87079,87079,19,Tan,Tile 2x4,community,,
+personal,6089263,2,,,93888,3007,320,Dark Red,Brick 2x8,community,YES,
+personal,6097042,2,,,87079,87079,322,Medium Azure,Tile 2x4,community,,
+personal,6097511,1,,,3020,3020,191,Bright Light Orange,Plate 2x4,community,,
+personal,6173945,2,,,3958,3958,320,Dark Red,Plate 6x6,community,,
+personal,6216880,4,,,6636,6636,288,Dark Green,Tile 1x6,community,,
+personal,6233166,2,,,26603,26603,322,Medium Azure,Tile 2x3,community,,
+personal,6264025,6,,,3622,3622,320,Dark Red,Brick 1x3,community,,
+personal,6369680,1,,,3035,3035,191,Bright Light Orange,Plate 4x8,community,,
+personal,6382507,1,,,91405,91405,378,Sand Green,Plate 16x16,community,,

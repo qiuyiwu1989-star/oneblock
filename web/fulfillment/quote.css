@@ -1,0 +1,41 @@
+.dqBanner{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e2f4ee;border:1px solid #c8e8df;color:#174944;padding:12px 18px;border-radius:14px;margin-top:13px}
+.dqBanner button{white-space:nowrap}
+#quotes{width:680px;max-width:94vw;max-height:92dvh;padding:0;overscroll-behavior:contain;overflow-wrap:anywhere}
+#quotes header,#quotes .dqFoot>div,.dqFind,.dqTrial>div{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#quotes header,.dqFoot{position:sticky;background:white;padding:14px 20px;z-index:2}
+#quotes header{border-bottom:1px solid var(--line);top:0}
+#quotes header h2{font-size:19px}
+#quotes header button{flex:none}
+.dqBody{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 20px}
+#quotes p,#quotes label,#quotes input{margin:0}
+#quotes label input:not([type=checkbox]){margin-top:6px}
+.dqWhen select{background:var(--mint);color:var(--sea);padding:7px 14px;border:none;font:inherit;border-radius:9px}
+.dqFind{background:white;padding-top:5px}
+.dqFind button{white-space:nowrap}
+.dqLine:not([hidden]),.dqCompare,.dqTotals{display:grid;align-items:center;gap:8px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.85fr);font-size:13px;padding:9px 5px;border-bottom:1px solid var(--line)}
+#quotes .dqLine input{padding:8px 7px}
+.dqLine.dqHeader{font-weight:620;margin-bottom:-8px;padding:8px;border:0;color:var(--muted);background:#f2f7f8;border-radius:9px}
+.dqTotals{grid-template-columns:repeat(3,minmax(0,1fr));background:var(--mint);padding:15px;font-size:19px;color:var(--deep);border-radius:12px}
+.dqTotals>div+div{border-left:1px solid #b8dbd2;padding-left:12px}
+.dqNote,.dqTrial{background:#edf5f3;padding:12px 15px;border-radius:11px;color:var(--deep);font-size:13px}
+.dqShort{background:#fff1d9;color:#95520c}
+.dqBad,#dqError{color:#a3482b}
+#quotes details{padding:9px 0;border-bottom:1px solid var(--line)}
+#quotes summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--sea)}
+#quotes details p,.dqTrial p{margin:8px 0}
+.dqTrial>div{margin-top:7px}
+.dqFoot{bottom:0;border-top:1px solid var(--line)}
+.dqFoot button{flex:auto}
+#quotes #dqError{margin-bottom:8px}
+@media(max-width:530px){
+ .dqBanner{padding:10px 12px}
+ #quotes header,.dqFoot,.dqBody{padding:12px}
+ .dqLine:not([hidden]),.dqCompare{gap:5px;font-size:12px;padding:7px 0;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+ #quotes small{font-size:11px}
+ #quotes .dqLine input{padding-inline:4px}
+ .dqTotals{padding:10px;font-size:15px}
+ .dqFoot button{padding-inline:7px}
+}
+#quotes .dqInquiry{padding:10px 13px;border-radius:12px;background:#edf6f4}
+#quotes .dqInquiry button+button{margin-left:8px}
+#quotes .dqInquiry p{margin:8px 0}

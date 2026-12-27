@@ -1,0 +1,90 @@
+{
+  "source": "Rebrickable (https://rebrickable.com/downloads/)",
+  "files": {
+    "colors": {
+      "url": "https://cdn.rebrickable.com/media/downloads/colors.csv.gz",
+      "sha256": "073c5de58de610297529182920be9466f796983dc2da3eaa0326226341ee4c7a",
+      "gzip_timestamp_utc": "2026-12-25T07:12:00Z"
+    },
+    "parts": {
+      "url": "https://cdn.rebrickable.com/media/downloads/parts.csv.gz",
+      "sha256": "1f3bbc844fd0713e9654defdd272ecf2a31f05634007ef73ad39f29a8d8a580b",
+      "gzip_timestamp_utc": "2026-12-25T07:12:01Z"
+    },
+    "elements": {
+      "url": "https://cdn.rebrickable.com/media/downloads/elements.csv.gz",
+      "sha256": "8137d9a5dc260645e7461e6ab1acd714e1fb2fb88ec3237da070f31a057ca12b",
+      "gzip_timestamp_utc": "2026-12-25T07:12:02Z"
+    },
+    "sets": {
+      "url": "https://cdn.rebrickable.com/media/downloads/sets.csv.gz",
+      "sha256": "156096a2938b8ace3e0c37454804fbb2eabdda042fc17bd47b7756da6c94991d",
+      "gzip_timestamp_utc": "2026-12-26T07:12:04Z"
+    },
+    "inventories": {
+      "url": "https://cdn.rebrickable.com/media/downloads/inventories.csv.gz",
+      "sha256": "140f14ba1e4d98370abe0ad9cbc663410bfe82ff75c3e198ef712138ae8faf5f",
+      "gzip_timestamp_utc": "2026-12-25T07:12:03Z"
+    },
+    "inventory_parts": {
+      "url": "https://cdn.rebrickable.com/media/downloads/inventory_parts.csv.gz",
+      "sha256": "4580d52cf4e9ac60d28a028b27114a95c879b48a331ba930822192fbfd43c5ec",
+      "gzip_timestamp_utc": "2026-12-25T07:12:23Z"
+    }
+  },
+  "max_set_year": 2026,
+  "summary": {
+    "requested_ids": 146,
+    "indexed_rb_parts": 105,
+    "colors": 105,
+    "part_color_pairs": 2776,
+    "element_candidates": 3989,
+    "official_lookups": 80,
+    "excluded_pairs_without_set": 7
+  },
+  "unknown_part_nums": [
+    "15623",
+    "2453",
+    "2454",
+    "3023b",
+    "3067a",
+    "3067b",
+    "3068",
+    "3069",
+    "3070",
+    "3245",
+    "3755b",
+    "39266",
+    "43802",
+    "44041",
+    "44042",
+    "46212a",
+    "60033",
+    "6850",
+    "6934",
+    "782",
+    "819",
+    "925",
+    "925a",
+    "u1193",
+    "u1454",
+    "u568"
+  ],
+  "parts_without_eligible_pair": [
+    "210",
+    "3023a",
+    "3068a",
+    "3069a",
+    "3070a",
+    "3245a",
+    "3497",
+    "3645",
+    "397",
+    "6213",
+    "700a",
+    "700b",
+    "728",
+    "733",
+    "772"
+  ]
+}

@@ -1,0 +1,172 @@
+/* Custom boat yard and the open bay. Only the sailing view covers the street. */
+#pop.sy-yard{width:984px;max-width:96vw;max-height:94dvh}
+.sy-yard .body{padding-bottom:14px}
+.sy-panel{display:grid;grid-template-columns:1.17fr 1fr;gap:22px;align-items:stretch;min-width:0}
+.sy-kit{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sy-dock{flex:auto;min-height:365px;background:radial-gradient(ellipse at 52% 45%,#fff8df 6%,#e3f7fb 48%,#b0e5f8);position:relative;border-radius:23px;overflow:hidden}
+.sy-dock:before{content:"";position:absolute;inset:0;background:radial-gradient(#0988912b 1px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(136deg,#000,transparent 44%,#000)}
+.sy-dock canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(0 12px 9px #18506936)}
+.sy-dock canvas:active{cursor:grabbing}
+.sy-dock>span,.sy-dock .sy-turn,.sy-dock button{position:absolute;left:14px;top:14px;color:white;background:#0b3651;padding:7px 12px;border-radius:12px;font-size:12px;pointer-events:none;font-weight:730}
+.sy-dock .sy-turn{top:auto;bottom:14px;background:#ffffffdc;color:#336780}
+.sy-dock button{left:auto;top:auto;bottom:14px;right:14px;color:#16435a;background:#fffffff5;pointer-events:auto}
+.sy-kit .sy-facts{display:flex;justify-content:space-between;align-items:center;gap:9px;padding-inline:4px}
+.sy-kit .sy-facts b{font-size:17px}
+.sy-kit .sy-facts strong{display:block;color:#046fc8;font-size:20px;line-height:1.24}
+.sy-kit .sy-facts small{display:block;margin-top:2px}
+.sy-kit .sy-facts>div:last-child{text-align:right}
+.sy-board{display:flex;flex-direction:column;gap:13px;justify-content:flex-start;min-width:0}
+.sy-board h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sy-board h3 small{font-size:12px}
+.sy-board button,.sy-dock button{font-size:13px;font-weight:670;min-height:37px;padding:7px 10px;border-radius:11px;gap:5px}
+.sy-board button[aria-pressed=true]{color:#fff;background:#113d55}
+.sy-form{display:flex;align-items:center;gap:12px}
+.sy-form span{white-space:nowrap;font-size:14px}
+.sy-form input{width:100%;padding:9px 12px;font-size:14px}
+.sy-row,.sy-colors,.sy-patterns,.sy-inks{display:flex;gap:7px}
+.sy-row>button{flex:1}
+.sy-colors button{padding:0;min-height:35px;border:3px solid white;box-shadow:0 0 0 1px #d6e3e9;flex:1}
+.sy-colors button[aria-pressed=true],.sy-inks button[aria-pressed=true]{box-shadow:0 0 0 2px #0d3956}
+.sy-paint{display:grid;grid-template-columns:min(43%,176px) 1fr;align-items:start;gap:15px}
+#sy-pixels{cursor:crosshair;touch-action:none;width:100%;height:auto;display:block;box-shadow:0 2px 8px #0e375122,0 0 0 1px #9fb5bb;border-radius:9px}
+.sy-paint aside{display:flex;flex-direction:column;justify-content:space-between;gap:12px;height:100%;min-width:0}
+.sy-patterns{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.sy-board .sy-patterns button{flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;line-height:1.3}
+.sy-patterns svg{width:23px;height:23px}
+.sy-patterns button[disabled]{opacity:.57}
+.sy-board .sy-inks{gap:6px;padding:0 2px}
+.sy-inks button{flex:1;padding:0;min-height:0;aspect-ratio:1;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c9d6df}
+.sy-board .sy-tools{gap:4px}
+.sy-board .sy-tools button{font-size:12px;padding:6px;min-height:31px}
+.sy-board .sy-hint,.sy-kit .sy-audit{font-size:12px;font-weight:550;line-height:1.55;color:#557587;margin:0}
+.sy-kit .sy-audit{background:#e7f7ee;border-radius:13px;color:#047351;padding:10px 13px}
+.sy-kit .sy-audit.warn{background:#fff0d9;color:#955116}
+.sy-yard .foot .sy-launch{background:#ffcf46;box-shadow:0 3px #e7a321}
+.sy-yard .foot .sy-launch svg{width:24px;height:24px}
+#sailBay{--margin:clamp(13px,2vw,26px);--top:max(var(--margin),env(safe-area-inset-top));--bottom:max(var(--margin),env(safe-area-inset-bottom));--ink:#123953;--navy:#0b334c;--shadow:0 6px 22px #13374c24,0 1px 4px #002e4520;position:fixed;inset:0;background:#a6dfef;z-index:20100;color:var(--ink);font:620 14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;isolation:isolate;outline:none;user-select:none;touch-action:none;overscroll-behavior:contain;font-variant-numeric:tabular-nums}
+#sailBay *{box-sizing:border-box}
+#sailBay [hidden]{display:none!important}
+#sailBay .sy-water,#sailBay .sy-water canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#sailBay .sy-water canvas:active{cursor:grabbing}
+#sailBay button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-weight:720;color:var(--ink);background:#fff;border:none;min-height:45px;padding:10px 15px;border-radius:15px;box-shadow:var(--shadow);cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#sailBay button.sy-dot{width:46px;min-height:46px;border-radius:50%;padding:0}
+#sailBay svg{width:21px;height:21px;flex:none;vertical-align:middle}
+#sailBay button:focus-visible{outline:3px solid #0577c1;outline-offset:3px}
+#sailBay .sy-inline{display:flex;align-items:center;gap:9px}
+#sailBay .sy-yellow{background:#ffd551}
+#sailBay .sy-dark{color:#fff;background:#0b334cf2}
+#sailBay .sy-plain{background:#eff5f8}
+#sailBay .sy-objective{position:absolute;top:var(--top);left:var(--margin);width:247px;padding:13px 17px;border-radius:21px;background:#fffffffa;box-shadow:var(--shadow)}
+#sailBay .sy-objective small,#sailBay .sy-sheet small{font-size:12px;font-weight:640;color:#507389}
+#sailBay .sy-objective strong{font-size:18px;letter-spacing:.02em}
+#sailBay .sy-objective .sy-inline{justify-content:space-between;gap:6px}
+#sailBay .sy-meter{font-size:13px;color:#057189}
+#sailBay .sy-pass{margin-top:8px;display:flex;gap:6px}
+#sailBay .sy-pass i{flex:none;width:26px;height:26px;display:grid;place-items:center;background:#e6eff5;color:#8ea4b2;border-radius:50%}
+#sailBay .sy-pass svg{width:16px;height:16px}
+#sailBay .sy-pass i.done{color:#fff;background:#04957a}
+#sailBay .sy-pass b{margin-left:auto;display:flex;align-items:center;font-size:12px;color:#117e77}
+#sailBay .sy-actions{position:absolute;top:var(--top);right:var(--margin)}
+#sailBay .sy-nav{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);flex-direction:column;width:max-content;max-width:94vw}
+#sailBay .sy-nav button{min-height:50px;border-radius:17px;padding:10px 22px}
+#sailBay .sy-nav .sy-hint,#sailBay .sy-card-note{background:#0b334ce6;color:white;box-shadow:var(--shadow);font-weight:580;padding:9px 16px;border-radius:23px;font-size:13px;white-space:nowrap}
+#sailBay .sy-controls{position:absolute;right:var(--margin);bottom:var(--bottom)}
+#sailBay .sy-speed{position:absolute;bottom:var(--bottom);left:var(--margin);padding:10px 16px;border-radius:18px;background:#0b334cea;color:white;box-shadow:var(--shadow)}
+#sailBay .sy-speed b{font-size:19px}
+#sailBay .sy-speed small{display:block;font-size:11px;color:#d5f4ff}
+#sailBay .sy-speed svg{width:33px;height:33px;color:#ffd551}
+#sailBay .sy-mark{position:absolute;left:50%;top:22%;transform:translate(-50%,-100%);background:#0b334cef;border:2px solid #fff9;color:#fff;padding:6px 12px;border-radius:18px;font-size:13px;white-space:nowrap;pointer-events:none;box-shadow:var(--shadow)}
+#sailBay .sy-mark:after{content:"";position:absolute;bottom:-8px;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#0b334c;border-bottom:0}
+#sailBay .sy-toast{position:absolute;top:calc(var(--top) + 78px);left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 17px;border-radius:19px;background:#ffdb64;box-shadow:var(--shadow);font-size:14px;pointer-events:none}
+#sailBay .sy-stick{display:none}
+#sailBay .sy-photo{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);width:max-content}
+#sailBay .sy-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#09344769;backdrop-filter:blur(5px);padding:var(--top) var(--margin) var(--bottom);touch-action:pan-y}
+#sailBay .sy-sheet{background:white;box-shadow:var(--shadow);border-radius:25px;width:min(445px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:24px}
+#sailBay .sy-sheet h2{font-weight:840;font-size:24px;margin:4px 0}
+#sailBay .sy-sheet p{font-size:14px;color:#517088;font-weight:550;line-height:1.7;margin:9px 0 16px}
+#sailBay .sy-sheet button{box-shadow:none}
+#sailBay .sy-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#sailBay .sy-span{grid-column:1/-1}
+#sailBay .sy-letter{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;background:#fff5d8;border-radius:15px;padding:13px;margin:10px 0 15px}
+#sailBay .sy-letter>svg{color:#cd491e;width:64px;height:64px;border:2px dashed currentColor;padding:9px;transform:rotate(8deg);border-radius:11px}
+#sailBay .sy-letter b{font-size:17px}
+#sailBay .sy-letter small{display:block;margin-top:4px}
+#sailBay .sy-chart{position:relative;overflow:hidden;width:100%;aspect-ratio:1.36;border-radius:17px;background:linear-gradient(125deg,#c0f1fa,#67ced8);margin-top:12px}
+#sailBay .sy-chart>svg{width:100%;height:100%}
+#sailBay .sy-chart button{position:absolute;transform:translate(-50%,-50%);font-size:12px;min-height:32px;padding:4px 8px;border-radius:11px;box-shadow:var(--shadow)}
+#sailBay .sy-chart button[aria-current=true]{background:#ffd551}
+#sailBay .sy-chart button:hover{background:#fff6b6}
+#sailBay .sy-readout{color:#0e7382;font-weight:680}
+#sailBay .sy-sheet .sy-grid{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:14px 0 18px}
+#sailBay .sy-grid b{color:#007599}
+#sailBay .sy-freeze{position:absolute;top:var(--top);right:var(--margin)}
+#sailBay.touch .sy-stick{display:grid;place-items:center;position:absolute;bottom:calc(var(--bottom) + 7px);left:calc(var(--margin) + 5px);width:124px;height:124px;touch-action:none;background:#0b334c54;border:2px solid #fffc;box-shadow:var(--shadow);border-radius:50%}
+#sailBay .sy-stick i{display:grid;place-items:center;width:54px;height:54px;background:white;box-shadow:var(--shadow);border-radius:50%;pointer-events:none}
+#sailBay .sy-stick svg{width:31px;height:31px}
+#sailBay.touch .sy-nav{left:auto;transform:none;right:var(--margin);bottom:calc(var(--bottom) + 8px)}
+#sailBay.touch .sy-nav button{padding:9px 14px;font-size:13px}
+#sailBay.touch .sy-nav .sy-hint{display:none}
+#sailBay.touch .sy-speed{left:var(--margin);bottom:calc(var(--bottom) + 149px);padding:6px 10px}
+#sailBay.touch .sy-speed b{font-size:15px}
+#sailBay.touch .sy-speed svg{width:24px;height:24px}
+#sailBay.touch .sy-controls{bottom:calc(var(--bottom) + 69px)}
+#sailBay.touch .sy-controls button{min-height:39px;width:39px}
+@media(max-width:810px){
+ #pop.sy-yard{width:580px}
+ .sy-yard .body{padding:0 14px 12px}
+ .sy-panel{display:flex;flex-direction:column;gap:13px}
+ .sy-kit{gap:7px}
+ .sy-dock{min-height:unset;height:clamp(225px,31vh,330px);border-radius:18px}
+ .sy-dock>span,.sy-dock .sy-turn,.sy-dock button{padding:6px 9px;font-size:11px;left:9px}
+ .sy-dock button{left:auto;right:9px}
+ .sy-board{gap:11px}
+ .sy-board button{font-size:12px}
+ .sy-kit .sy-facts b{font-size:14px}
+ .sy-kit .sy-facts small,.sy-kit .sy-audit{font-size:11px}
+ .sy-kit .sy-audit{padding:7px 11px}
+ .sy-board .sy-patterns button{font-size:11px}
+ .sy-board .sy-tools button{padding:5px;font-size:11px}
+ .sy-paint{gap:12px;grid-template-columns:42% 1fr}
+ .sy-yard .foot{padding:10px 12px 15px;gap:6px}
+ .sy-yard .foot button{font-size:12px;padding:9px 10px;min-height:42px}
+ #sailBay .sy-nav button{padding:8px 12px}
+ #sailBay .sy-objective{width:200px;padding:11px 14px}
+ #sailBay .sy-objective strong{font-size:16px}
+ #sailBay .sy-actions button.sy-dot{width:41px;min-height:41px}
+}
+@media(max-width:570px){
+ .sy-board .sy-inks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;gap:6px 5px}
+ .sy-board .sy-inks button{width:min(100%,32px);padding:0}
+ #sailBay .sy-objective{width:min(52vw,196px);padding:10px 12px;border-radius:17px}
+ #sailBay .sy-objective strong{font-size:15px}
+ #sailBay .sy-meter{font-size:12px}
+ #sailBay .sy-objective small{font-size:11px}
+ #sailBay .sy-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #sailBay .sy-actions button.sy-dot{width:39px;min-height:39px}
+ #sailBay .sy-nav .sy-inline{gap:6px}
+ #sailBay .sy-sheet{padding:18px;border-radius:22px}
+ #sailBay .sy-sheet button{padding:8px 10px;font-size:13px}
+ #sailBay .sy-pass i{width:23px;height:23px}
+ #sailBay .sy-pass b{font-size:11px}
+ #sailBay .sy-mark{font-size:11px}
+ #sailBay .sy-toast{top:calc(var(--top) + 104px);font-size:12px}
+ #sailBay.touch .sy-nav button{padding:9px;min-height:45px;gap:5px}
+ #sailBay.touch .sy-controls{gap:7px}
+}
+@media(max-width:375px){
+ #sailBay.touch .sy-stick{width:97px;height:97px}
+ #sailBay.touch .sy-nav button{padding:9px 7px;font-size:12px}
+ #sailBay.touch .sy-speed{bottom:calc(var(--bottom) + 115px)}
+ #sailBay .sy-mark{display:none}
+ .sy-yard .foot button{padding-inline:8px}
+ .sy-yard .foot button svg{display:none}
+ .sy-board button{padding-inline:6px}
+}
+@media(max-height:505px) and (orientation:landscape){
+ #sailBay{--margin:10px}
+ #sailBay .sy-pass,#sailBay .sy-speed{display:none}
+ #sailBay.touch .sy-stick{width:100px;height:100px}
+ #sailBay.touch .sy-controls{bottom:calc(var(--bottom) + 62px)}
+ #sailBay .sy-actions button.sy-dot{min-height:39px;width:39px}
+}
+#sailBay .sy-pos{position:absolute;z-index:2;transform:translate(-50%,-50%);background:#0c5a99;border:2px solid white;box-shadow:0 1px 5px #11436455;width:15px;height:15px;border-radius:50%;pointer-events:none}

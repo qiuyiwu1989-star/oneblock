@@ -1,0 +1,38 @@
+.siInvite{display:flex;align-items:center;gap:12px;min-width:0;padding:9px 12px 9px 9px;margin:9px 0 11px;border-radius:17px;background:#eaf5ef;color:#123c46;container-type:inline-size}
+.siInvite .siHow{flex:1;min-width:0;text-align:left}
+.siInvite .siHow strong,.siInvite .siHow small{display:block;white-space:normal}
+.siInvite .siHow strong{font-size:15px;line-height:1.38}
+.siInvite .siHow small{font-size:12px;margin:3px 0 8px;color:#446861}
+.siActions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#pop .siInvite .siPreview,#miShare .siInvite .siPreview{display:block;flex:none;background:white;padding:0;min-height:0;overflow:hidden;border-radius:10px;box-shadow:none;cursor:zoom-in;max-width:52%}
+.siInvite canvas,.siZoom canvas{max-width:100%;height:auto;display:block;image-rendering:pixelated}
+#pop .siInvite .siActions button,#miShare .siInvite .siActions button{min-height:31px;padding:6px 10px;border-radius:10px;font-size:12px;line-height:1.25;white-space:nowrap;background:#fff;color:#134951}
+#pop .siInvite .siActions .siSave,#miShare .siInvite .siActions .siSave,.siZoom .siSave{background:#126560;color:white}
+.siUnavailable{display:block;color:#966020;background:#fff5e7;font-size:12px;padding:8px;border-radius:8px;margin-bottom:5px}
+#miShare:has(.siInvite),#miShare:has(.siUnavailable){max-height:calc(100dvh - 105px);overflow-y:auto;overscroll-behavior:contain}
+#miShare #miUrl[readonly]{color:#143d4a;-webkit-text-fill-color:#143d4a}
+dialog.siZoom{width:min(590px,96vw);max-height:95dvh;overflow:auto;scrollbar-width:thin;padding:0;color:#103b42;background:white;border-radius:23px;overscroll-behavior:contain}
+.siZoom::backdrop{background:#092c36b8;backdrop-filter:blur(7px)}
+.siTop,.siBottom{display:flex;align-items:center;gap:10px;padding:14px 20px;background:white}
+.siTop{position:sticky;top:0;justify-content:space-between;z-index:2}
+.siTop b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:18px}
+.siTop .siDismiss{font-size:13px;padding:7px 13px;min-height:34px}
+.siLarge{padding:1px 14px 4px;text-align:center}
+.siLarge strong{color:#166669;font-size:15px}
+.siZoom canvas{margin:4px auto;max-width:100%;border-radius:12px}
+.siSummary{font-size:14px;color:#396369;overflow-wrap:anywhere;margin:0 0 12px}
+.siWarn{background:#fff5e7;padding:11px 14px;font-size:13px;color:#7f452a;border-radius:12px;text-align:left}
+.siLarge small{display:block;margin-top:8px;color:#406064}
+.siBottom{position:sticky;bottom:0;padding:10px 14px 15px}
+.siBottom button{flex:1}
+@container (max-width:284px){
+ .siInvite .siActions{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+ .siInvite .siHow strong{font-size:13px}
+ .siInvite .siHow small{margin:2px 0 5px;font-size:11px}
+ #pop .siInvite .siActions button,#miShare .siInvite .siActions button{font-size:11.5px;padding:6px 3px}
+}
+@media(max-width:375px){
+ .siInvite{gap:8px;padding:7px}
+ .siZoom .siTop{padding:11px 12px}
+ .siTop b{font-size:15px}
+}

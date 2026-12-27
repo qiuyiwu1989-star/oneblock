@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-26",
+  "profile": "system_rectangular_reference_v1",
+  "scope": "LEGO System 直立、规则矩形的砖、薄板和光面板，单件外廓为估算值。底板及异形件另查模型。",
+  "pitch_mm": 8.0,
+  "plate_height_mm": 3.2,
+  "brick_height_mm": 9.6,
+  "clearance_mm": 0.2,
+  "stud_diameter_mm": 4.8,
+  "stud_height_mm": 1.8,
+  "clearance_definition": "单件每个水平方向相对标称占格总共减去 0.2 mm，即每边内缩 0.1 mm。",
+  "nominal_stud_center_from_body_edge_mm": 3.9,
+  "factory_tolerance_mm": null,
+  "locally_measured": false,
+  "robot_calibrated": false,
+  "source_ids_by_parameter": {
+    "pitch_mm": ["lego_pitch", "bartneck_brick", "bartneck_plate"],
+    "plate_height_mm": ["bartneck_plate", "brick_owl"],
+    "brick_height_mm": ["lego_size", "bartneck_brick", "brick_owl"],
+    "clearance_mm": ["bartneck_notes", "brick_owl"],
+    "stud_diameter_mm": ["lego_pitch", "lego_size", "bartneck_brick"],
+    "stud_height_mm": ["bartneck_brick", "bartneck_plate"],
+    "nominal_stud_center_from_body_edge_mm": ["bartneck_plate"]
+  },
+  "ldraw": {
+    "source_id": "ldraw_spec",
+    "mm_per_ldu_approx": 0.4,
+    "up_axis": "-Y",
+    "pitch_ldu": 20,
+    "plate_height_ldu": 8,
+    "brick_height_ldu": 24,
+    "stud_diameter_ldu": 12,
+    "stud_height_ldu": 4,
+    "examples": {
+      "3068b": {"source_id": "ldraw_3068b", "body_height_ldu": 8, "top_studs": 0},
+      "3811": {"source_id": "ldraw_3811", "body_height_ldu": 4}
+    }
+  },
+  "reference_parts": {
+    "3001": {
+      "source_ids": ["lego_list", "bartneck_brick"],
+      "length_studs": 4,
+      "width_studs": 2,
+      "height_plates": 3,
+      "top_studs": 8,
+      "length_mm": 31.8,
+      "width_mm": 15.8,
+      "body_height_mm": 9.6,
+      "overall_height_mm": 11.4
+    },
+    "3020": {
+      "source_ids": ["lego_list", "bartneck_plate"],
+      "length_studs": 4,
+      "width_studs": 2,
+      "height_plates": 1,
+      "top_studs": 8,
+      "length_mm": 31.8,
+      "width_mm": 15.8,
+      "body_height_mm": 3.2,
+      "overall_height_mm": 5.0
+    }
+  },
+  "alternative_references": [
+    {
+      "source_id": "brick_owl",
+      "kind": "size_chart",
+      "stud_height_mm": 1.7,
+      "brick_overall_height_mm": 11.3,
+      "plate_overall_height_mm": 4.9
+    },
+    {
+      "source_id": "brighton",
+      "kind": "published_micrometer_observations",
+      "sample": "博物馆的混合年代样品。未按模具、批号或设计号分组。",
+      "typical_stud_diameters_mm": [4.88, 4.89],
+      "two_stud_span_approx_mm": 15.9,
+      "four_stud_span_approx_mm": 31.9
+    }
+  ],
+  "sources": {
+    "lego_list": "https://www.lego.com/cdn/cs/set/assets/bltf823d995ccfe0442/LEGO_Masters-Bricklist-Beach.pdf#page=4",
+    "lego_pitch": "https://patents.google.com/patent/WO2012052021A1/en",
+    "lego_size": "https://patents.google.com/patent/US20210001240A1/en",
+    "bartneck_notes": "https://www.bartneck.de/2019/04/21/lego-brick-dimensions-and-measurements/",
+    "bartneck_brick": "https://www.bartneck.de/wp-content/uploads/2019/04/lego-2x4-brick-dimensions-measurements-3001.pdf",
+    "bartneck_plate": "https://www.bartneck.de/wp-content/uploads/2019/04/lego-2x4-plate-dimensions-measurements-3020.pdf",
+    "brick_owl": "https://www.brickowl.com/help/lego-size-chart",
+    "brighton": "https://www.brightontoymuseum.co.uk/index/Lego_dimensions",
+    "ldraw_spec": "https://library.ldraw.org/documentation/ldraw-file-format/ldraw-file-format-specification",
+    "ldraw_3068b": "https://library.ldraw.org/library/official/parts/s/3068bs01.dat",
+    "ldraw_3811": "https://library.ldraw.org/library/official/parts/s/3811s01.dat"
+  }
+}

@@ -1,0 +1,124 @@
+#pop.fcDialog{margin:0;height:100dvh;max-height:100dvh;width:100vw;max-width:100vw;border-radius:0;overflow:hidden;background:#e8e2d0}
+.fcDialog>.head{display:none}
+#pop.fcDialog>.body{height:100%;padding:0;overflow:hidden}
+.fcRoot{--fc:#183f3f;--fc-accent:#1c6c5d;--pad:clamp(12px,2vw,32px);color:var(--fc);display:grid;grid-template-rows:auto 1fr;height:100%;padding:0 var(--pad) var(--pad);background:linear-gradient(115deg,#faf5ea,#e6ddca)}
+.fcRoot button,.fcTrip .fcLand button{font-size:14px;min-height:39px;border-radius:13px;padding:8px 12px;gap:6px;background:#eff3ee;color:var(--fc)}
+.fcRoot button.fcInk,.fcTrip .fcLand [aria-pressed=true],.fcRoot button[aria-pressed=true]{background:var(--fc);color:#fff}
+.fcRoot button.fcSun{background:#ffd869;color:#4a3519;box-shadow:inset 0 -3px #e7b34064}
+.fcRoot svg{width:18px;height:18px}
+.fcBar,.fcBar>div,.fcBar nav,.fcTitle,.fcLine,.fcTabs,.fcRow,#fcViews,#fcCaption,.fcSources,.fcLand{display:flex;align-items:center;gap:7px}
+.fcBar,.fcTitle,.fcLine,#fcCaption{justify-content:space-between}
+.fcBar{height:clamp(65px,9dvh,85px)}
+.fcBar h2{font-size:20px;font-weight:840;margin:0 9px}
+.fcBar>div>span{font-size:13px;letter-spacing:1px;color:#647068}
+.fcBar button:not(.fcInk),#fcViews button:not([aria-pressed=true]),#fcCaption button{background:#fff9}
+.fcMain{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,33vw,485px);gap:var(--pad);min-height:0}
+.fcVisual{position:relative;min-width:0;border-radius:25px;overflow:hidden;background:#e8e2d0}
+#fcStage{position:absolute;inset:0}
+#fcStage canvas,#fcStage img,#fcStudio canvas{width:100%;height:100%;display:block;object-fit:contain;cursor:grab;touch-action:none}
+#fcStage canvas:active,#fcStudio canvas:active{cursor:grabbing}
+.fcVisual>.fcTitle,#fcCaption{position:absolute;left:21px;right:21px;pointer-events:none;z-index:1}
+.fcTitle{top:19px}
+.fcTitle button,.fcTitle input,#fcCaption button{pointer-events:auto}
+#fcName{width:42%;margin:0;min-width:0;font-size:clamp(19px,2vw,34px);font-weight:900;background:none;border:0;border-bottom:2px dashed #2049493d;color:var(--fc);border-radius:0;line-height:1.3;letter-spacing:.02em;padding:3px 0}
+#fcName:focus{outline:0;box-shadow:none;border-color:var(--fc-accent)}
+#fcCaption{bottom:20px;gap:8px}
+#fcCaption>div{margin-right:auto}
+#fcCaption b,#fcCaption small{display:block;text-shadow:0 1px 3px white}
+.fcRoot small{font-size:13px;color:#596960;font-weight:500}
+.fcPanel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;overflow:hidden;background:#fffefa;border-radius:24px;box-shadow:0 12px 40px #53412f16;--gap:17px}
+.fcTabs{margin:var(--gap) var(--gap) 9px;background:#eff3ee;border-radius:15px;gap:3px;padding:3px}
+.fcTabs button{flex:1}
+.fcScroll{padding:3px var(--gap) 10px;min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.fcPhoto{position:relative;background:#f1eee8;border-radius:17px;overflow:hidden;display:flex;justify-content:center}
+#fcImage{width:auto;height:auto;display:block;max-height:clamp(185px,36dvh,480px);max-width:100%;object-fit:contain;touch-action:none;cursor:crosshair}
+.fcLine{margin:7px 0 9px}
+#pop .fcLine button,.fcRoot .fcText{font-size:12px;background:none;padding:2px 0;min-height:26px;color:var(--fc-accent)}
+#pop .fcRoot p{font-size:13px;line-height:1.55;color:#586b60;margin:10px 0}
+#fcControls h3{font-size:15px;margin:13px 0 7px;line-height:1.4}
+.fcSources,.fcRow{gap:6px;margin-top:10px}
+.fcSources button,.fcRow button{flex:1}
+.fcSources button{font-size:13px;padding:7px;min-height:34px}
+.fcSources button:last-child{flex:1.35}
+.fcRoot .fcColorKeys,.fcRoot .fcLocks{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.fcRoot .fcColorKeys button,.fcRoot .fcLocks button{gap:5px;font-size:13px;padding-inline:4px;min-height:34px}
+.fcColorKeys i{width:16px;height:16px;display:block;border-radius:6px;border:1px solid #34462730;box-shadow:0 1px 2px #11221b33}
+.fcRoot .fcLocks{grid-template-columns:1.23fr .9fr .9fr 1.23fr}
+.fcRoot .fcLocks button svg{width:14px}
+#fcNote{font-size:12px;line-height:1.65;margin-top:9px;color:#6d5d38;background:#fbf2da;border-radius:11px;padding:8px 11px}
+#fcNote:empty{display:none}
+#fcModel{color:var(--fc-accent)}
+#fcPrompt{display:block;width:100%;min-height:71px;background:#f7f8f3;border:1px solid #dbe4dc;resize:vertical;border-radius:13px;font:inherit;padding:10px 13px}
+#fcPrompt:focus{outline:2px solid var(--fc-accent)}
+.fcColors{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:10px 2px}
+.fcRoot .fcColors button{width:100%;min-width:0;padding:0;aspect-ratio:1;min-height:0;border-radius:9px;border:1px solid #0001;box-shadow:inset 0 -2px 2px #0002}
+.fcRoot .fcColors [aria-pressed=true]{outline:2px solid var(--fc);outline-offset:2px}
+.fcKnobs,.fcDiff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fcKnobs label{min-width:0;font-size:13px;padding:0}
+.fcKnobs select,.fcFloors select{padding:7px 4px;min-height:34px;width:100%;display:block;font-size:14px;border:1px solid #d6dfd6;background:#f6f8f4;border-radius:9px;margin:3px 0 0}
+.fcFloors{margin-top:10px}
+.fcFloors>div{display:grid;grid-template-columns:34px 1fr 1fr;align-items:center;gap:6px;margin-bottom:4px}
+.fcFloors label{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px}
+.fcDiff{margin:10px 0}
+.fcDiff>div{padding:15px 7px;display:flex;align-items:center;flex-direction:column;border-radius:15px;background:#f3f5ef}
+.fcDiff>div:nth-child(2){background:#fff0c4}
+.fcDiff b{font-size:24px}
+.fcPanel footer{padding:8px var(--gap) 15px;border-top:1px solid #eceae1;background:#fffdfa}
+.fcPanel footer strong{font-size:17px;font-weight:850;color:#bc5312}
+.fcPanel footer .fcRow button{min-height:46px}
+#pop.fcTrip{--fc:#183f3f;width:866px}
+#fcStudio{height:clamp(230px,48dvh,485px);overflow:hidden;border-radius:18px}
+.fcLand button{flex:1}
+@media(max-width:945px){
+ .fcRoot{--pad:12px}
+ .fcPanel{--gap:12px}
+ .fcRoot button{font-size:13px;padding-inline:10px}
+ #fcViews button{padding:6px 9px;font-size:12px}
+ .fcBar>div>span{display:none}
+}
+@media(max-width:767px) and (orientation:portrait),(max-width:640px){
+ .fcBar{height:56px}
+ .fcBar h2{margin:0 2px;font-size:17px}
+ .fcBar nav button span{display:none}
+ .fcMain{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(200px,39dvh) minmax(220px,1fr);gap:8px}
+ .fcVisual{border-radius:18px}
+ .fcVisual>.fcTitle,#fcCaption{left:10px;right:10px}
+ #fcStage{inset:15px 0 12px}
+ #fcName{font-size:16px}
+ #fcViews button,.fcRoot #fcCaption button{padding:6px;min-height:30px;border-radius:10px;font-size:11px}
+ .fcTitle{top:6px}#fcViews{gap:3px}
+ #fcCaption{bottom:7px}
+ #fcCaption small{font-size:11px}#fcCaption b{display:none}
+ #fcImage{max-height:24dvh}
+ .fcPanel{border-radius:17px}
+ .fcTabs{margin:8px 9px 5px}
+ .fcTabs button{min-height:31px;padding-block:5px}
+ .fcPanel footer{padding:5px 12px max(9px,env(safe-area-inset-bottom))}
+ .fcPanel footer .fcLine{font-size:13px;margin:0}
+ .fcPanel footer strong{font-size:14px}
+ .fcPanel footer .fcRow{margin-top:4px}
+ .fcPanel footer .fcRow button{min-height:36px}
+ #fcStudio{height:34dvh}
+ .fcTrip .fcLand button{padding:4px 2px;font-size:12px;min-height:33px}
+ .fcTrip .foot button{padding:6px 8px;font-size:13px}
+ .fcTrip .foot svg{display:none}
+}
+@media(max-width:370px){
+ .fcRoot{--pad:7px}
+ .fcRoot .fcLocks button,.fcRoot .fcColorKeys button{font-size:11px;gap:3px}
+ .fcRoot .fcRow button{padding-inline:6px;gap:4px}
+ .fcSources button{font-size:12px}
+ .fcBar button{min-height:32px;padding:4px 8px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .fcRoot{--pad:7px}.fcMain{grid-template-columns:1fr min(48vw,355px);grid-template-rows:1fr}
+ .fcBar{height:46px}.fcPanel{--gap:10px}
+ .fcTitle{top:4px;left:6px;right:6px}#fcCaption{bottom:4px}
+ #fcName{font-size:15px}
+ #fcCaption b{display:none}
+ #fcViews button{min-height:30px;padding:4px 6px}
+ .fcPanel footer{padding-block:3px 7px}.fcPanel footer .fcLine,.fcPanel footer .fcRow{margin:0}
+ .fcPanel footer .fcRow button,.fcTabs button{min-height:32px;padding:3px}
+ .fcTabs{margin-block:4px}
+ .fcMain .fcTabs button{font-size:12px}
+}

@@ -1,0 +1,109 @@
+#pop.voPop{width:964px;max-width:96vw;max-height:95dvh;overflow:auto;--voInk:#133f50;--voSea:#106d73;--voWash:#e9f5f4}
+#pop.voPop>.body{padding-top:2px;padding-bottom:12px}
+#voLab{line-height:1.45;min-width:0}
+#voLab button{font-size:13px;padding:7px 10px;border-radius:11px;min-height:35px;gap:6px;background:#edf3f7;color:#30566c}
+#voLab button[aria-pressed=true]{background:var(--voInk);color:white}
+#voLab button.voPrimary{background:var(--voSea);color:white}
+#voLab svg{width:17px;height:17px}
+.voMobile,.voSamples,.voFaces,.voTools,.voModes,.voStyles,.voStats,.voBottom,.voBottom label,.voRange{display:flex;align-items:center;gap:7px}
+.voMobile{display:none}
+.voSamples{margin-bottom:13px;background:linear-gradient(115deg,#fff4df,#f6f3ec 49%,#e0f4ef);padding:7px;border-radius:15px}
+#voLab .voSamples button{background:none;min-height:39px;padding:3px 13px 3px 7px}
+#voLab .voSamples button[aria-pressed=true]{box-shadow:0 3px 9px #273a3617;background:#fff;color:var(--voInk)}
+#voLab .voSamples .voPrimary{margin-left:auto;color:white;background:var(--voSea);padding-inline:14px}
+.voSamples canvas{width:32px;height:32px;object-fit:contain}
+.voGrid{display:grid;grid-template-columns:minmax(306px,40%) minmax(0,1fr);gap:20px}
+.voGrid section{min-width:0}
+.voFaces{margin-bottom:9px}
+.voFaces button,.voMobile button,.voStyles button{flex:1}
+#voLab .voFaces button{padding:4px 10px;min-height:40px}
+#voLab .voFaces button[aria-pressed=true]{background:var(--voWash);color:var(--voSea);box-shadow:inset 0 0 0 1.6px var(--voSea)}
+.voFaces canvas{width:27px;height:27px}
+.voPad,#voStage{position:relative;isolation:isolate;overflow:hidden;border-radius:17px}
+.voPad{background:#f8fbfc repeating-conic-gradient(#e6f0f2 0% 25%,#fafcfd 0% 50%) center/22px 22px}
+#voInk{width:100%;display:block;cursor:crosshair;touch-action:none}
+.voAbsent{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:11px;text-align:center;color:var(--voInk);font-size:13px;background:#e7f2f692}
+.voTools{margin-top:8px;gap:5px}
+#voLab .voTools button{min-width:0;flex:1;min-height:34px;font-size:12px;padding:6px 2px}
+#voLab .voTools button:first-child{flex:1.2}
+#voLab .voOptions button:first-child{flex:1}
+#voLab .voOptions button{min-height:28px;background:transparent;color:var(--voSea)}
+#voLab .voOptions button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--voSea);background:var(--voWash)}
+.voRange{font-size:12px;color:var(--voInk);min-height:31px;gap:9px}
+.voRange b{font:inherit;font-weight:675;min-width:38px}
+#voLab .voRange input{min-width:0;cursor:pointer;flex:1;height:22px;border:none;padding:0;margin:0;background:transparent;accent-color:var(--voSea)}
+.voRange output{min-width:49px;font-variant-numeric:tabular-nums;text-align:right}
+.voSwatches{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#voLab button.voPaint{background:var(--pigment);box-shadow:inset 0 0 0 1px #133f5020;min-height:24px;border-radius:8px}
+#voLab button.voPaint[aria-pressed=true]{outline:2px solid var(--voInk);outline-offset:1px}
+#voLab .voNote{font-size:12px;color:#597181;line-height:1.5;margin:7px 0 0}
+#voStage{height:clamp(252px,34dvh,370px);background:linear-gradient(to bottom,#d0eceb,#f2f6ed 62%,#faf0de)}
+#voStage>canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#voStage>canvas:active{cursor:grabbing}
+.voModes{position:absolute;left:10px;top:11px;background:#fffc;padding:3px;border-radius:12px;gap:1px}
+#voLab .voModes button{font-size:12px;padding:5px 9px;background:transparent;min-height:28px;border-radius:9px}
+#voLab .voModes button[aria-pressed=true]{background:var(--voInk)}
+#voDims{position:absolute;bottom:11px;right:12px;font-size:11px;color:var(--voInk);background:#ffffffe6;border-radius:9px;padding:5px 8px;pointer-events:none}
+#voFault{position:absolute;inset:0;display:grid;align-items:center;background:#f2f5ecef;color:#864722;text-align:center;font-size:14px;padding:40px}
+.voStats{margin:10px 1px;justify-content:space-between}
+.voStats b{font-size:15px;color:var(--voInk)}
+.voStats small{display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+#voDyes{flex:none;display:flex;flex-direction:row-reverse;padding-right:5px}
+#voDyes i{border-radius:50%;display:block;height:21px;width:21px;box-shadow:0 1px 2px #17395033;border:2px solid #fff;margin-right:-5px}
+#voLab .voStyles button{padding:6px;min-height:31px;font-size:12px}
+#voLab .voStyles button[aria-pressed=true]{background:var(--voWash);color:var(--voSea);box-shadow:inset 0 0 0 1px #a6d5ce}
+#voTune{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin-top:5px}
+#voTune label:last-child{grid-column:1/-1}
+#voSlice{min-height:67px;padding-top:5px}
+#voLab #voAudit{font-size:12px;background:#ecf7f3;color:#135f5c;padding:8px 12px;border-radius:11px;margin-top:5px;line-height:1.5}
+#voLab #voAudit:empty{display:none}
+.voBottom{margin-top:15px;border-top:1px dashed #d3dfe0;padding-top:11px;gap:20px}
+.voBottom label{white-space:nowrap;flex:1;font-size:13px;font-weight:680;color:var(--voInk)}
+#voName{min-width:0;max-width:235px;font-size:14px;padding:8px 12px}
+.voBottom small{font-size:12px;max-width:62%}
+@media(min-width:721px) and (max-width:880px){
+ #pop.voPop .body{padding-inline:15px}
+ .voGrid{gap:14px}
+ .voStats b{font-size:13px}
+ #voDyes i{width:16px;height:16px}
+ .voRange{gap:4px}
+}
+@media(max-width:720px){
+ #pop.voPop{width:464px}
+ #pop.voPop>.body{padding-inline:13px}
+ .voGrid{display:block}
+ .voMobile{display:flex;margin-bottom:8px;gap:5px}
+ #voLab[data-page=edit] .voDesign,#voLab[data-page=preview] .voInputs{display:none}
+ .voSamples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.3fr;gap:2px;padding:4px;margin-bottom:8px}
+ #voLab .voSamples button,#voLab .voSamples .voPrimary{padding:3px 2px;flex-direction:column;gap:1px;font-size:12px;margin-left:0;width:100%;height:50px}
+ .voSamples canvas{width:26px;height:26px}
+ #voLab .voMobile button{min-height:33px;font-size:13px;padding:5px}
+ #voStage{height:clamp(210px,31dvh,292px)}
+ #voLab .voModes button{font-size:11px;padding:4px 7px;min-height:24px}
+ .voModes{left:6px;top:6px}
+ #voDims{right:6px;bottom:6px;font-size:10px}
+ .voStats b{font-size:13px}
+ .voStats{margin:6px 1px}
+ #voDyes i{width:16px;height:16px;margin-right:-5px}
+ .voStats small,#voLab .voNote,#voLab #voAudit,.voBottom small{font-size:11px}
+ .voStyles{gap:4px}
+ #voLab .voStyles button{padding:5px 2px}
+ .voRange{gap:5px;min-height:30px}
+ #voTune{display:block}
+ .voBottom{display:grid;gap:6px;margin-top:10px;padding-top:10px}
+ .voBottom small{max-width:none}
+ #voName{flex:1;font-size:16px;max-width:none}
+ #pop.voPop .foot{gap:5px;padding-inline:12px}
+ #pop.voPop .foot button{min-height:42px;font-size:13px;padding:8px 6px}
+ #pop.voPop .foot svg{display:none}
+}
+@media(max-width:370px){
+ #voLab .voSamples button,#voLab .voSamples .voPrimary,#voLab .voStyles button,#voLab .voTools button{font-size:11px}
+ #voLab .voFaces button{font-size:12px;padding:4px}
+ #pop.voPop .foot button{font-size:12px}
+ .voStats b{font-size:12px}
+ #voDyes{max-width:62px;height:35px;flex-wrap:wrap}
+}
+.voExplain summary{cursor:pointer;list-style-position:inside}
+#voLab .voExplain[open] #voAudit{border-radius:11px 11px 0 0}
+#voLab #voAnalysis{font-size:12px;line-height:1.65;margin:0;border-radius:0 0 11px 11px;background:#ecf7f3;color:#385d62;padding:0 12px 10px}

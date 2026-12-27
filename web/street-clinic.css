@@ -1,0 +1,113 @@
+/* A workshop diagnostic panel. Styles are scoped to the street dialog. */
+dialog.clinic{width:990px;max-height:94dvh;--clInk:#183a50;--clRule:#dce9ef;--clGreen:#08685d;--clSoft:#e4f4f0;--clFog:#f1f6f9}
+.clinic .body{padding-bottom:10px}
+.clinic .head h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clBox,.clSide,#clRead,.clStage,.clHelp[open],.clMeta{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;color:var(--clInk)}
+.clBox p{margin:0;line-height:1.58;font-size:13px;color:#445e72}
+.clBox button{font-size:13px;min-height:36px;gap:6px;padding:7px 11px;border-radius:11px;box-shadow:none;background:var(--clFog);color:#395a71}
+.clBox button:hover{background:#deeff4}
+.clBox button svg{width:17px;height:17px}
+.clStats,.clNums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--clRule);padding:11px 6px;background:linear-gradient(120deg,#ebf5fb,#f8fbfb);border-radius:15px}
+.clStats>div,.clNums>div{display:flex;flex-direction:column;align-items:center;gap:1px}
+.clStats>div+div,.clNums>div+div{border-left:1px solid #d2e4ed}
+.clStats b,.clNums b{font-size:19px;line-height:1.2;font-weight:760;color:#155172}
+.clStats>div:nth-child(3) b{color:#ad4018}
+.clNums{grid-template-columns:repeat(3,minmax(0,1fr));border:0}
+.clNums b{font-size:16px}
+.clMain{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr);gap:16px}
+.clStage{align-content:stretch;grid-template-rows:minmax(315px,1fr) auto auto;gap:8px}
+#cl3D{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;min-height:clamp(315px,40vh,495px);background:radial-gradient(circle at center,#e5f2f9,#cae1ee)}
+#cl3D:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#5492ae31 1px,transparent 1.4px) 0 0/16px 16px;mask-image:radial-gradient(circle,#0001,#000);pointer-events:none}
+#cl3D canvas{position:absolute;display:block;top:0;left:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#cl3D canvas:active{cursor:grabbing}
+#cl3D>p{margin:24px}
+.clZoom,.clTag{position:absolute;z-index:1;top:12px}
+.clZoom{right:12px;display:grid;gap:6px}
+.clBox button.clIcon{border-radius:10px;flex:none;width:34px;min-height:34px;padding:6px}
+.clZoom button.clIcon{background:#ffffffed;box-shadow:0 2px 10px #17385017}
+.clTag{left:12px;background:#173750e8;color:white;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:650;pointer-events:none}
+.clViews,.clTabs,.clLegend,.clStep,.clFoot,.clTrial,.clTools,.clTargets,.clChips{display:flex;align-items:center;gap:7px}
+.clViews button,.clTabs button{flex:1}
+.clBox button[aria-pressed=true],.clBox button.clCTA{background:var(--clGreen);color:white}
+.clTabs{background:var(--clFog);border-radius:13px;padding:4px;gap:4px}
+.clBox button.clCTA{min-height:40px;font-size:13px}
+.clLegend,.clChips{font-size:12px;color:#496174;justify-content:center;gap:6px 13px}
+.clChips,.clLegend,.clTools,.clTargets{flex-wrap:wrap}
+.clMark,.clChips span{display:inline-flex;align-items:center;gap:5px}
+.clMark:before,.clChips i{content:"";width:10px;height:10px;border-radius:3px;background:var(--clMark,#c0d9e2);flex:none}
+.clAmber{--clMark:#ff8b26}
+.clRed{--clMark:#e7485a}
+.clGreen{--clMark:#05a58d}
+.clDot:before{background:none;border:1px dashed #b54234}
+.clStep select{flex:1;min-width:0;padding:7px 6px;border:1px solid var(--clRule);border-radius:10px;font-size:13px;background:white;min-height:36px}
+.clNotice,.clFix,.clMeta,.clEmpty,.clTrial{border-radius:14px;padding:12px 14px}
+.clNotice{background:#fff2d9}
+.clNotice.tier1{background:#ffeadf}
+.clNotice.tier3{background:var(--clFog)}
+.clNotice b{display:block;font-size:16px;line-height:1.44;margin:3px 0 4px}
+.clNotice small{font-weight:650;color:#84451a}
+.clNotice p{color:#5d4c3a}
+.clNotice.tier3 :is(p,small){color:#476377}
+.clFix,.clTrial{background:var(--clSoft);color:var(--clGreen)}
+.clFix p{color:#286557;margin-top:3px}
+.clMeta{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;background:var(--clFog);font-size:13px}
+.clMeta span{color:#315e7f;font-size:12px}
+.clMeta small{grid-column:1/-1}
+.clBox .clTargets button{padding:5px 7px;font-size:12px;min-height:30px;background:#ebf4f9}
+.clTargets{gap:5px}
+.clEmpty{display:grid;justify-items:center;text-align:center;gap:10px;background:var(--clSoft);padding:24px 16px}
+.clEmpty>svg{width:36px;height:36px;color:var(--clGreen)}
+.clTrial{justify-content:space-between;gap:12px}
+.clTrial small{margin-left:12px}
+.clTrial button{background:white;color:var(--clGreen)}
+.clHelp{background:#f5f9fc;border-radius:12px;padding:9px 12px}
+.clHelp summary{font-size:13px;cursor:pointer;font-weight:650;color:#28536a}
+.clHelp p{font-size:12px}
+.clFoot{width:100%;gap:9px}
+.clFoot button{flex:auto;min-height:43px}
+.clFoot button.primary{flex:1}
+@media(max-width:800px){
+ .clinic .body{padding:3px 13px 10px}
+ .clinic .head{padding:11px 14px}
+ .clinic h2{font-size:16px}
+ .clinic .foot{padding:9px 12px 12px}
+ .clBox,.clMain,.clSide,#clRead{gap:8px}
+ .clMain{grid-template-columns:minmax(0,1fr)}
+ .clStage{grid-template-rows:clamp(208px,32vh,320px) auto auto;gap:6px}
+ #cl3D{min-height:0}
+ .clBox button{font-size:12px;padding:6px 8px;gap:4px}
+ .clBox button svg{width:16px;height:16px}
+ .clStats{padding:9px 2px}
+ .clStats b{font-size:17px}
+ .clStats small,.clNums small{font-size:11px}
+ .clFoot{gap:5px}
+ .clFoot button{padding-inline:7px;min-height:41px;font-size:13px;gap:4px}
+ .clFoot button svg{width:16px;height:16px}
+ .clTrial small{margin:2px 0 0;display:block}
+ .clViews,.clTabs,.clStep{gap:5px}
+ .clNotice,.clFix,.clMeta,.clTrial{padding:10px 12px}
+ .clTag{top:8px;left:8px;font-size:11px}
+ .clZoom{top:8px;right:8px}
+ .clLegend,.clChips{gap:4px 9px;font-size:11px}
+}
+@media(max-width:470px){
+ .clFoot button:not(:last-child) svg{display:none}
+ .clFoot button{font-size:12px}
+ .clBox button.clIcon{width:31px;min-height:31px}
+ .clBox button svg{width:15px;height:15px}
+ .clStage{grid-template-rows:clamp(196px,30vh,285px) auto auto}
+ .clStats small{font-size:10px}
+ .clTabs{padding:3px}
+}
+@media(max-width:360px){
+ .clFoot button svg,.clViews button svg{display:none}
+ .clBox button{padding-inline:5px}
+ .clBox .clMeta b{font-size:12px}
+}
+.clEntry{padding:9px 12px;color:#265570;font-size:13px;background:#f1f6f9;border-radius:11px}
+.clEntry summary{font-weight:650;cursor:pointer}
+.clEntry[open]{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.clEntry :is(select,input){border:1px solid #d4e5ed;border-radius:8px;min-width:0;width:100%;padding:8px;background:#fff}
+.clEntry button{background:#d8ebf2;color:#1e4e67}
+.clEntry #clSaved{color:var(--clGreen)}
+@media(min-width:801px){.clStage{position:sticky;top:68px;max-height:640px}.clMain:has(.clEntry[open]) .clStage{align-self:start}}

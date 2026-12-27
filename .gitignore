@@ -1,0 +1,17 @@
+.cache/
+node_modules/
+.DS_Store
+__pycache__/
+tmp/
+/连接部署服务器.command
+/*.zip
+/交付验收.md
+.env*
+*.key
+*.pem
+*.log
+*.gguf
+*.sqlite*
+!data/bricks.sqlite
+*.sock
+/dist/

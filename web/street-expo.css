@@ -1,0 +1,122 @@
+/* The Conservatory. All HUD controls stay on the outer edges of the stage. */
+#expoHall,.expoBody{--forest:#174243;--paper:#fffbeb;--gold:#ffcd66}
+#expoHall{position:fixed;inset:0;z-index:36;overflow:hidden;outline:none;background:#b4e8f5;color:var(--forest);touch-action:none;isolation:isolate}
+#expoHall:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#102c3f29,transparent 17%,transparent 76%,#122d3c42);z-index:1}
+#expoHall button{font-size:14px;padding:10px 15px;gap:7px;min-height:44px}
+#expoView,#expoView canvas,#expoSigns,#expoGuests{position:absolute;inset:0;display:block;touch-action:none}
+#expoView canvas{cursor:grab}
+#expoSigns,#expoGuests{pointer-events:none;overflow:hidden;z-index:2}
+#expoHall .expoLabel,#expoGuests span{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:top left;border:1px solid #fff7d82b;background:#143637eb;color:#fff9e7;font-weight:550;box-shadow:0 2px 7px #132c3524;border-radius:24px;padding:7px 13px;font-size:13px;min-height:34px;transition:none;gap:5px;pointer-events:auto}
+#expoHall .expoLabel b,#expoGuests span{overflow:hidden;text-overflow:ellipsis;max-width:152px}
+#expoHall .expoLabel.focus{border-color:#ffda83;color:#ffdf89}
+#expoHall .expoLabel:after{content:"";position:absolute;bottom:-6px;left:calc(50% - 6px);border:6px solid transparent;border-top-color:#143637eb;border-bottom:0}
+#expoHall .expoLabel.winner{background:#ffce64;color:#522e0d;border-color:#ffeac0}
+#expoHall .expoLabel.winner:after{border-top-color:#ffce64}
+#expoHall .expoLabel svg{width:14px;height:14px;color:#ffcd6b}
+#expoHall .expoLabel.winner svg{color:#a34d09}
+#expoGuests span{min-height:25px;font-size:12px;pointer-events:none;background:#effdf0ed;color:#15403f}
+.expoHeader,.expoBrand,.expoRight,.expoBottom,.expoDock,.expoStep,.expoActions,.expoTheme{display:flex;align-items:center}
+.expoHeader{position:absolute;z-index:4;left:var(--p);right:var(--p);top:max(var(--p),env(safe-area-inset-top));justify-content:space-between;gap:10px;pointer-events:none}
+.expoHeader button{pointer-events:auto}
+.expoBrand,.expoDock,#expoHelp,.expoTheme,#expoHall .expoHelp{background:#143b3ded;box-shadow:0 8px 26px #12293129,0 1px 3px #1126371c;color:var(--paper);border:1px solid #fff6cb40;backdrop-filter:blur(13px)}
+.expoBrand{border-radius:21px;padding:5px 20px 5px 6px;gap:12px}
+#expoHall .expoBack{padding:10px;width:45px;color:var(--paper);background:#ffffff18;border-radius:16px}
+.expoBrand strong{font-size:18px;letter-spacing:.06em}
+.expoBrand small,#expoSummary small,.expoTheme small{display:block;color:#c1e9db;font-size:12px;margin-top:2px}
+.expoRight{gap:9px}
+#expoHall .expoHelp{padding:10px;width:46px;border-radius:17px}
+#expoHall .expoOffer,#expoHall .expoVote{background:linear-gradient(#ffe198,#ffc34d);box-shadow:inset 0 -3px #db9328,0 3px 10px #4830151c;color:#452c0a}
+#expoHall .expoOffer{min-height:48px;border-radius:17px;font-size:15px}
+.expoTheme{position:absolute;left:50%;transform:translateX(-50%);padding:10px 17px;gap:10px;border-radius:24px;white-space:nowrap}
+.expoTheme small{color:#ffd67e;margin:0;padding-right:9px;border-right:1px solid #ffda8844}
+.expoTheme b{font-size:14px;letter-spacing:.05em}
+.expoBottom{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:max(var(--p),env(safe-area-inset-bottom));flex-direction:column;gap:11px;width:min(660px,96vw);pointer-events:none}
+#expoHelp{padding:6px 13px;font-size:12px;font-weight:600;border-radius:19px}
+#expoHelp small{display:none;color:var(--paper)}
+.expoDock{border-radius:24px;padding:9px;gap:11px;pointer-events:auto;width:100%}
+.expoStep{flex:1;min-width:0;gap:12px}
+#expoSummary{flex:1;min-width:0}
+#expoSummary span,#expoSummary small,#expoSummary strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+#expoSummary strong{font-size:18px;line-height:1.5;letter-spacing:.025em}
+#expoSummary small{color:#ffd986}
+#expoSummary span{font-size:12px;color:#d9f2e7;font-weight:500}
+#expoHall .expoStep button{padding:0;width:40px;background:#fff7e515;min-height:52px;flex:none}
+.expoActions{gap:7px}
+#expoHall .expoActions button{min-height:54px;border-radius:16px}
+#expoHall .expoTake{background:var(--paper);color:#194541}
+#expoHall .expoVote svg{width:17px;color:#925108}
+#expoHall .expoVote.marked{opacity:1;background:#ffdc89;color:#694813;box-shadow:none}
+#expoToast,#expoReconnect,#expoLoading{position:absolute;z-index:5;top:calc(var(--p) + 69px);left:50%;transform:translateX(-50%);font-weight:700;text-align:center;max-width:min(90vw,430px);width:max-content;background:var(--paper);color:var(--forest);border-radius:18px;padding:11px 17px;box-shadow:var(--shadow);font-size:14px}
+#expoToast{pointer-events:none}
+#expoReconnect{top:40%}
+#expoLoading{top:48%;display:flex;gap:8px}
+#expoLoading svg{color:#e59629}
+#expoStick{display:none;position:absolute;left:16px;bottom:166px;background:#123e4555;border:2px solid #fffa;border-radius:50%;place-items:center;width:86px;height:86px;z-index:4;touch-action:none}
+#expoStick i{display:block;border-radius:50%;box-shadow:0 2px 8px #15313e22;background:var(--paper);width:35px;height:35px}
+.expoBody{font-size:14px;user-select:text}
+.expoBody button{font-size:14px;gap:6px}
+.expoBody textarea{display:block;font:inherit;font-size:16px;color:var(--ink);width:100%;padding:11px 13px;background:#f6faf9;border:1px solid #d4e4e3;resize:vertical;border-radius:14px;margin-top:7px;user-select:text}
+.expoBody label{font-weight:700}
+.expoBody .note{color:#285251;background:#e9f6ef}
+.expoMenu,.expoGrid,.expoTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.expoMenu button{padding:10px 7px}
+.expoTabs{background:#eaf1f1;padding:4px;margin:0 0 12px;border-radius:16px}
+.expoTabs button{background:transparent}
+.expoTabs .selected{background:white;box-shadow:0 1px 3px #103c4320;color:#12635c}
+.expoGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.expoGrid button{display:grid;justify-content:stretch;place-items:center;padding:10px 8px;gap:4px;background:#f0f6f5}
+.expoGrid img{width:130px;max-width:100%}
+.expoGrid strong{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.expoPager{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:10px}
+.expoTakeCard,.expoCallout{border-radius:16px;background:linear-gradient(120deg,#dff4ec,#fff6d7);padding:14px 17px;display:flex;gap:12px;align-items:center;margin-bottom:13px}
+.expoTakeCard h3{font-size:19px;margin-top:4px}
+.expoTakeCard img{width:38%}
+.expoCallout svg{color:#e29331;width:36px;height:36px}
+#pop:has(.expoBody) .primary{color:var(--paper);background:var(--forest)}
+@media(pointer:coarse){#expoStick{display:grid}#expoHelp span{display:none}#expoHelp small{display:block}}
+@media(max-width:760px){
+ #expoHall .expoLabel{font-size:12px;padding:6px 10px;gap:4px}
+ #expoHall .expoLabel b{max-width:118px}
+ .expoHeader{align-items:flex-start}
+ .expoTheme{top:57px;padding:6px 11px}
+ .expoTheme b{font-size:12px}
+ .expoBrand{padding:4px 10px 4px 4px;border-radius:17px;gap:6px}
+ .expoBrand strong{font-size:15px}
+ .expoBrand small{font-size:11px;margin-top:1px}
+ #expoHall .expoBack,#expoHall .expoHelp{width:37px;padding:7px;min-height:40px;border-radius:14px}
+ #expoHall .expoOffer{padding:9px 11px;min-height:43px;border-radius:14px;font-size:14px;gap:4px}
+ #expoToast{top:calc(var(--p) + 100px);font-size:13px}
+ .expoDock{flex-direction:column;gap:9px;border-radius:20px}
+ .expoStep,.expoActions{width:100%}
+ #expoHall .expoActions button{flex:1;min-height:43px;padding:10px 7px;border-radius:13px}
+ #expoSummary{text-align:center}
+ #expoSummary strong{font-size:16px}
+ #expoSummary small{font-size:11px}
+ .expoBottom{max-width:450px;width:94vw;bottom:max(10px,env(safe-area-inset-bottom));gap:7px}
+ #expoStick{left:7px;bottom:142px;width:68px;height:68px}
+ #expoStick i{width:30px;height:30px}
+ #expoHelp{padding:4px 10px}
+ #expoHelp small{display:block}#expoHelp span{display:none}
+ .expoGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .expoGrid img{width:106px}
+ .expoGrid button{font-size:13px}
+ .expoMenu button{font-size:13px}
+}
+@media(max-width:370px){.expoRight{gap:5px}#expoHall .expoOffer svg{display:none}#expoHelp{padding-inline:6px}#expoHelp small{font-size:11px}}
+@media(max-height:545px){
+ .expoHeader{top:7px;left:8px;right:8px}
+ .expoBrand{padding:2px 10px 2px 3px;gap:5px}
+ .expoBrand strong{font-size:14px}
+ .expoBrand small,.expoTheme,#expoHelp,#expoSummary span{display:none}
+ #expoHall .expoHeader button{min-height:36px;font-size:12px}
+ .expoBottom{bottom:8px;width:min(77vw,580px);max-width:580px;left:53%}
+ .expoDock{flex-direction:row;gap:6px;padding:5px;border-radius:16px}
+ .expoActions{width:auto;gap:3px}
+ #expoHall .expoActions button{min-height:41px;padding:8px;font-size:12px}
+ .expoStep{gap:5px}
+ #expoHall .expoStep button{width:32px;min-height:38px}
+ #expoSummary strong{font-size:14px}
+ #expoSummary small{font-size:10px}
+ #expoStick{bottom:14px;left:8px;width:72px;height:72px}
+ #expoHall .expoLabel{min-height:24px;padding:5px 9px;font-size:11px}
+}
