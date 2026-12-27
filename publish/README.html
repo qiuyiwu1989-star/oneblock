@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>发布一块世界 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../publish/README.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>发布一块世界</h1>
+<p>本项目的公开版本是静态试玩站。入口为 index.html，原零件库在 library.html。只提供浏览器端玩法和估价演示。联机、真实模型、订单服务和内部交接数据库不进入静态目录。Agent Bus 公开议题按需从 GitHub 读取，协作记录通过登录主机读写。</p>
+<h2 id="chapter-1">本地构建</h2>
+<p>使用干净的 Git 检出，先审查公开文件。构建脚本读取 Git 跟踪的文件在磁盘上的内容。不要从含真实资料的修改副本发布。</p>
+<pre><code class="language-sh">python3 -m pip install markdown-it-py==3.0.0
+python3 publish/test_bus.py
+python3 publish/build.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory .cache/site
+</code></pre>
+<p>检查首页、memory.html、bus.html 和 agent.json。GitHub Pages 使用 gh-pages 分支根目录的静态产物。主分支保留源代码，发布时不上传运行目录。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">本地构建</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

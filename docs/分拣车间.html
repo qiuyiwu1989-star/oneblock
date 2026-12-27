@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>分拣车间 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/分拣车间.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>分拣车间</h1>
+<p>把一件 16 × 16 的作品变成一套分袋任务。可以沿着小车找料、补件、看封口，最后拿到印有自己作品的模拟样盒封面。<strong>这是本机玩具演示，不连接仓库、机器人或订单系统。</strong></p>
+<h2 id="chapter-1">第一次玩</h2>
+<ol>
+<li>在街上点开作品详情，选「模拟分拣」。也可以从作品架点「分拣车间」，或在手册的实物页进入。直接打开 <a href="../street.html?play=factory">一套作品的车间</a> 时优先选附近建筑。下拉框可换街边作品和收藏，切换会重新开始。</li>
+<li>以初始的晨光咖啡为例，先点「拣一件」。金色边框标出当前料格，机械手从 A1 取走沙色 16 × 16 薄板，放入 01 号袋。封好后停在第 2 步。再点「装完这袋」，就能看到已装 13 件、已封 2 袋。</li>
+<li>试试「缺料挑战」。红叉表示小车在等补料，对照任务卡的件号、颜色与外形来选。错选不会增加已装数量。卡住时点「给我提示」或「请小车代选」。暂停时答对会演完这一件，播放时答对会恢复此前的播放。若手里已有积木，会先把它装好，再停在下一件。</li>
+<li>「开始分拣」可以连续完成整套。速度可调到 64 倍，也可直接「快进整套」。展开任意步骤查看袋号、缩略图、款色、候选元素号和目标数量。点「回到当前袋」重新跟随。</li>
+<li>结束时会出现一盒晨光咖啡，封面标明 <strong>290 件、41 袋</strong>。用「放大样盒」「保存封面」查看或下载 1024 × 648 的 PNG。图片含作品标题，长标题只显示前十个字符和省略号。给朋友看前请检查标题。文件名使用图纸版本，不含订单、邀请码或私密回执。</li>
+</ol>
+<p>拖动舞台可以改变视角。键盘聚焦画布后用方向键，按 Home 回正。从车间点「3D 跟拼」再返回会保留进度并暂停。切到后台也会暂停。关掉车间后清除这一轮演示进度。</p>
+<h2 id="chapter-2">为什么数字和实物清单能对上</h2>
+<ul>
+<li>只接收作品名称和积木坐标、件号、颜色、朝向。用当前库重新校验、生成清单和步骤，忽略外部传入的单价、订单与自报数量。同一版图纸和库产生相同的任务顺序。</li>
+<li>按<a href="../docs/材料篮与交付.html">材料篮</a>单款、一套、整套配齐的分袋规则，每个搭建步骤一袋，每袋 1 至 12 件。袋号 <code>01-01-003</code> 表示第 1 款、第 1 套、第 3 步。每个零件索引必须出现在正确袋中且只出现一次。初始晨光咖啡共 60 种款色。玩家自备件和商家可用量均不影响这轮练习。</li>
+<li>一格展示同款色的一件代表件。优先保留上一袋的位置，空位预摆接下来会用到的款色。料盘按步轮换。颜色、款式、凸点阵列和数量来自图纸，大小按格缩放。袋中的排列、盒型和运动速度均为示意，不能推算包装容积、夹具、生产节拍或现货。</li>
+<li>商家按已冻结的<strong>实际供货范围</strong>核对单品、合单或补缺件时，用<a href="../docs/本机配货台.html">本机配货台</a>里的「机器人预演」。两处播放都不会写入拣件或出库记录。试制条件见<a href="../docs/材料准确性与出库门槛.html">材料准确性与出库门槛</a>。</li>
+</ul>
+<h2 id="chapter-3">复测</h2>
+<pre><code class="language-sh">node scripts/test_factory.cjs
+node scripts/test_factory.cjs --browser
+</code></pre>
+<p>第一条只需 Node，覆盖 7 个样板、12 个顺序打乱的图纸、787 种有候选元素的款色、错袋拦截、连续播放、补料和 2,500 件上限。第二条需要已有的 Playwright 与 Chromium，使用独立离线页面验证 320 到 1,280 像素宽度、完整播放、作品架及跟拼往返、封面导出和第二个 WebGL 上下文不可用时的平面回退。</p>
+<p>本次 1,280 × 860 的无界面 Chromium 抽测，画布为 279,414 像素，约每秒绘制 25 帧。帧率随设备与负载变化。暂停后不持续重绘，拖动、缩放窗口等变化会触发重绘。网页主街本身仍需要 WebGL。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">第一次玩</a><a href="#chapter-2">为什么数字和实物清单能对上</a><a href="#chapter-3">复测</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

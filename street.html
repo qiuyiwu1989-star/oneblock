@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的第一条街 · 积木工厂</title>
+<link rel="stylesheet" href="web/street.css">
+<link rel="stylesheet" href="web/street-workshop.css">
+<link rel="stylesheet" href="web/street-market.css">
+<link rel="stylesheet" href="web/street-social.css">
+<link rel="stylesheet" href="web/street-studio-photo.css">
+<link rel="stylesheet" href="web/street-expo.css">
+<link rel="stylesheet" href="web/street-relay.css">
+<link rel="stylesheet" href="web/street-sail.css">
+<link rel="stylesheet" href="web/street-drive.css">
+<link rel="stylesheet" href="web/street-volume.css">
+<link rel="stylesheet" href="web/street-garden.css">
+<link rel="stylesheet" href="web/street-series.css">
+<link rel="stylesheet" href="web/street-tower.css">
+<link rel="stylesheet" href="web/street-outing.css">
+<link rel="stylesheet" href="web/street-gift.css">
+<link rel="stylesheet" href="web/street-home.css">
+<link rel="stylesheet" href="web/street-wish.css">
+<link rel="stylesheet" href="web/street-postride.css">
+<link rel="stylesheet" href="web/street-product.css">
+<link rel="stylesheet" href="web/street-mini.css">
+<link rel="stylesheet" href="web/street-invite.css">
+<link rel="stylesheet" href="web/street-cobuild.css">
+<link rel="stylesheet" href="web/street-interior-rain.css">
+<link rel="stylesheet" href="web/street-atlas.css">
+<link rel="stylesheet" href="web/street-scan.css">
+<link rel="stylesheet" href="web/street-stockroom.css">
+<link rel="stylesheet" href="web/street-album.css">
+<link rel="stylesheet" href="web/street-retail.css">
+<link rel="stylesheet" href="web/street-clinic.css">
+<link rel="stylesheet" href="web/street-discovery.css">
+<link rel="stylesheet" href="web/street-tryon.css">
+<link rel="stylesheet" href="web/street-expedition.css">
+<link rel="stylesheet" href="web/street-facade.css">
+<link rel="stylesheet" href="web/street-factory.css">
+<link rel="stylesheet" href="web/street-flight.css">
+<link rel="stylesheet" href="web/street-park.css">
+<link rel="stylesheet" href="web/street-city.css">
+<link rel="stylesheet" href="web/street-train.css">
+<link rel="stylesheet" href="web/street-portal.css">
+</head>
+<body>
+<main id="city" aria-label="我的第一条街，拖动转动视角，点地面行走，点建筑看价格"></main>
+<div id="labels"></div>
+<div id="header">
+ <button class="panel brand" id="map"><span id="badge"></span><span class="title"><strong id="areaName">我的第一条街</strong><small id="status"></small></span><i data-i="chevron-down"></i></button>
+ <div class="row top">
+  <button id="person" class="panel"><img id="profile" alt=""><span>我的人仔</span><i data-i="camera"></i></button>
+  <button class="panel round" id="postOffice" aria-label="街坊邮局" title="街坊邮局"><i data-i="mail"></i><small data-post-count hidden></small></button>
+  <button class="panel round" id="market" aria-label="材料篮" title="材料篮"><i data-i="shopping-bag"></i><small id="bagCount" hidden></small></button>
+  <button class="panel round" id="help" aria-label="小砌带路" title="小砌带路，搜索玩法（/）"><i data-i="circle-help"></i></button>
+  <button class="sun" id="invite" aria-label="邀请好友" title="邀请好友"><i data-i="users"></i><span>邀请好友</span></button>
+ </div>
+</div>
+<section id="play">
+ <div id="explore"><button id="folio" title="造物手册（Q）"><i data-i="book-open"></i><span>造物手册</span><kbd>Q</kbd></button><button id="kits" title="模块工坊（K）"><i data-i="boxes"></i><span>模块工坊</span></button><button id="beyond" title="探索世界（M）"><i data-i="orbit"></i><span>探索世界</span><small id="coordinates">0,0</small></button><button id="partner" data-do="buildCity" title="小砌造城（G）"><i data-i="spark"></i><span>小砌造城</span></button></div>
+ <button id="landPin" hidden></button>
+ <button id="smallGuide" hidden></button>
+ <div id="welcome" hidden></div>
+ <button id="mission"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v6m0-3-6-1m6 2 6-3" stroke="#418566" stroke-width="3" fill="none"/><path d="M8 6a4 4 0 0 1 8 0 4 4 0 0 1 2 8 4 4 0 0 1-6 3 4 4 0 0 1-6-3 4 4 0 0 1 2-8" fill="#fa6554"/><circle cx="12" cy="10" r="3.5" fill="#ffd650"/></svg><span>街坊任务 · 送盆花</span></button>
+ <button id="outingLive" data-do="outLive" hidden></button>
+ <div id="residents"></div>
+ <button id="storyRun" hidden></button>
+ <div id="localTime"><button id="fair" title="灯会 · 点亮花灯"><i data-i="lantern"></i><span>沿海灯会</span><b id="litCount">0 / 3</b></button><button id="climate" aria-label="选择街区时刻" title="选择街区时刻"><i data-i="sun"></i></button></div>
+ <button id="mini" class="panel" title="街区地图和快速到达">
+  <canvas width="400" height="152" id="chart"></canvas>
+  <span><i data-i="map-pin"></i><strong id="address"></strong><i data-i="map"></i></span>
+ </button>
+ <div id="tip" hidden></div>
+ <div id="dock">
+  <div class="panel" id="actions">
+   <button id="new" class="sun"><i data-i="hammer"></i>搭建房子<kbd>B</kbd></button>
+   <button id="door" hidden><i data-i="door"></i>进屋<kbd>R</kbd></button>
+   <button id="select"><i data-i="box"></i><span id="current">查看模组</span><kbd>E</kbd></button>
+  </div>
+  <div id="keys"><kbd>W A S D</kbd> 移动　<kbd>空格</kbd> 跳跃　<i data-i="mouse"></i> 拖动环视　点击建筑看价</div>
+ </div>
+ <div id="stick" aria-label="方向摇杆"><b></b></div>
+ <button id="jump" class="panel round" title="跳跃"><i data-i="jump"></i></button>
+</section>
+<div class="row" id="views">
+ <button class="panel round" id="streetShot" aria-label="街拍相机" title="街拍相机（C）"><i data-i="camera"></i></button>
+ <button class="panel round" id="postReact" aria-label="打个招呼" title="打个招呼"><i data-i="smile"></i></button>
+ <button class="panel round" id="overview" title="全景 / 俯视（V）"><i data-i="scan"></i></button>
+ <button class="panel round" id="reset" title="回正视角（F）"><i data-i="target"></i></button>
+</div>
+<section id="studioRoom" hidden>
+ <div class="insideTop">
+  <div class="whereCard"><button class="out" data-do="out" aria-label="返回街上" title="返回街上 (R)"><i data-i="chevron-left"></i><span>回街上</span></button>
+   <div><h2 id="roomName">云海咖啡馆</h2><small id="where"></small></div>
+  </div>
+  <div class="roomOptions">
+   <button id="album" title="我的星星手账" aria-label="我的星星手账"><i data-i="book-open"></i></button>
+   <button id="postcard" aria-label="拍明信片" title="拍明信片"><i data-i="camera"></i><span>拍明信片</span></button>
+   <button id="houseInvite" title="邀请好友来做客" aria-label="邀请好友来做客"><i data-i="users"></i><span>邀请做客</span></button>
+  </div>
+ </div>
+ <div id="objects"></div>
+ <button id="roomShop" data-do="rsInside" aria-label="街坊小店">街坊小店</button>
+ <button id="insideLetter" hidden></button>
+ <div id="saveLight" hidden><b id="whichLight"></b><button data-do="undoLight">还原</button><button data-do="acceptLight">保存到房间</button></div>
+ <div class="roomFoot">
+  <div id="roomAct">
+   <button id="roomView"></button><button id="getStar"></button><button id="plan"><i data-i="paint-bucket"></i>布置房间<kbd>B</kbd></button>
+  </div>
+  <div class="roomKeys">W A S D 走动　·　点击地板寻路　·　拖动环视　·　R 出门</div>
+ </div>
+ <aside id="furniture" hidden></aside>
+</section>
+<section id="edit" hidden>
+ <div id="work"></div>
+ <aside id="palette"></aside>
+</section>
+<dialog id="pop"></dialog>
+<div id="info" role="status"></div>
+<input type="file" id="import" accept="application/json,.json" hidden>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/icons.js"></script>
+<script src="web/library.js"></script><script src="web/model.js"></script><script src="web/street-ldraw.js"></script>
+<script src="vendor/jsfeat.min.js"></script><script src="vendor/frontalface.js"></script>
+<script src="web/photo-engine.js"></script><script src="web/photo-input.js"></script>
+<script src="web/print.js"></script>
+<script src="web/street-builds.js"></script>
+<script src="web/street-architect.js"></script><script src="web/street-infinity.js"></script>
+<script src="web/street-guide.js"></script><script src="web/street-travel.js"></script><script src="web/street-api.js"></script>
+<script src="web/street-previews.js"></script><script src="web/street-art.js"></script><script src="web/street-lens.js"></script><script src="web/street-keepsakes.js"></script>
+<script src="web/street-interior-rain.js"></script><script src="web/street-interior.js"></script><script src="web/street-room.js"></script>
+<script src="web/street-brickwork.js"></script><script src="web/street-fair-core.js"></script>
+<script src="web/street-ambience.js"></script>
+<script src="web/street-story-core.js"></script>
+<script src="web/street-drive-core.js"></script><script src="web/street-traffic.js"></script>
+<script src="web/street-scene.js"></script>
+<script src="web/street-review.js"></script><script src="web/street-cohesion.js"></script><script src="web/street-finishes.js"></script>
+<script src="web/street-kit-check.js"></script>
+<script src="web/street-kits.js"></script>
+<script src="web/street-kit-shops.js"></script>
+<script src="web/street-kit-camera.js"></script>
+<script src="web/street-kit-sky.js"></script><script src="web/street-kit-carnival.js"></script>
+<script src="web/street-kit-view.js"></script>
+<script src="web/street-copilot-tools.js"></script>
+<script src="web/street-harness.js"></script>
+<script src="web/street-kit-advisor.js"></script>
+<script src="web/street-coach.js"></script>
+<script src="web/street-kit-room.js"></script>
+<script src="web/street-assembly.js"></script>
+<script src="web/street-shelf.js"></script>
+<script src="web/street-market-core.js"></script><script src="web/street-market-supply.js"></script><script src="web/street-market.js"></script>
+<script src="web/street-social-core.js"></script><script src="web/street-social.js"></script>
+<script src="web/street-fair.js"></script>
+<script src="web/street-island-core.js"></script><script src="web/street-island-art.js"></script><script src="web/street-island.js"></script>
+<script src="web/street-story.js"></script>
+<script src="web/street-studio-photo-core.js"></script><script src="web/street-studio-photo.js"></script>
+<script src="web/street-expo-core.js"></script><script src="web/street-expo-scene.js"></script><script src="web/street-expo.js"></script>
+<script src="web/street-draw-core.js"></script><script src="web/street-draw.js"></script>
+<script src="web/street-relay-core.js"></script><script src="web/street-relay-scene.js"></script><script src="web/street-relay.js"></script>
+<script src="web/street-sail-core.js"></script><script src="web/street-sail-art.js"></script><script src="web/street-sail.js"></script>
+<script src="web/street-stockroom-core.js"></script><script src="web/street-scan-core.js"></script><script src="web/street-scan.js"></script><script src="web/street-stockroom.js"></script>
+<script src="web/street-retail-scene.js"></script>
+<script src="web/street-camera.js"></script>
+<script src="web/street-paths.js"></script>
+<script src="web/street-discovery.js"></script>
+<script src="web/street-passport.js"></script>
+<script src="web/street-buddy-core.js"></script><script src="web/street-buddy-scene.js"></script><script src="web/street-buddy.js"></script>
+<script src="web/street-album-core.js"></script><script src="web/street-album.js"></script>
+<script src="web/street-retail-core.js"></script><script src="web/street-retail.js"></script>
+<script src="web/street-clinic-core.js"></script><script src="web/street-clinic.js"></script>
+<script src="web/street-drive-scene.js"></script><script src="web/street-drive.js"></script>
+<script src="web/street-volume-core.js"></script><script src="web/street-volume.js"></script>
+<script src="web/street-garden-core.js"></script><script src="web/street-garden-scene.js"></script><script src="web/street-garden.js"></script>
+<script src="web/street-jiangnan.js"></script><script src="web/street-starlight.js"></script><script src="web/street-curator-core.js"></script>
+<script src="web/street-series-core.js"></script><script src="web/street-series-scene.js"></script><script src="web/street-curator.js"></script><script src="web/street-series.js"></script>
+<script src="web/street-tower-core.js"></script><script src="web/street-tower-scene.js"></script><script src="web/street-tower.js"></script>
+<script src="web/street-outing-core.js"></script><script src="web/street-outing-scene.js"></script><script src="web/street-outing.js"></script>
+<script src="web/street-atlas-core.js"></script><script src="web/street-atlas-scene.js"></script><script src="web/street-atlas.js"></script>
+<script src="web/street-cobuild-core.js"></script><script src="web/street-cobuild-scene.js"></script><script src="web/street-cobuild.js"></script>
+<script src="vendor/qrcodegen.js"></script><script src="web/street-invite.js"></script>
+<script src="web/street-mini-core.js"></script><script src="web/street-mini-scene.js"></script><script src="web/street-mini.js"></script>
+<script src="web/street-dollhouse-core.js"></script><script src="web/street-home-core.js"></script><script src="web/street-home-index.js"></script><script src="web/street-home.js"></script>
+<script src="web/street-wish-core.js"></script><script src="web/street-wish.js"></script>
+<script src="web/street-postride-core.js"></script><script src="web/street-postride-scene.js"></script><script src="web/street-postride-paper.js"></script><script src="web/street-postride.js"></script>
+<script src="web/street-product.js"></script>
+<script src="web/street-gift-core.js"></script><script src="web/street-gift-view.js"></script><script src="web/street-gift.js"></script>
+<script src="web/street-tryon-core.js"></script>
+<script src="web/street-tryon-scene.js"></script>
+<script src="web/street-tryon.js"></script>
+<script src="web/street-landmarks.js"></script>
+<script src="web/street-trunk.js"></script>
+<script src="web/street-expedition-core.js"></script>
+<script src="web/street-expedition.js"></script>
+<script src="web/street-facade-bricks.js"></script>
+<script src="web/street-facade-core.js"></script>
+<script src="web/street-facade-plan.js"></script>
+<script src="web/street-facade-neighbors.js"></script>
+<script src="web/street-facade.js"></script>
+<script src="web/street-factory-core.js"></script>
+<script src="web/street-factory-scene.js"></script>
+<script src="web/street-factory.js"></script>
+<script src="web/street-skyplane.js"></script>
+<script src="web/street-flight-core.js"></script>
+<script src="web/street-flight-scene.js"></script>
+<script src="web/street-flight.js"></script>
+<script src="web/street-park-core.js"></script>
+<script src="web/street-park-rides.js"></script>
+<script src="web/street-park-prize.js"></script>
+<script src="web/street-park-scene.js"></script>
+<script src="web/street-park.js"></script>
+<script src="web/street-silhouette.js"></script>
+<script src="web/street-city-core.js"></script>
+<script src="web/street-city-scene.js"></script>
+<script src="web/street-city.js"></script>
+<script src="web/street-train-cars.js"></script>
+<script src="web/street-train-core.js"></script>
+<script src="web/street-train-scene.js"></script>
+<script src="web/street-train.js"></script>
+<script src="web/street-portal-core.js"></script>
+<script src="web/street-portal-vision.js"></script>
+<script src="web/street-portal-print.js"></script>
+<script src="web/street-portal.js"></script>
+<script src="web/street.js"></script>
+</body></html>

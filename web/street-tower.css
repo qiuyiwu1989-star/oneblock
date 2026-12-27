@@ -1,0 +1,141 @@
+#pop.twPop{width:965px;max-width:96vw;max-height:95dvh;overflow:auto;--twInk:#153d53;--twTeal:#17696c;--twSand:#fff5dc}
+#pop.twPop>.body{padding-top:0;padding-bottom:12px}
+#pop.twPop>.foot{padding-block:12px 16px}
+#pop.twPop[aria-busy=true] [data-tw]{pointer-events:none;opacity:.55}
+#twHub{color:var(--twInk);font-size:14px;line-height:1.45;min-width:0}
+#twHub button{font-size:13px;min-height:34px;padding:7px 10px;border-radius:11px;gap:6px}
+#twHub button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--twTeal);background:#e1f3ef;color:#0e5759}
+#twHub svg:not(.twPic){width:17px;height:17px}
+.twHeader,.twAngles,.twBar,.twTake,.twTools,.twGlass,.twButtons,.twInputs,#twFooter{display:flex;gap:7px;align-items:center}
+.twHeader{padding:0 0 12px}
+.twHeader>div{margin-right:auto;display:flex;gap:12px;min-width:0;align-items:center;flex-wrap:wrap}
+.twHeader b{font-size:16px}
+#twOnline{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+#twOnline:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#3fa88f;vertical-align:2px}
+#twOnline:empty:before{display:none}
+.twHeader .twInvite{background:var(--twTeal);color:white}
+#twNotice,#twLead,.twWish{font-size:13px;line-height:1.52;padding:10px 13px;border-radius:12px;overflow-wrap:anywhere}
+#twNotice{margin-bottom:10px;color:#16665b;background:#ddf6ed}
+#twNotice.twWarning{color:#963920;background:#ffebde}
+.twLayout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(378px,1fr);gap:20px}
+.twLeft,#twRight{min-width:0}
+.twLeft{display:flex;flex-direction:column}
+#twStage{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(394px,56dvh,638px);flex:1;border-radius:20px;background:radial-gradient(ellipse at 83% 22%,#fff9d2 0 6%,transparent 6.3%),linear-gradient(164deg,#77c7df,#c5eef2 47%,#ffdfaf 87%,#f5c889)}
+#twStage:before,#twStage:after{content:"";position:absolute;pointer-events:none;width:90px;height:16px;background:white;border-radius:45px;box-shadow:22px -14px 0 2px white,-20px -6px 0 -2px white;opacity:.53}
+#twStage:before{left:11%;top:22%}
+#twStage:after{right:-7%;top:56%;transform:scale(1.3)}
+#twScene,#twScene canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#twScene canvas{touch-action:none;cursor:grab;display:block}
+#twScene canvas:active{cursor:grabbing}
+#twFlag,#twRail,.twAngles{position:absolute;z-index:2}
+#twFlag{top:12px;left:13px;font-weight:720;font-size:12px;background:#154454;color:#fff9e7;padding:6px 11px;border-radius:10px;pointer-events:none}
+#twFlag.twHot{color:#794514;background:#fff5cd}
+#twRail{right:11px;display:flex;flex-direction:column;top:50%;transform:translateY(-50%);gap:3px}
+#twHub #twRail button{width:31px;min-height:33px;height:33px;border-radius:10px;padding:1px 0;align-items:center;background:#ffffffe8;color:#1c4967;gap:3px;font-size:13px;font-variant-numeric:tabular-nums;flex-direction:column}
+#twHub #twRail button:after{content:"";width:15px;height:4px;background:var(--twLamp,#acbfca);border-radius:4px;box-shadow:0 0 0 1px #14334915}
+#twHub #twRail button[aria-pressed=true]{color:#fff;background:var(--twInk);box-shadow:0 3px 7px #051f3445}
+.twAngles{bottom:10px;left:12px;gap:3px;border-radius:13px;padding:4px;background:#ffffffdc}
+#twHub .twAngles button{min-height:28px;padding:4px 8px;font-size:12px;background:none;color:#33576b}
+#twHub .twAngles button[aria-pressed=true]{color:white;background:var(--twTeal)}
+#twMetrics{font-size:12px;text-align:center;padding-top:8px;font-weight:580;color:#526f83}
+#twLead,.twWish{background:var(--twSand);color:#775028}
+.twDraw{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:9px;margin-top:10px}
+#twPaint{width:100%;height:auto;display:block;cursor:crosshair;touch-action:none;border-radius:13px;outline:1px solid #16384d22}
+#twPens{display:grid;gap:5px;grid-template-rows:repeat(4,1fr)}
+#twHub #twPens button{min-height:0;padding:3px 4px;font-size:12px}
+#twPens i{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 -3px #1226361f,inset 0 0 0 1px #1226361f}
+.twTools,.twGlass,.twInputs,#twThemes,#twMotifs{margin-top:9px}
+.twTools button,.twGlass button,.twTake button,.twButtons button,#twFooter button{flex:1}
+#twHub .twTools button{padding:4px;font-size:12px;min-height:30px;background:transparent;color:#166861;box-shadow:inset 0 0 0 1px #d3e3e5}
+#twMix{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;padding:9px 4px;margin-top:4px}
+#twHub #twMix button{padding:0;min-height:24px;border-radius:6px;box-shadow:inset 0 0 0 1px #132b4524}
+#twHub #twMix button[aria-pressed=true]{outline:2px solid var(--twInk);outline-offset:1px}
+#twThemes,#twMotifs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#twHub #twThemes button,#twHub #twMotifs button{padding:4px;min-height:31px;border-radius:8px}
+#twHub .twPic{height:auto;width:100%;display:block;max-width:100%;border-radius:5px}
+.twChips{display:flex;min-width:0;overflow:hidden;border-radius:5px;width:100%;box-shadow:0 0 0 1px #19464c14}
+.twChips i{flex:1;min-width:0;height:20px}
+.twGlass button{font-weight:650}
+.twInputs label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center;flex:1;min-width:0;font-size:12px;font-weight:bold}
+.twInputs label:last-child{flex:1.5}
+#twHub .twInputs input{font-size:13px;padding:8px 9px;border-radius:9px;min-width:0;font-weight:500}
+.twCard{display:grid;grid-template-columns:minmax(84px,36%) minmax(0,1fr);gap:17px;border-radius:17px;background:#e8f4f3;align-items:center;padding:15px}
+#twHub .twCard .twPic{border-radius:10px;box-shadow:0 4px 0 #102f4219}
+#twHub .twCard h3{font-size:19px;margin:3px 0 5px;overflow-wrap:anywhere}
+.twCard span{font-size:13px;overflow-wrap:anywhere}
+#twHub .twWish{margin:10px 0}
+.twBar{justify-content:space-between;margin:13px 0 6px}
+#twHub .twBar button{padding:5px 10px;color:var(--twTeal);font-size:12px;min-height:29px;background:#e9f6f3}
+.twEntries{display:grid;max-height:190px;overflow:auto;scrollbar-width:thin;gap:5px}
+#twHub .twEntries button{display:grid;grid-template-columns:18px 46px 1.2fr 1fr;min-width:0;gap:10px;text-align:left;min-height:43px;padding:6px 12px}
+.twEntries b,.twEntries small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.twEntries small{text-align:right}
+.twTake{margin:13px 0 4px}
+#twHub .twTake button{padding:6px 4px}
+#twHub .twSmall{font-size:12px;color:#617583;margin:9px 0 0}
+#twFooter{width:100%}
+#twFooter button.sun{flex:1.3}
+#twFooter .twMobile{display:none}
+#twShade{position:fixed;inset:0;display:grid;place-items:center;z-index:8;background:#092e4666;backdrop-filter:blur(6px)}
+.twModal{width:min(420px,92vw);background:#fff;padding:20px;border-radius:20px;box-shadow:0 12px 54px #0e1f403b;max-height:88dvh;overflow:auto}
+.twButtons{margin-top:16px}
+.twArchive{margin-top:12px;display:grid;gap:7px}
+#twHub .twArchive button{justify-content:space-between;padding:10px 13px;text-align:left}
+.twArchive small{display:block;margin-top:2px}
+.twArchive .twChips{width:36%}
+#twHub #twLink{font-size:14px}
+@media(min-width:695px) and (max-width:840px){
+ .twLayout{grid-template-columns:1fr minmax(330px,1.1fr);gap:13px}
+ .twDraw{grid-template-columns:minmax(0,1fr) 75px}
+ #twHub .twTools button,#twHub .twGlass button,#twHub .twTake button{font-size:12px}
+}
+@media(max-width:694px){
+ #pop.twPop{width:452px}
+ #pop.twPop .body{padding-inline:13px}
+ .twHeader{gap:5px}
+ #twHub .twHeader button{font-size:12px;padding:6px 9px}
+ .twHeader>div{display:block}
+ .twHeader b{font-size:14px}
+ #twOnline{display:block;max-width:46vw;font-size:11px;margin-top:1px}
+ .twLayout{display:block}
+ #twStage{min-height:clamp(302px,44dvh,435px)}
+ #twHub #twRail button{width:27px;min-height:28px;height:28px;font-size:12px;gap:1px}
+ #twFlag{font-size:11px;top:7px;left:8px}
+ #twRail{right:8px}
+ #twMetrics{font-size:11px;padding-top:4px}
+ .twAngles{bottom:7px;left:7px;padding:3px}
+ #twRight{margin-top:9px}
+ #twHub.twEditing[data-page=main] #twRight,#twHub.twEditing[data-page=design] .twLeft{display:none}
+ #twHub.twEditing[data-page=main] .twLayout:after{display:block;content:"去画板改窗、选色或手绘。伙伴可接着往上搭。";font-size:12px;color:#46697b;text-align:center;margin-top:12px}
+ #twHub .twTools button,#twHub .twGlass button,#twHub .twTake button{font-size:12px;padding:5px 3px}
+ #twHub #twMotifs button,#twHub #twThemes button{padding:2px}
+ #twMotifs,#twThemes{gap:4px}
+ .twDraw{grid-template-columns:minmax(0,1fr) 65px}
+ .twInputs{display:grid;gap:5px}
+ #twHub .twInputs input{font-size:16px}
+ #twLead,#twHub .twWish,#twNotice{font-size:12px}
+ .twCard{padding:11px 13px;grid-template-columns:73px 1fr;gap:12px}
+ #twHub .twCard h3{font-size:16px;margin:2px 0}
+ .twEntries{max-height:140px}
+ #pop.twPop>.foot{padding:12px}
+ #twFooter{gap:5px}
+ #twFooter button{font-size:13px;padding:8px 4px}
+ #twFooter button svg{display:none}
+ #twFooter .twMobile{display:inline-flex}
+}
+@media(max-width:370px){
+ #twHub .twHeader button svg{display:none}
+ #twFooter button{font-size:12px}
+ #twHub .twEntries button{grid-template-columns:15px 38px minmax(0,1.25fr) minmax(0,1fr)}
+ #twHub .twTake button svg{display:none}
+ .twTools,.twGlass{gap:4px}
+ .twModal{padding:15px}
+}
+#twStage.twNight{background:
+ radial-gradient(ellipse at 83% 22%,#ffefa6 0 5.7%,#ffe6a948 6%,transparent 12%),
+ radial-gradient(circle at 18px 15px,#fffbce 0 1px,transparent 2px) 0 0/71px 79px,
+ radial-gradient(circle at 33px 23px,#c1f7fc 0 1px,transparent 2px) 0 0/117px 97px,
+ linear-gradient(165deg,#142f53,#345389 53%,#9c7da7 81%,#f0ae89)}
+#twStage.twNight:before,#twStage.twNight:after{opacity:.13}
+#twStage.twNight #twFlag{background:#ffecac;color:#804024}
+#twStage.twNight #twRail button[aria-pressed=true]{box-shadow:0 0 0 1px #ffd788}

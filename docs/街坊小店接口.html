@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>街坊小店接口 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/街坊小店接口.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>街坊小店接口</h1>
+<p>同一条街的每个店主可以占用一栋有积木建筑的房子，每个地址至多一店。每店上架一至三份冻结图纸。访客可以赞一件作品，或把图纸复制到自己的作品架、跟拼工具和材料篮。更改来源建筑或下架商品都不会改动访客已带走的副本。</p>
+<p>小店只处理展示、选图和喜欢。它不接受单价、付款、收货人或交易字段，也不保存访客的收藏或购买记录。材料清单、估价与实物申请沿用材料篮的流程。</p>
+<h2 id="chapter-1">共用接口</h2>
+<p>页面加载 <code>web/street-retail-core.js</code> 获得 <code>StreetRetailCore</code>。在 Node 中直接 <code>require</code> 同一文件。下文用 <code>R</code> 表示。</p>
+<ul>
+<li><code>R.nonce()</code> 返回 24 个十六进制字符。每个新写入意图只生成一次 <code>requestId</code>，重试需沿用同一个编号。编辑草稿内容后重新生成。</li>
+<li><code>R.profile(read, store)</code> 读取或生成独立的 192 位浏览器凭据。该凭据保存在当前来源的本机存储，清空、换浏览器、换服务地址或切换设备可能失去管理权。</li>
+<li>联机调用 <code>StreetAPI.retail(action,{...payload,profile:R.profile(read,store)})</code>。已有的 <code>StreetAPI</code> 调用会用 <code>R.pack</code> 将每个零件压成 <code>[id,color,x,y,z,r]</code> 并放进商品的 <code>rows</code> 数组，重建后的图纸和原图纸一致。一次最多提交三份各 2,500 件的图纸。</li>
+<li>本机使用 <code>R.dispatch({B,state,me:{id:'me',name:player.name},lots,action,payload,nonce:R.nonce,commit})</code>。每条街使用独立的 <code>state</code>，初始值由 <code>R.empty()</code> 创建。此处的 <code>payload</code> 不含 <code>profile</code>。回调 <code>commit(next)</code> 必须同步保存并返回 <code>true</code>。返回失败或抛错会导致本次操作报错，原 <code>state</code> 不会就地修改。</li>
+<li>联机主机从当前房间的真实玩家信息读取昵称，按房间和凭据生成独立摘要。明文凭据不会出现在小店落盘文件、响应、图纸、邀请或公开资料中。此模式面向互相信任的局域网，HTTP 连接不加密。持有同一浏览器凭据的人拥有相同管理权。没有实名验证、跨设备找回和公开互联网运营保护。</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>action</th>
+<th>请求字段</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list</code></td>
+<td>可选 <code>version</code></td>
+<td>首次省略。命中时只返回 <code>{same:true,version}</code></td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td><code>id</code> 和可选整数 <code>version</code></td>
+<td>返回一家店的完整图纸。传店铺版本时拒绝旧版</td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td><code>requestId, version, key, name, description, greeting, items</code>，编辑时另传 <code>id</code></td>
+<td>开店传 <code>version:0</code>，编辑传已有版本，可改址</td>
+</tr>
+<tr>
+<td><code>heart</code></td>
+<td><code>requestId, id, version, revision</code></td>
+<td>向当前版本中的指定图纸投心，不能给自己投</td>
+</tr>
+<tr>
+<td><code>close</code></td>
+<td><code>requestId, id, version</code></td>
+<td>店主关门，释放地址，不改动原建筑</td>
+</tr>
+</tbody>
+</table></div>
+<p>店名、介绍、迎客词分别最多 18、60、50 个字符。地址 <code>key</code> 为字符串 <code>0</code> 至 <code>7</code>。每件商品传 <code>{name,parts,revision?}</code>。作品名最多 32 个字符，程序检查积木清单、颜色、摆放、连接与传入版本，不接受仅有底板的作品。同一图纸在一家店不能重复上架。来源地块之后被改造，已上架图纸仍保留原版。店址变成空地时店铺暂时标记为 <code>vacant</code>，可以迁店或关门，不能投心。</p>
+<h2 id="chapter-2">响应与存档</h2>
+<p>正常响应包含 <code>{version, shops}</code>。列表的 <code>version</code> 是不透明字符串，当前店面、房屋或可见投心状态变化会使它失效。单店的 <code>version</code> 是修改作品和店铺内容时检查的整数。投心不会造成店主草稿失效。</p>
+<p>每家店摘要包含 <code>id, key, name, description, greeting, ownerName, mine, version, vacant, items</code>。商品摘要包含 <code>name, count, revision, hearts, hearted</code>。只有 <code>view</code>、<code>save</code> 和 <code>heart</code> 会单独附加 <code>shop</code>，内容与摘要相同并附每件商品的 <code>parts</code>。所有响应都排除访客名单、凭据摘要和写入请求编号。</p>
+<p>每条街最近 256 项成功写入保留重试记录。重复提交同一意图返回当前状态和 <code>again:true</code>，不会二次开店、投心或关店。店已关闭时重试不会恢复店铺，也没有单店明细。店主仅修改名称、顺序和店址时，原作品保留投心。撤下的作品、换掉的图纸和关闭的店铺不再保留投心。联机数据按房间分别写入主机的 <code>retail/&lt;roomId&gt;.json</code>，只有写入成功才更新该街内存。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>错误代码</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHOP_CHANGED</code>、<code>SHOP_MISSING</code></td>
+<td>重新拉取列表，核对店铺状态后再操作</td>
+</tr>
+<tr>
+<td><code>WORK_CHANGED</code>、<code>INVALID_LAYOUT</code></td>
+<td>核对来源图纸，重新选择有效版本</td>
+</tr>
+<tr>
+<td><code>ONE_SHOP</code>、<code>SHOP_OCCUPIED</code>、<code>SHOP_VACANT</code></td>
+<td>打理已有店铺，或换一栋未占用的房子</td>
+</tr>
+<tr>
+<td><code>OWN_SHOP</code>、<code>NOT_OWNER</code></td>
+<td>检查当前浏览器身份与操作权限</td>
+</tr>
+<tr>
+<td><code>RETAIL_MISMATCH</code></td>
+<td>请求编号已用于其他内容，重新确认操作再生成编号</td>
+</tr>
+<tr>
+<td><code>RETAIL_STORAGE</code></td>
+<td>检查浏览器或主机存储，保留草稿后重试</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-3">验证</h2>
+<p><code>node --test scripts/test_retail.cjs</code> 使用独立临时目录和随机回环端口。覆盖同名玩家同时抢店、账号隔离、重启和重试、迁店、空地址、并行投心、修改冲突、损坏图纸、主动夹带敏感数据、写入失败及三份大图纸的请求与响应范围。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">共用接口</a><a href="#chapter-2">响应与存档</a><a href="#chapter-3">验证</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

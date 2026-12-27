@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>风笛号 · 海岛飞行套件 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/风笛号.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>风笛号 · 海岛飞行套件</h1>
+<p><img src="%E9%A3%8E%E7%AC%9B%E5%8F%B7-%E6%B5%B7%E5%B2%9B.jpg" alt="棕榈海滩和灯塔旁的三款螺旋桨飞机" loading="lazy" /></p>
+<p>从步道看过去，左岸的椰树下面铺着白浪，右岸的灯塔亮起一圈金黄。海峡对面，一艘小帆船正往浮标靠。升起的浪托住飞机的机腹与两翼，让这片海湾同时成为三种飞机共用的展示座。</p>
+<h2 id="chapter-1">选一架飞机</h2>
+<p><img src="%E9%A3%8E%E7%AC%9B%E5%8F%B7-%E6%9C%BA%E5%9E%8B.jpg" alt="从机头看，左为云雀双翼机，中为浮光水上机，右为风笛号" loading="lazy" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>机身</th>
+<th>特征</th>
+<th style="text-align:right">飞机</th>
+<th style="text-align:right">整套</th>
+<th style="text-align:right">说明书</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>风笛号</td>
+<td>红白运动机，低置单翼和黑框天窗</td>
+<td style="text-align:right">81–98 件</td>
+<td style="text-align:right">210–227 件</td>
+<td style="text-align:right">33–36 步</td>
+</tr>
+<tr>
+<td>浮光水上机</td>
+<td>一对长浮筒，深海蓝和明黄形成两道色带</td>
+<td style="text-align:right">106–125 件</td>
+<td style="text-align:right">235–254 件</td>
+<td style="text-align:right">38–41 步</td>
+</tr>
+<tr>
+<td>云雀双翼机</td>
+<td>上翼前移，黑色支柱之间可见座舱</td>
+<td style="text-align:right">115–141 件</td>
+<td style="text-align:right">244–270 件</td>
+<td style="text-align:right">35–39 步</td>
+</tr>
+</tbody>
+</table></div>
+<p>每种机身可选直翼、后掠翼或折梢翼，配单垂尾或双尾翼。再从樱桃红、深海蓝、向日葵、青苹果、星夜紫、白橘汽水中挑一种涂装。总计 108 款。朝机头方向看，左翼尖亮红、右翼尖亮绿，这两处标记在飞行时保持可见。</p>
+<p>机身连翼展占 16 × 13 格，按照项目 8 毫米的横向间距计算，名义外廓约 128 × 104 毫米。整套占一块 16 × 16 底板，约 128 × 128 毫米，高 28–34 板层，按每板 3.2 毫米估算约 90–109 毫米。高度未计外露凸点。</p>
+<h2 id="chapter-2">换机与配料</h2>
+<p><img src="%E9%A3%8E%E7%AC%9B%E5%8F%B7-%E6%8B%86%E8%A3%85.jpg" alt="拆开后可见左、右翼和机腹的安装位置，图示为另三种涂装" loading="lazy" /></p>
+<ol>
+<li>前 20 步搭好 129 件通用展示座。让步道靠近自己，帆船在远端。蓝色凸点朝上，白色光面起限位作用。</li>
+<li>第 21 步起搭飞机。深灰色薄板是机腹和机翼下的扣位。黑金桨叶靠近帆船，尾翼靠近步道。</li>
+<li>第 16 板层处分界，机身与展示座以分布在 12 × 10 格内的 24 个凸点相接。换机应托住机腹和两侧翼根，另一手扶稳底座，均匀向上松开。先用实物验证分离力度，避免拉动螺旋桨、尾翼或灯塔。</li>
+<li>若已经备好整座海岛，可将底座零件按元素号和数量计作自备，使用材料篮的补缺逻辑。测试逐件核对了这种情况下每个步骤对应的分袋，余下的料刚好构成整架飞机。</li>
+</ol>
+<p>实体采用普通直角砖、薄板和光面板，桨叶固定。旋转桨叶和飞行轨迹属于游戏动画。浮筒只塑造水上飞机的外形，实物作为静态展示模型使用。</p>
+<h2 id="chapter-3">模型复核</h2>
+<p><code>web/street-skyplane.js</code> 的 <code>StreetSkyPlane.build({body,wing,tail,color})</code> 分别接受从零开始的机身、主翼、尾翼、配色编号。返回的 <code>parts</code> 是生成说明书的完整装配，<code>pedestal</code> 和 <code>craft</code> 为分段，<code>rotor.parts</code> 直接引用飞机中的七件桨叶。动画绕 <code>rotor</code> 给出的中心转动，沿机头方向预留一格以上间隙。翼尖坐标来自 <code>wingTips</code>，双翼机以靠前的上翼为准。所有位置共用底板坐标，水平单位为凸点，垂直单位为板层。</p>
+<p>运行 <code>node scripts/test_skyplane.cjs</code> 可离线复核 108 种组合，共 25,416 件位置、3,943 步。测试检查碰撞、弱支撑、试拼诊所、整机和底座分离、桨叶和机身独立连通、翼尖与灯色、图纸和补件模拟。全部组合均无 1 × 1 件，零件与配色在本地库里至少有 50 套收录记录。收录次数仅作选件依据，交付前仍需实物试拼、核对可用库存与价格。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">选一架飞机</a><a href="#chapter-2">换机与配料</a><a href="#chapter-3">模型复核</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

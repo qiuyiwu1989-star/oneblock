@@ -1,0 +1,68 @@
+{
+  "format": "brick-seams/v1",
+  "model_sha256": "b5a01d1187504b33e89570d57abc2291356b2d88ce8225fc6d10ed3d7bb8dec6",
+  "grid": {
+    "min_xz": -5,
+    "max_xz": 5,
+    "modules": 121,
+    "adjacent_pairs": 220
+  },
+  "scope": "仅生成器原始地块。按单条边独立筛选，不验证多边同时占用、实际装配、受力、可供货性或认证。",
+  "rule": "只计最高面有凸点且高度为 1 或 2 板的边格。连续两列在各自一侧需等高。起点 i 覆盖 i 和 i+1，索引从 0 开始。",
+  "plus_x": {
+    "offset_axis": "z",
+    "pairs": 110,
+    "pairs_with_flat_1x2": 110,
+    "flat_1x2_by_offset": {
+      "4": 110,
+      "5": 110,
+      "6": 110,
+      "7": 110,
+      "13": 110
+    },
+    "flat_2x2_by_start": {
+      "4": 110,
+      "5": 110,
+      "6": 110
+    },
+    "step_1_to_2_by_start": {},
+    "step_2_to_1_by_start": {},
+    "recommended": {
+      "flat": 110,
+      "stepped": 0,
+      "unresolved": 0
+    },
+    "unresolved_examples": []
+  },
+  "plus_z": {
+    "offset_axis": "x",
+    "pairs": 110,
+    "pairs_with_flat_1x2": 0,
+    "flat_1x2_by_offset": {},
+    "flat_2x2_by_start": {},
+    "step_1_to_2_by_start": {
+      "7": 110,
+      "8": 110,
+      "9": 110,
+      "10": 110,
+      "11": 24,
+      "12": 24
+    },
+    "step_2_to_1_by_start": {},
+    "recommended": {
+      "flat": 0,
+      "stepped": 110,
+      "unresolved": 0
+    },
+    "unresolved_examples": []
+  },
+  "estimate": {
+    "assumption": "每条有候选位的边只接一次，优先用一块 3022，错层时先用一块 3023b 垫平。仅估算新增量。",
+    "existing_parts": {
+      "3022": 220,
+      "3023b": 110
+    },
+    "potential_single_part_replacements": 110,
+    "unresolved": 0
+  }
+}

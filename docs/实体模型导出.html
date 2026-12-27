@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>从街区到设计软件 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/实体模型导出.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>从街区到设计软件</h1>
+<p><a href="../docs/brick-15b3c852.ldr">晨光咖啡示例模型</a>可交给设计师检查。配套<a href="../samples/第一条街/晨光咖啡.json">原始模组</a>含候选元素号、位置和步骤。此例共 290 件、41 步，版本 <code>15b3c852</code>，数字模型外廓约 128 × 128 × 174.4 毫米，依次为宽、深、高。</p>
+<p>BrickLink 的 <a href="https://studiohelp.bricklink.com/hc/en-us/articles/6502277722647-Import-formats">Studio 导入格式说明</a>列出了 LDraw 的 <code>.ldr</code> 与 <code>.mpd</code>。这里生成标准文本 <code>.ldr</code>，其中只有模型描述、步骤、零件文件引用、色号与变换。<strong>尚未在 Studio 实机导入，也没有取得厂商认可或授权。</strong> 接收端需要自己的零件库。模具版本、可买性、实拼稳定性仍需复核。</p>
+<h2 id="chapter-1">怎样导出</h2>
+<ol>
+<li>在街区检查作品，点「收藏」。也可以从「我的作品架」打开已收藏的快照。</li>
+<li>点「LDraw 文件」，展开零件表与配色表核对。下载 <code>.ldr</code> 和「核对报告」。导出中遇到无法确认的零件、色号、步骤或布局，会列出问题并停止生成模型。</li>
+<li>请设计师在接收端打开文件，检查是否提示缺件、自动替代或颜色异常，核对件数和第一层位置。对照图册检查正面、凸点连接、悬挑和最后几步，再用实物试拼。</li>
+<li>保留原模组 JSON。实体候选号、订单记录、房间布置、图纸归属和游戏进度并非通用 LDraw 模型内容。</li>
+</ol>
+<p>原造物世界也可从「导入或保存模组」→「导出三维模型 · LDraw」直接下载。</p>
+<h2 id="chapter-2">命令行</h2>
+<p>在项目根目录执行以下命令即可离线使用。不指定 <code>--dir</code> 时写至标准输出。写入目录时不会覆盖已有同名文件。</p>
+<pre><code class="language-sh">node scripts/export_ldraw.cjs --dir .cache/设计稿 samples/第一条街/晨光咖啡.json
+node scripts/export_ldraw.cjs --report --dir .cache/设计稿 samples/第一条街/晨光咖啡.json
+node scripts/test_ldraw.cjs
+</code></pre>
+<p>第一条生成 <code>brick-15b3c852.ldr</code>。第二条生成 <code>check-15b3c852.json</code>，内含每件在原数组中的索引、装配步、坐标、旋转矩阵和变换后的 CAD 外廓。合单的每款图纸位于 <code>pack.lines[i].doc</code>，应逐款导出。</p>
+<h2 id="chapter-3">原点、朝向与误差</h2>
+<p><a href="https://library.ldraw.org/documentation/ldraw-file-format/ldraw-file-format-specification">LDraw 文件规范</a>规定右手坐标、负 Y 向上。一格 20 LDU，一板 8 LDU，一砖 24 LDU。凸点高 4 LDU，扣合时不额外增加堆叠高度。1 LDU 约等于 0.4 毫米，只适合换算数字模型尺寸。</p>
+<p>原点依据项目<a href="../data/ldraw.jsonl">零件测量结果</a>逐件核实。原库来自 <a href="https://library.ldraw.org/updates">LDraw 更新包</a>，版本与摘要见<a href="../data/manifest.json">本地快照</a>。<a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/catalog.py">测量脚本</a>递归应用零件引用变换，提取面的实际边界。<a href="https://library.ldraw.org/documentation/ldraworg-official-parts-library-standards/general">LDraw 零件原点指导草案</a>说明了一般约定。这里只对测过的 133 个矩形编号使用这些结论。</p>
+<ul>
+<li>133 件的水平外廓均以原点为中心，长边沿零件的 X 轴。零点在主体上表面。凸点朝负 Y，底部朝正 Y。光面件最小 Y 为零，有凸点的件最小 Y 为 −4 LDU。</li>
+<li>16 种 Baseplate 的主体只有 4 LDU，不能一律当作 8 LDU 薄板。街区用作地基的 <code>91405.dat</code> 属于 16 × 16 Plate，主体厚 8 LDU。台阶、高砖和双厚板均以各自的测量边界为准。</li>
+<li>模型原点在 16 × 16 地基的<strong>底面中心</strong>。第一块板引用坐标为 <code>0 -8 0</code>。每个零件文件的原点在自身顶面，两者的高度不同。</li>
+<li>街区渲染采用 <a href="../web/street-art.js">Three.js 世界坐标</a>，街道一侧在正 Z。沿用 <a href="https://github.com/mrdoob/three.js/blob/dev/examples/webgl_loader_ldraw.html">Three.js 官方 LDraw 示例</a>的换轴方式，绕 X 旋转 180°，同时翻转 Y 和 Z。这样保留左右和结构的手性，街道一侧在 LDraw 中朝 <strong>负 Z</strong>。</li>
+</ul>
+<p>设 <code>a,b</code> 为零件旋转后沿街区 X、Z 的占格数，<code>h</code> 为主体厚度，单位 LDU。原图纸的 <code>x,z</code> 是占格起点，<code>y</code> 是从底面起算的板层。</p>
+<pre><code class="language-text">X = 20 × (x + a/2 − 8)
+Y = −8 × y − h
+Z = −20 × (z + b/2 − 8)
+
+r = 0    1 0 0    0 1 0    0 0 1
+r = 1    0 0 1    0 1 0   −1 0 0
+</code></pre>
+<p>两种零件矩阵的行列式都是 +1。旋转后的局部长轴指向模型 −Z。旧版 <code>B.ldr</code> 与新导出共用地基原点和 X、Y 位置，但旧版未翻转 Z，且 90° 件的朝向符号相反。<strong>不应混用两份文件的位置与旋转。</strong> 对于本项目的矩形件，应优先用原 JSON 重新导出。直接把旧模型的 Z 缩放设为负数会引入镜像变换。</p>
+<h2 id="chapter-4">零件号与颜色</h2>
+<p><a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/package_data.py">本项目的零件映射</a>把 38 种经核对的可搭建编号接到<a href="../data/colors/elements.json">配色记录</a>。当前 22 个街区色中，共 787 个零件与颜色配对具备候选元素号。其余 95 个标准件虽有 CAD 原点记录，仍缺少街区可用映射，转换器会停止并提示。</p>
+<ul>
+<li>文件名必须使用带版本的 LDraw 标识。例如 <code>3023b.dat</code> 对应 Rebrickable 的 <code>3023</code>。候选元素号 <code>302321</code> 和设计号 <code>3023</code> 都不能直接替代这个文件名。</li>
+<li>颜色按编号与名称逐项核对，依据 <a href="https://library.ldraw.org/documentation/quick-reference-guides/colour-definition-reference">LDraw 颜色参考表</a>和官方 <a href="https://library.ldraw.org/library/official/LDConfig.ldr">LDConfig.ldr</a>。本批 22 色核对后数值恰好一致。不同库的 RGB 预览会有差异，不能凭最近屏幕色确定零件。</li>
+<li>街区配色数据中 85 称为 Dark Purple，LDraw 85 叫 Medium Lilac。<a href="https://v2.bricklink.com/en-us/catalog/color-guide">BrickLink 颜色指南</a>也将二者对应起来。BrickLink 自身采用另外的编号体系。71、72 的 Gray 与 Grey 是拼写差异。LDraw 特殊色 16、24 不作为本项目实体颜色。</li>
+<li>接收端没有某个后缀版本时，请设计师对照底部加强筋、连接与元素号后再决定是否改件。导出器不静默删除、换色或降级为无后缀件。</li>
+</ul>
+<h2 id="chapter-5">自动验证范围</h2>
+<p>按照 <a href="https://library.ldraw.org/documentation/ldraw-file-format/ldraw-file-format-specification">LDraw 文本规范</a>生成 UTF-8 无 BOM、CRLF 换行的模型。每个零件一条类型 1 的引用，相邻步骤以 <code>0 STEP</code> 隔开。末步后不附加空白步骤。</p>
+<p><a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/test_ldraw.cjs">独立测试脚本</a>检查每个编号的实测边界、两个朝向和 22 个颜色。对所有有效配对以及现有的 13 份单件图纸，重新读取文本引用，把原始测量盒的八个角逐一变换，对照占格、层高、方向、步骤与数量。若本地已有原库归档，还会提取其中的颜色配置逐项比对。自动测试不代表 Studio 导入验收或工厂实测。<a href="../data/ldraw/credits.tsv">项目署名清单</a>与 <a href="../docs/尺寸依据.html">尺寸依据</a>保留来源信息。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">怎样导出</a><a href="#chapter-2">命令行</a><a href="#chapter-3">原点、朝向与误差</a><a href="#chapter-4">零件号与颜色</a><a href="#chapter-5">自动验证范围</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

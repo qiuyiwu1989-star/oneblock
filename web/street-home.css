@@ -1,0 +1,109 @@
+#pop.hmDialog{margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;padding:0;overflow:hidden;border-radius:0;background:#f5ece3;color:#223737}
+.hmDialog>.head{display:none}.hmDialog>.body{height:100%;padding:0;overflow:hidden}
+.hmRoot{--hmInk:#133e43;--hmDark:#143b3c;--hmEdge:clamp(14px,2vw,34px);color:var(--hmInk);position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);background:linear-gradient(127deg,#fff3,transparent),var(--hmPaper);padding:0 var(--hmEdge) var(--hmEdge)}
+.hmRoot svg{flex:none;width:17px;height:17px}
+.hmRoot button{background:#fff9;color:var(--hmInk);padding:9px 13px;min-height:39px;min-width:0;border-radius:13px;font-size:13px;font-weight:720;box-shadow:none;border:1px solid transparent;gap:7px;white-space:nowrap}
+.hmRoot button[aria-pressed=true],.hmRoot button.hmBlue{background:var(--hmDark);color:#fff}
+.hmRoot button.hmSun{background:#ffd460;color:#4d3914}
+.hmRoot button:hover{border-color:var(--hmInk)}
+.hmRoot small,.hmDialog .body small{font-size:12px;font-weight:600;color:#597171;line-height:1.5}
+.hmRoot p{line-height:1.6;color:#486567;font-size:13px}
+.hmBar,.hmLine,.hmLabel,.hmPrompt>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hmBar{min-height:clamp(60px,9.2vh,86px)}
+.hmBar>div,.hmTools,.hmThink,.hmFlip,.hmFloor,.hmPrompt b{display:flex;align-items:center;gap:7px}
+.hmBar h2{font-size:17px;margin:0 5px;letter-spacing:.04em}
+.hmBase{display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,32%,455px);gap:var(--hmEdge);min-height:0}
+.hmVisual{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;min-height:0}
+.hmVisual h1{font-size:clamp(28px,2.8vw,45px);font-weight:910;letter-spacing:.04em;line-height:1.25;color:var(--hmInk);margin:5px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hmLabel>div:first-child{min-width:0}
+.hmLabel{padding:6px 8px}.hmLabel small{color:var(--hmInk);opacity:.73}
+.hmFlip{padding:4px;background:#fff7;gap:2px;border-radius:14px}
+.hmFlip button{background:transparent;min-height:34px;border-radius:10px;padding:6px 13px}
+#hmStage{height:100%;width:100%;position:relative;align-self:stretch;touch-action:none;isolation:isolate;overflow:hidden;mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+#hmStage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#hmStage canvas:active{cursor:grabbing}
+.hmFoot{text-align:center;display:grid;gap:8px;justify-items:center}
+.hmFoot p{font-size:14px;max-width:42em;margin:2px auto 4px;font-weight:600;color:var(--hmInk)}
+.hmFloor button{background:#fff9;padding:7px 15px;border-radius:30px}
+.hmFloor span{color:#247769;font-weight:800}.hmFloor svg{width:15px}
+.hmPanel{display:grid;min-height:0;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;border-radius:26px;background:#fffefaed;box-shadow:0 12px 35px #5f4d3b14}
+.hmEdit{padding:14px 16px 8px;overflow:auto;scroll-padding:12px;scrollbar-width:thin}
+.hmPrompt{padding:12px 15px 10px;background:#eff3e8;border-radius:17px}
+.hmPrompt b{font-size:15px}.hmPrompt b svg{color:#197b63}
+.hmPrompt textarea,.hmPoem textarea{display:block;resize:vertical;width:100%;min-height:59px;padding:9px 11px;border-radius:12px;border:1px solid #baccc226;color:#163739;background:#fff;font:500 14px/1.56 inherit;font-family:inherit;font-size:14px;line-height:1.52;outline-color:#1e8770;margin:8px 0}
+.hmPrompt button[data-do="hmWish"],.hmLine button{font-size:12px;font-weight:630;padding:3px 6px;min-height:24px;background:none;gap:3px}
+.hmPrompt small{margin-top:8px;display:block}
+.hmRoot #hmInfo{font-size:11px}
+.hmThink button,.hmTools button{flex:1;min-height:37px;padding:7px}
+.hmFields{display:grid;gap:11px}
+.hmLine{margin:15px 0 10px}
+.hmLine h3{font-size:15px;margin:0;color:var(--hmDark)}
+.hmField{display:grid;grid-template-columns:51px 1fr;gap:6px;align-items:stretch}
+.hmField>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.hmField.f0>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hmField button{min-height:33px;border-radius:10px;padding:6px 3px;background:#f0f2ee;font-size:12px}
+.hmField .hmLock{background:#ece8dd75;flex-direction:column;color:#506c68;gap:4px}
+.hmField .hmLock[aria-pressed=true]{background:#ffdc79;color:#513900}
+.hmField.f1 button{flex-direction:column;gap:3px;line-height:1.18;font-size:11px}
+.hmField.f1 button>i{display:flex;padding:0;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px #0001}
+.hmField.f1 button>i i{height:10px;width:15px}
+.hmNotes{display:grid;gap:6px}
+.hmNotes button{white-space:normal;width:100%;text-align:left;justify-content:space-between;background:#f0f3ef;gap:10px}
+.hmNotes small{display:block;margin-top:4px}
+.hmCheckout{padding:14px 18px 17px;background:#fffdfa;box-shadow:0 -5px 17px #34523f0e}
+.hmCheckout .hmLine{margin:0 0 10px}
+.hmCheckout strong{font-size:21px;font-weight:850;color:var(--hmDark)}
+.hmCheckout b{font-size:14px}
+.hmTools button{background:#eef1ed}
+.hmTools+.hmTools{margin-top:7px}.hmTools+.hmTools button{min-height:44px;font-size:14px}
+.hmList,.hmPoem{display:grid;gap:8px}
+.hmList button{justify-content:flex-start;background:#edf2f1;text-align:left;white-space:normal}
+.hmList img{width:63px;height:63px;object-fit:contain}.hmList span{flex:1}.hmList small{display:block;margin-top:5px}
+.hmPoem label{font-size:14px;font-weight:750}.hmPoem textarea{background:#f2f6f5}
+@media(max-width:1030px){
+ .hmBar button span{display:none}
+ .hmBar button{padding:7px 10px}
+ .hmLabel{padding:0;gap:4px}
+ .hmFlip button{padding:6px 8px;font-size:12px}
+ .hmFoot p{font-size:12px}
+}
+@media(max-width:875px) and (orientation:portrait),(max-width:720px){
+ .hmRoot{--hmEdge:11px}
+ .hmBase{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(220px,1fr) 47%;gap:9px;overflow:auto}
+ .hmBar{min-height:52px}
+ .hmBar button{min-height:33px;min-width:34px;padding:6px}
+ .hmBar h2{font-size:14px}
+ .hmVisual{padding-bottom:0;gap:1px}
+ .hmLabel h1{font-size:19px;margin:0}
+ .hmLabel small{font-size:10px}
+ .hmFlip{padding:2px;gap:0}
+ .hmFlip button{padding:5px 6px;font-size:11px;min-height:30px}
+ .hmPanel{border-radius:20px;grid-template-rows:minmax(0,1fr) auto}
+ .hmFoot p{display:none}
+ .hmFoot button{font-size:12px;min-height:32px;padding:3px 11px}
+ .hmEdit{padding:9px 12px}
+ .hmPrompt{padding:9px 10px}
+ .hmPrompt textarea{min-height:52px;margin:5px auto;padding:5px 8px}
+ .hmPrompt small{margin-top:5px}
+ .hmPrompt b{font-size:14px}
+ .hmCheckout{padding:6px 13px 10px}
+ .hmCheckout .hmLine{margin-bottom:6px}
+ .hmCheckout strong{font-size:17px}
+ .hmTools button{min-height:31px;padding:4px 6px}
+ .hmTools+.hmTools{margin-top:5px}.hmTools+.hmTools button{min-height:37px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .hmRoot{--hmEdge:7px}
+ .hmBar{min-height:44px}
+ .hmBase{display:grid;grid-template-columns:minmax(250px,1fr) 330px;grid-template-rows:100%;gap:6px}
+ .hmPanel{border-radius:14px}
+ .hmLabel{display:flex;flex-wrap:wrap;justify-content:center}
+ .hmLabel h1{font-size:17px}
+ .hmLabel small,.hmFoot p{display:none}
+ .hmCheckout{padding:6px 13px 10px}
+ .hmCheckout .hmLine{margin-bottom:6px}
+ .hmCheckout strong{font-size:17px}
+ .hmTools button{min-height:31px;padding:5px}
+ .hmTools+.hmTools button{min-height:35px}
+ .hmEdit{padding:8px 9px}
+}

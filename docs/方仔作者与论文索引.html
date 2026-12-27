@@ -1,0 +1,226 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>方仔照相馆与 UNICUS 的创始人、研究合作和论文 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/方仔作者与论文索引.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>方仔照相馆与 UNICUS 的创始人、研究合作和论文</h1>
+<p>核查至 2026 年 12 月 27 日。重点是哪些论文能帮我们决定<strong>用哪些件、放在哪里、怎样连得牢、按什么顺序拼</strong>。下文只核对公开身份、署名和研究内容，未审核公司内部代码、商业授权或生产记录。</p>
+<p><strong>最值得先读的三篇</strong>是<a href="https://air.tsinghua.edu.cn/en/Brick-Yourself-within-3-Minutes.pdf#page=4">从肖像选部件到生成说明书，第 4–5 页</a>、<a href="https://zhmjharmgal.github.io/Computational-Design-of-LEGO-Sketch-Art/">积木轮廓与最少矩形铺件</a>和<a href="https://www.unicus.cn/uploads/202603/69a951f43a463.pdf#page=1">机械连接结构的最坏工况刚度</a>。第一篇把外观匹配和说明书规划分成两道优化问题，第二篇直接处理铺件数量，第三篇处理连好之后受力变形的问题。若目标是生成整栋店铺，再读 <a href="https://www.unicus.cn/uploads/202602/69a107d685621.pdf">LEGO-Maker</a>。</p>
+<h2 id="chapter-1">谁创办公司，谁参与项目</h2>
+<p><a href="https://www.unicus.cn/about.html">品牌沿革</a>把方仔照相馆、2025 年更名后的 UNICUS 和深圳千帜科技有限公司关联起来。官网对创始团队的描述包含多种职业背景，未提供可逐人核对的完整名册。下面按证据区分三个层面。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>人物</th>
+<th>可以确认的角色</th>
+<th>证据与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>徐豪，Hao Xu</strong></td>
+<td>方仔照相馆创始人、千帜科技创始人，2026 年报道为 UNICUS 创始人兼 CEO。</td>
+<td><strong>强</strong>。<a href="https://xuhaocuhk.github.io/">本人中英主页</a>直接写明徐豪、香港中文大学博士背景和方仔项目。<a href="https://www.cpr.cuhk.edu.hk/sc/press/cuhk-phd-student-wins-the-championship-at-global-college-ai-training-camp/">中大中文稿</a>与<a href="https://www.cse.cuhk.edu.hk/news/achievements/cuhk-phd-student-wins-the-championship-at-global-college-ai-training-camp/">英文稿</a>相互对应。<a href="https://games-cn.org/games-webinar-20220602-231/">GAMES 学术活动嘉宾简介</a>明确公司创始人身份。<a href="https://www.thepaper.cn/newsDetail_forward_27698423">品牌访谈</a>与<a href="https://cj.sina.com.cn/articles/view/7096020377/1a6f4ad9901901gjlk?froms=ggmp">2026 年硬氪访谈转载</a>补足职务。</td>
+</tr>
+<tr>
+<td><strong>李承，论文候选署名 Cheng Li</strong></td>
+<td>联合创始人，柔性制造及硬件方向。</td>
+<td><strong>角色强，英文作者对应较强</strong>。徐豪在<a href="https://hub.baai.ac.cn/view/58562">访谈对话</a>中明确提到联创李承。<a href="https://www.36kr.com/p/3763919765226240">硬氪报道</a>给出港科大、李泽湘、制造自动化背景。品牌列出的 Cheng Li 论文能核对港科大、Zexiang Li 及此后 ABB 的经历。未找到像徐豪主页那样同时写明中英名、公司职务和逐篇论文的一手自述。</td>
+</tr>
+<tr>
+<td><strong>孙凤娇</strong></td>
+<td>2024 年《天下网商》采访称其为方仔照相馆联合创始人。</td>
+<td><strong>报道明确</strong>。<a href="https://www.36kr.com/p/2839460095871872">采访刊载页</a>及<a href="https://www.digitaling.com/articles/1231537.html">同文转载</a>是同一来源。未由此推断当前职务或认领同名论文。</td>
+</tr>
+<tr>
+<td><strong>李向阳</strong></td>
+<td>2020 年方仔照相馆参赛项目联合发起人，参与设计与拼搭研究。</td>
+<td><strong>项目角色强</strong>。<a href="https://www.icenter.tsinghua.edu.cn/info/1025/1516.htm">清华 iCenter 当年记录</a>明确称为联合发起人。<a href="https://air.tsinghua.edu.cn/info/1007/1391.htm">清华 AIR 技术回顾</a>记载其参与特征检索、结构检查与说明书规划。公司联合创始人身份未获同等强度证据。</td>
+</tr>
+<tr>
+<td><strong>周谷越，Guyue Zhou</strong> 等</td>
+<td>早期项目团队、后续产业研究合作。</td>
+<td><strong>合作强</strong>。清华<a href="https://www.icenter.tsinghua.edu.cn/info/1025/1516.htm">项目名单</a>列周谷越、张然、徐豪、李向阳、夏明桢和刘毅然。<a href="https://air.tsinghua.edu.cn/info/1007/1391.htm">清华 AIR</a>另介绍高家思的交互设计及周谷越的制造工作。周谷越也是<a href="https://air.tsinghua.edu.cn/en/Brick-Yourself-within-3-Minutes.pdf">2022 年论文第一作者</a>。这些角色不自动构成公司创始人身份。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>如何处理相互矛盾的履历</strong>　<a href="https://www.digitaling.com/articles/1231537.html">《天下网商》报道</a>提及李承结识于参赛阶段，徐豪在<a href="https://hub.baai.ac.cn/view/58562">2026 年访谈</a>中说毕业后才认识李承，清华同期参赛名单也未列李承。本文按同期校方记录列比赛团队，按当事人访谈列商业联创，保留初识时间的不确定性。</p>
+<p><strong>如何排除同名作者</strong>　<a href="https://xh38.github.io/">浙江大学徐浩</a>的 <a href="https://xh38.github.io/LegoACE/">LegoACE</a> 也以 Hao Xu 署名，研究方向也涉及积木。另一位在香港中文大学、同样与 Chi-Wing Fu 合作的 <a href="https://hxwork.github.io/">徐昊</a>研究手部与物体交互。本文优先采用<a href="https://xuhaocuhk.github.io/projects/index.html">徐豪本人的论文目录</a>、论文首页单位和共同作者交叉核验。</p>
+<h2 id="chapter-2">官网 32 条研究记录如何归属</h2>
+<p>本次逐条核对 <a href="https://www.unicus.cn/publications.html">UNICUS 技术研究目录</a>。按下文互斥分组，<strong>9 篇与徐豪个人目录吻合，1 篇为合作学者的微型建筑论文，9 篇署名 Cheng Li，13 篇署名 Zhi Li</strong>。其中官网归为 LEGO Generation 的六篇，有五篇含徐豪署名。只浏览该分类，会漏掉装配顺序、刚度、铺砌和齿轮四篇。</p>
+<ul>
+<li><strong>公司署名</strong>指原文作者单位出现 Qianzhi Technology、Qianzhi Technology Inc. 或 Unicus Research。说明该作者以该机构身份发表，无法单凭署名判定独家产权、商业版本或实际采用范围。</li>
+<li><strong>个人署名</strong>指徐豪本人目录列入，论文使用高校等单位。公司成立前的研究也包括在内。</li>
+<li><strong>品牌收录</strong>只确认官网展示了论文。若只有姓名、院校或共同作者等间接线索，另行说明。</li>
+</ul>
+<h3>一、五篇有公司单位署名的论文</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>年份与论文</th>
+<th>谁与公司直接相关</th>
+<th>优化对象和能借鉴的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ICRA 2022 · <a href="https://air.tsinghua.edu.cn/en/Brick-Yourself-within-3-Minutes.pdf">Brick Yourself within 3 Minutes</a></td>
+<td><strong>强</strong>。Guyue Zhou、Liyi Luo、Hao Xu、Xinliang Zhang、Haole Guo、Hao Zhao。第三作者徐豪署 Qianzhi Technology。<a href="https://air.tsinghua.edu.cn/info/1007/1619.htm">清华中文解读</a>也给出中文人名与单位。</td>
+<td><a href="https://air.tsinghua.edu.cn/en/Brick-Yourself-within-3-Minutes.pdf#page=4">第 4 页式 1</a>在无碰撞、可装配的组合中最小化人物特征差异，按头部、上身、其余部位做启发式坐标下降。<a href="https://air.tsinghua.edu.cn/en/Brick-Yourself-within-3-Minutes.pdf#page=5">第 5 页</a>再优化步骤和观察角度，考虑新件可见性、部位分组、相邻步骤距离。可以把街景拆成店身、招牌和屋顶去选组合。该算法的主目标并非采购价格最低。</td>
+</tr>
+<tr>
+<td>ICRA 2023 · <a href="https://ieeexplore.ieee.org/document/10160424">Planning Assembly Sequence with Graph Transformer</a></td>
+<td><strong>强</strong>。<a href="https://arxiv.org/pdf/2210.05236#page=1">论文首页</a>中 Hao Xu 和 Hao Chen 同署 Qianzhi Technology。Lin Ma 为第一作者。<a href="https://arxiv.org/abs/2210.05236">2022 年预印本各版本</a>和 2023 会议版合计一项。</td>
+<td><a href="https://arxiv.org/pdf/2210.05236#page=2">数据说明</a>为 100 个动物模型，每个 3–44 件，中位数 19 件。把零件与关系做成异构图，学习拼搭顺序。作者<a href="https://github.com/AIR-DISCOVER/ICRA_ASP">公开代码和数据说明</a>报告 Kendall τ 约 0.44，表示排序相关性。不能把它解读为成功率，或直接外推到约 300 件的店铺。</td>
+</tr>
+<tr>
+<td>SIGGRAPH Asia 2023 · <a href="https://doi.org/10.1145/3618306">Computational Design of LEGO Sketch Art</a></td>
+<td><strong>强</strong>。<a href="https://www.unicus.cn/uploads/202603/69a94cf8a0cc1.pdf#page=1">论文首页</a>列 Mingjun Zhou、Jiahao Ge、Hao Xu、Chi-Wing Fu。徐豪署 Qianzhi Technology Inc.</td>
+<td><a href="https://zhmjharmgal.github.io/Computational-Design-of-LEGO-Sketch-Art/">第一作者图解</a>先把目标边缘与网格对齐，用图优化找可铺轮廓，再铺斜边、圆边，最后尽量用少量矩形件填内部。适合平面招牌、路面、像素画。目标作用于给定轮廓的铺填，不能推导整栋楼的全局最少件数。</td>
+</tr>
+<tr>
+<td>SIGGRAPH 2024 · <a href="https://doi.org/10.1145/3658167">Creating LEGO Figurines from Single Images</a></td>
+<td><strong>强</strong>。<a href="https://www.unicus.cn/uploads/202602/69a1110dbced7.pdf#page=2">原文第 2 页</a>列 Jiahao Ge、Mingjun Zhou、Wenrui Bao、Hao Xu、Chi-Wing Fu。徐豪署 Qianzhi Technology Inc.</td>
+<td><a href="https://www.unicus.cn/en/publications/131-103.html">方法说明</a>通过检索获得可装配部件，把衣物标志、花纹等细节放到表面图案与 UV 印刷上。若本项目只用常规无印刷件，须另评估外观损失和件数。</td>
+</tr>
+<tr>
+<td>SIGGRAPH Asia 2025 · <a href="https://doi.org/10.1145/3763285">LEGO-Maker</a></td>
+<td><strong>强</strong>。<a href="https://www.unicus.cn/uploads/202602/69a107d685621.pdf#page=1">原文首页</a>列 Jiahao Ge、Mingjun Zhou 为共同第一作者，Hanyou Zheng 第三，Hao Xu 和 Chi-Wing Fu 为通讯作者。徐豪署 Unicus Research。<a href="https://research.cuhk.edu.hk/en/publications/lego-maker-autoregressive-image-conditioned-lego-model-creation/">中大研究记录</a>可交叉核验。</td>
+<td>从图像逐件生成结构和颜色。发生碰撞则屏蔽对应选项、重新生成。<a href="https://www.unicus.cn/uploads/202602/69a107d685621.pdf#page=6">第 6 页</a> 图 1 街景的灯柱、座椅、垃圾箱和植物由人工添加。模型可快速提出初稿，仍须检查结构、库存和实施顺序。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>必须区分论文和产品宣传。</strong> <a href="https://www.unicus.cn/about.html">品牌介绍</a>提到数千类积木及图文生成。<a href="https://www.unicus.cn/uploads/202602/69a107d685621.pdf#page=1">LEGO-Maker 论文首页</a>报告的是超过 100 种砖件的图像条件模型。<a href="https://www.unicus.cn/uploads/202602/69a107d685621.pdf#page=13">第 13 页的局限与未来工作</a>明确写出只测试了两类对象，朝向受限，未显式建模物理稳定性，并把文本条件、城市尺度场景和稳定性约束列为后续方向。两者可能涉及不同开发阶段。当前工厂所用模型、可用件数和实际通过率仍需独立验证。</p>
+<h3>二、徐豪本人另外四篇，重点看结构和最少铺件</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>年份与论文</th>
+<th>署名证据</th>
+<th>用途和限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2019 · <a href="https://xuhaocuhk.github.io/projects/compute_technic/">Computational LEGO Technic Design</a> · <a href="https://www.unicus.cn/uploads/202603/69a94f553fa0d.pdf">原文</a></td>
+<td><strong>个人强</strong>。徐豪第一作者，合作者 Ka-Hei Hui、Chi-Wing Fu、Hao Zhang。</td>
+<td>把线框与可选转动标注变成梁、销等零件，约束布局、连接、对称和机械行为，另做平衡、应力与装配检查。适合研究带活动机构的门桥。<a href="https://arxiv.org/abs/2007.02245">作者预印本记录</a>注明原刊 2019 年、2020 年上传。<a href="https://www.unicus.cn/publications/31-18.html">官网条目</a>显示的 2021 年不另计一篇。</td>
+</tr>
+<tr>
+<td>2020 · <a href="https://xuhaocuhk.github.io/projects/TilinGnn/index.html">TilinGNN</a></td>
+<td><strong>个人强</strong>。徐豪与 Ka-Hei Hui 共同第一作者，另有 Chi-Wing Fu、Hao Zhang。<a href="https://www.unicus.cn/uploads/202603/69a956b2bf259.pdf">论文</a></td>
+<td>把每个可选铺件位置视为图节点，学习提高覆盖率、减少重叠和孔洞。适合快速生成平面铺法候选。原始目标不保证件数最少、库存满足或上下层接缝错开。</td>
+</tr>
+<tr>
+<td>2020 · <a href="https://xuhaocuhk.github.io/projects/compute_gear/index.html">Computational Design and Optimization of Non-Circular Gears</a></td>
+<td><strong>个人强</strong>。徐豪与 Tianwen Fu 共同第一作者。<a href="https://doi.org/10.1111/cgf.13939">期刊记录</a></td>
+<td>联合优化非圆齿轮的外形和传动，适用于扩展活动机构。与标准长方砖排布关系较弱。</td>
+</tr>
+<tr>
+<td>2022 · <a href="https://visualcomputing.ist.ac.at/publications/2022/WCRAOAMJ/">Worst-Case Rigidity Analysis and Optimization for Assemblies with Mechanical Joints</a></td>
+<td><strong>个人强</strong>。<a href="https://www.unicus.cn/uploads/202603/69a951f43a463.pdf#page=1">首页</a>列 Zhenyuan Liu 第一作者，徐豪为通讯作者，署香港中文大学。</td>
+<td>研究固定载荷大小下结构最大变形，按薄弱位置加固。图 1 用 153 件 Technic 底盘作例子。<a href="https://www.unicus.cn/uploads/202603/69a951f43a463.pdf#page=8">第 8–9 页</a>专门实测梁与销连接参数。普通凸点砖需要另测夹持与变形，不能直接借用这套参数。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三、官网列入的微型建筑论文与最新合作线索</h3>
+<p><strong>微型建筑，品牌收录明确，署名明确。</strong> <a href="https://doi.org/10.1145/3687755">Learn to Create Simple LEGO Micro Buildings</a> 的<a href="https://www.unicus.cn/uploads/202602/69a10cb07bfa4.pdf#page=1">原文扉页</a>只有港中文的 Jiahao Ge、Mingjun Zhou、Chi-Wing Fu。<a href="https://zhmjharmgal.github.io/publications/LEGO_Building">共同一作项目页</a>介绍先编码零件类型与连接，再逐步重建可拼模型。它与街景最贴近。计入<a href="https://www.unicus.cn/publications/31-2.html">官网目录</a>的六篇 LEGO Generation，徐豪个人九篇不包含此文。</p>
+<p><strong>LEGO-SAM，作者已披露接收信息，公司关系待核。</strong> <a href="https://zzzhy03.github.io/">郑寒友 Hanyou Zheng 的 2026 年 12 月动态</a>称 <em>LEGO-SAM: Segment Any LEGO Model through Chain of Disassembly</em> 已获 ICLR 2027 接收。<a href="https://zzzhy03.github.io/publications/">作者目录</a>与<a href="https://www.cse.cuhk.edu.hk/~cwfu/papers/">傅志荣团队目录</a>均列 Jiahao Ge、Hanyou Zheng、Runsong Zhu、Hao Xu、Chi-Wing Fu。方法通过逐次识别与移除部件做语义分割，适合跟进“把整座房子分成屋顶、门窗、店身”的问题。目前未核到可核实第四作者单位的论文首页或会议正式版本。暂不计入前述 9 篇或官网 32 项，也不把语义拆解视为已验证的装配顺序。</p>
+<h3>四、制造方向的九篇 Cheng Li 署名论文</h3>
+<p><strong>论文归属与人物对应分开判断。</strong> 以下九篇的官网收录和英文署名明确。2013–2014 年论文中 Cheng Li 与 Zexiang Li 同署香港科技大学，<a href="https://www.unicus.cn/uploads/202603/69a964ceb9f76.pdf#page=1">2016 年论文首页</a>说明 Cheng Li 从港科大转至 ABB，2017 年论文继续出现 ABB 上海研究中心。这些发表时间均早于方仔品牌成立。将该作者和联合创始人李承对应属于多条背景线索相符的判断。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>年份</th>
+<th>论文与可查原文</th>
+<th>和拣选线的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td><a href="https://doi.org/10.1109/IROS.2013.6696466">双自由度并联腕的笛卡尔刚度评估</a> · <a href="https://www.unicus.cn/uploads/202603/69a966a496639.pdf">原文</a></td>
+<td>机械腕受载变形。</td>
+</tr>
+<tr>
+<td>2014</td>
+<td><a href="https://doi.org/10.1109/ICRA.2014.6907029">串联机器人标定的误差可辨识性</a> · <a href="https://www.unicus.cn/uploads/202603/69a965c074137.pdf">原文</a></td>
+<td>判断哪些误差参数能通过测量识别。</td>
+</tr>
+<tr>
+<td>2014</td>
+<td><a href="https://doi.org/10.1109/ICRA.2014.6907034">统一几何框架下的机器人运动学校准方法比较</a> · <a href="https://www.unicus.cn/uploads/202603/69a9657aaa108.pdf">原文</a></td>
+<td>选择标定方案。</td>
+</tr>
+<tr>
+<td>2016</td>
+<td><a href="https://doi.org/10.1109/TRO.2016.2593042">基于轴构型空间和伴随误差模型的运动学标定</a> · <a href="https://www.unicus.cn/uploads/202603/69a964ceb9f76.pdf">原文</a></td>
+<td>缩小目标位置与实际到位位置偏差。</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><a href="https://doi.org/10.1109/ROBIO.2017.8324688">机器人装配系统精度分析</a> · <a href="https://www.unicus.cn/uploads/202603/69a95b2f0679b.pdf">原文</a></td>
+<td>评估工装和机器人叠加误差。</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><a href="https://doi.org/10.1109/ROBIO.2017.8324687">机器人系统调平测量</a> · <a href="https://www.unicus.cn/uploads/202603/69a95c0f78c92.pdf">原文</a></td>
+<td>工作面姿态测量。</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><a href="https://doi.org/10.1109/ROBIO.2017.8324685">装配流水线数字孪生与吞吐优化</a> · <a href="https://www.unicus.cn/uploads/202603/69a96364da0ab.pdf">原文</a></td>
+<td>评估多工位节拍和瓶颈。</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><a href="https://doi.org/10.1109/ROBIO.2017.8324686">触控板辅助提高机器人局部绝对精度</a> · <a href="https://www.unicus.cn/uploads/202603/69a963d2d41df.pdf">原文</a></td>
+<td>工位局部定位校准。</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><a href="https://doi.org/10.1109/ROBIO.2017.8324683">触屏设备辅助工业机器人路径生成和调整</a> · <a href="https://www.unicus.cn/uploads/202603/69a96472e816f.pdf">原文</a></td>
+<td>工位示教和轨迹调整。</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上研究支持理解自动化工程能力。未从这些论文核实当前工厂使用的分拣机配置、混料抓取成功率或日订单量。</p>
+<h3>五、剩余 13 篇的检索入口</h3>
+<p>下面各项均为<strong>品牌收录，署名 Zhi Li</strong>。暂未发现可将 Zhi Li 与 Cheng Li 合并的证据。按官网条目归组，让读者可以复核全部 32 项。</p>
+<ul>
+<li>结构和拓扑优化共七篇，涵盖<a href="https://www.unicus.cn/publications/31-4.html">柔性翼型</a>、<a href="https://www.unicus.cn/publications/31-8.html">虚拟现实中的偏好优化</a>、<a href="https://www.unicus.cn/publications/31-7.html">虚拟现实结构探索</a>、<a href="https://www.unicus.cn/publications/31-9.html">主观偏好综述</a>、<a href="https://www.unicus.cn/publications/31-10.html">交互评分与绘制</a>、<a href="https://www.unicus.cn/publications/31-13.html">优化结果平滑</a>和<a href="https://www.unicus.cn/publications/31-16.html">家具结构</a>。</li>
+<li>几何与制造共六篇，包括<a href="https://www.unicus.cn/publications/31-5.html">多层木雕</a>、<a href="https://www.unicus.cn/publications/31-6.html">离散等角网格</a>、<a href="https://www.unicus.cn/publications/31-12.html">悬链线直纹曲面</a>、<a href="https://www.unicus.cn/publications/31-11.html">弹性条动态结构</a>、<a href="https://www.unicus.cn/publications/31-14.html">动态建筑形态</a>和<a href="https://www.unicus.cn/publications/31-15.html">增材制造路径</a>。</li>
+</ul>
+<h2 id="chapter-3">独立于方仔的对照研究</h2>
+<p>这些文献可用于比较算法。本次未找到它们属于方仔产品团队的证据。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>原始文献</th>
+<th>为什么值得对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1145/2816795.2818091">Legolization: Optimizing LEGO Designs，2015</a> · <a href="https://www.cs.columbia.edu/~yonghao/siga15/luo-Legolization.pdf">作者原文</a></td>
+<td>针对普通积木搭成的结构，用受力分析寻找薄弱区域并优化。若目标是给街景加固，先与 Technic 刚度方法区分。</td>
+</tr>
+<tr>
+<td><a href="https://www.ecice06.com/CN/Y2016/V42/I2/218">周银瓶、邓仰东《一种高效的乐高模型自动构造算法》，2016</a> · <a href="https://www.ecice06.com/EN/10.3969/j.issn.1000-3428.2016.02.039">期刊双语入口</a></td>
+<td>中文原文讨论自顶向下构造、预挖空及推迟构造竖向关系图，适合比较大模型计算时间。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.05469v1">LegoGPT 初稿</a>与<a href="https://arxiv.org/abs/2505.05469v3">BrickGPT 修订版，2025</a></td>
+<td>同一 arXiv 记录的不同版本。可比较加入物理反馈的回退与仅对几何碰撞回退的差异，统计文献时去重。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.22984">BrickNet，2026</a></td>
+<td>用连接图表达装配关系，适合评估从矩形砖扩展到多样连接件的成本。作者将数据和模型用途描述为研究使用，商用需另查许可。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.31651">BrickWright，2026 年 10 月预印本</a></td>
+<td>把零件生成和可行性反馈分别交给生成器与验证器。作者对可行性的定义侧重真实零件、碰撞、漂浮与连通，未据此证明运输强度。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-4">对第一条街的直接建议</h2>
+<p>用同一栋 16×16 店铺作对照，锁定轮廓、窗洞、路面标高、可见颜色和真实料号白名单。先保存现有物料清单，再分别试三种排法，比较<strong>总件数最少、采购成本最低、复用库存最多</strong>。三个目标会得到不同的方案。每个方案都必须独立验证连接、无碰撞、支撑、实际库存和装配顺序。</p>
+<p>先放宽隐藏结构的颜色，再尝试合并同色共面矩形。保留跨缝加固件和招牌辨识点。每次改动同步更新件数、料号种数、新增采购额、步骤数与试拼返工次数。如果减少了零件却增加了难采购颜色或破坏跨缝连接，就退回该次替换。这里是本项目建议的试验设计，尚未开展真实采购或实物测试。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">谁创办公司，谁参与项目</a><a href="#chapter-2">官网 32 条研究记录如何归属</a><a href="#chapter-3">独立于方仔的对照研究</a><a href="#chapter-4">对第一条街的直接建议</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

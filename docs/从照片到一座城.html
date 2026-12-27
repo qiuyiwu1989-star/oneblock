@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>从一张照片到一座可以带回家的城 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/从照片到一座城.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>从一张照片到一座可以带回家的城</h1>
+<p><strong>建议把首个产品做成「我的第一条街」。</strong> 一个人用照片做出自己的积木人仔，选一块地放下它。朋友可以在旁边加咖啡馆、公园、球场。每个作品都能继续修改，也能把指定版本做成一盒真正可以拼装的积木。生日时收到人仔，旅行回来加一幢小屋，第二年再接一座桥。用户回来时能看到大家共同留下的变化。</p>
+<p><a href="../照片工坊.html">打开照片工坊</a>　·　<a href="../docs/方仔照相馆调研.html">方仔照相馆研究</a>　·　<a href="../docs/世界与创作者.html">共建与创作者收益</a>　·　<a href="../docs/自研件与模具.html">第一副模具</a></p>
+<p><img src="%E7%85%A7%E7%89%87%E5%B7%A5%E5%9D%8A.png" alt="照片工坊演示，左侧为内置示例插画" loading="lazy" /></p>
+<h2 id="chapter-1">先体验一次</h2>
+<ol>
+<li>打开工坊，先用示例插画，或选择有权使用的 JPEG、PNG、WebP 照片。单人、正面、清晰、全身照效果更可控。浏览器尝试定位一张较大的正脸，拖动四个点校正头发、脸、上衣、下装的颜色。发型、眼镜、上衣样式与场景可手动切换。</li>
+<li>换成「照片浮雕」可以截取正方形区域，调整颜色数量、起伏高度和顶面。立体人仔用部位模板，浮雕用亮度分层，均不能从单张照片恢复被遮挡的真实背面。</li>
+<li>旋转三维预览。在右上角选择「备料清单」，拿<a href="../samples/双样板模拟库存.csv">双样板模拟库存</a>试算缺件。点击「成本与售价试算」可调单价、分袋、印刷、物流和作者分成，或下载单价模板后逐件填价。所有预填金额都是演示假设。缺价时停止按逐件报价。</li>
+<li>点书架图标保存当前版本。试算、下载、看图册都可以回到这一版。点「放入我的世界」会在附近找一个没有本地改动的地块。复制到另一个地块后，可在搭建台换砖、添加建筑或改造。选择「世界全景」看周围九块地。</li>
+<li>完成编辑后，再次保存新版本。选择 JSON 交给另一台电脑，在同版本软件中导入，便可接着创作。目前为离线接力，未提供实时联机、公开商店、支付、作者提现或硬件派单。重要作品请下载备份。浏览器存储可能因为清理或移动目录丢失。</li>
+</ol>
+<p>界面使用本地脚本和本地零件数据。照片在当前页面内存中用于取色，点击重置或刷新可以移除本次选择。放入地块和作品集均不含原图、照片文件名或人脸坐标。用户填写的名称、作品的配色和外形仍可能透露个人信息，分享前请检查。在线功能上线前需要设置独立的照片处理、公开展示、允许改编和实体制作权限。</p>
+<h2 id="chapter-2">参考对象给出的三个决定</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>公开资料</th>
+<th>采用的产品设计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://air.tsinghua.edu.cn/info/1007/1391.htm">清华 AIR 的方仔项目</a>从照片提取特征，检索部件拼法并验证装配。<a href="https://www.unicus.fun/pages/frequently-asked-questions">UNICUS 帮助中心</a>说明定制角色也能组合场景和配件。</td>
+<td>做人仔时先让用户确认发型、衣服与最在意的识别点。人物可以搬进许多不同场景，换场景时保留已确认的人物版本。</td>
+</tr>
+<tr>
+<td><a href="https://www.minecraft.net/en-us/realms">Minecraft Realms</a>支持多人共享世界，<a href="https://www.minecraft.net/en-us/partner">创作者合作计划</a>允许合作方发布地图等作品。</td>
+<td>世界按地块分开保存。未来每次接建记录原作版本、贡献者、变更范围和可授权范围。朋友可以只订购自己的部分。</td>
+</tr>
+<tr>
+<td><a href="https://www.lego.com/en-at/history/articles/j-lego-ideas">LEGO Design ByMe 的项目史</a>记录了从数字设计到定制套装的早期服务及其终止。</td>
+<td>允许所有合规作品在私人空间中创作。只有通过结构、库存、报价、样板和权限审核的某一版，才开放实体购买。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-3">引擎怎样发展</h2>
+<p>已有工坊的结构是「输入适配 → 可编辑的零件实例 → 连接检查 → 清单、步骤、询价、模拟拣货」。每件积木保留零件编号、颜色、横纵坐标、板高和方向。这让照片、手工搭建、未来的文本生成和建筑扫描可以共用装配数据。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>引擎输入与处理</th>
+<th>需要验证的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前离线版</td>
+<td>局部颜色中位数，按 OKLab 距离匹配候选色。人仔按可选结构建模，16×16 浮雕按亮度分层。同色区域尝试用较大零件覆盖，优先跨接前一层。</td>
+<td>已验证 1,440 种造型配色组合及 64 种浮雕组合的编号、格位、用量和步骤。它们是程序测试，不能证明人像相似度与结构强度。</td>
+</tr>
+<tr>
+<td>提高相似度</td>
+<td>经授权采集正、侧、背参考，分割发型、服装与配件，检索已试拼的组件。对图案、表情、校徽另建印刷文件和印刷位置。</td>
+<td>同一人生成 3 个候选，记录第一次选中率、用户修改项与所需时间。打印前要确认图案权限和实物色差。</td>
+</tr>
+<tr>
+<td>任意物件与建筑</td>
+<td>用多视图或现有网格得到参考体积，再按可用砖库拟合轮廓、支撑和颜色。候选若缺料或悬空，回退替换并重新确定拼搭顺序。</td>
+<td>对照原物的多视角轮廓，验证底部连接、逐步可装入、悬挑、分件运输与重装。任一测试失败则回到编辑。</td>
+</tr>
+<tr>
+<td>持续世界</td>
+<td>地块记录创建种子、修改历史和冲突。跨缝件独立分包，建筑、人仔与小物件可引用各自的版本。</td>
+<td>原作更新不改变已购清单。两人并行改同一地块时保留两份差异，作者确认后再合并。</td>
+</tr>
+<tr>
+<td>生产订单</td>
+<td>服务端保存最终模型、BOM、图册、印刷资产、报价、作者分配及批次。库存预留后再拣货、复核、分袋和发货。</td>
+<td>以订单号和版本追溯每一袋。当前浏览器短版本号只方便查找，不能用作支付凭证、订单唯一号或签名。</td>
+</tr>
+</tbody>
+</table></div>
+<p>下一阶段可复核 <a href="https://research.cuhk.edu.hk/en/publications/creating-legosupsup-figurines-from-single-images-2/">香港中文大学 2024 年人仔研究</a>、<a href="https://sa2025.conference-schedule.org/presentation/?id=papers_1159&amp;sess=sess159">SIGGRAPH Asia 2025 图像条件积木生成</a>和 <a href="https://arxiv.org/abs/2505.05469">BrickGPT 的规则检查与物理回退</a>。当前软件没有集成这些研究的模型或权重。</p>
+<p><img src="%E4%BA%BA%E4%BB%94%E5%85%A5%E9%A9%BB.png" alt="人仔进入邻近地块" loading="lazy" /></p>
+<h2 id="chapter-4">第一批交付的库存与模具决定</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th style="text-align:right">件数</th>
+<th style="text-align:right">带色件种类</th>
+<th style="text-align:right">步骤</th>
+<th>要先动手检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../samples/松林小屋说明书.html">松林小屋</a></td>
+<td style="text-align:right">123</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">28</td>
+<td>屋檐和树冠稳定性</td>
+</tr>
+<tr>
+<td><a href="../samples/花园里的我说明书.html">花园里的我</a></td>
+<td style="text-align:right">146</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">28</td>
+<td>花朵的单点连接、头部与身体的连接</td>
+</tr>
+<tr>
+<td>两套各一盒</td>
+<td style="text-align:right">269</td>
+<td style="text-align:right">87</td>
+<td style="text-align:right">56</td>
+<td>两种模型共有 9 个相同的候选元素号</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../samples/双样板试拼清单.csv">双样板试拼清单</a>把两套用量展开到同一张表。示例料位仅为试算，采购前核实编号、库存和设计变体。人仔 56 项中有 17 项能链接到当前项目整理的官方图示，其他仍需核对。这里按两盒独立交付，不包含新接缝、备件或印刷。</p>
+<p><strong>第一轮用真实订单分布决定料仓。</strong> 如果每个带色件单独占一个料位，两款样板就需要 87 个料位。先用料盒和人工扫码验证，再对高频件测试固定料仓出料，低频件由人补拣。将固定料仓、振动供料和机械臂拿取各做计时与错件测试，记录补料时间、卡料、连抓和返工。避免根据一次演示直接采购整线。<a href="https://air.tsinghua.edu.cn/en/Brick-Yourself-within-3-Minutes.pdf#page=6">清华 AIR 研究样机的实验边界</a></p>
+<p><strong>开模先做验证题。</strong> 默认世界原始地块有错层拼缝。先用两块 3022 和一块 3023b，完成一个三岛 L 形试拼。记录拼装时间、拆装损耗和分错件情况。再比较用原创一体式跨缝件节省了什么。此结论只适用于扫描过的生成地块，含定制人仔的地块需要重查接口。见<a href="../docs/自研件与模具.html">自研件立项与量产条件</a>。</p>
+<p><strong>建议的首批小试为 10 组家庭或朋友。</strong> 让每组完成一人创作、一人接建、一人照说明书拼出实物。记录需要代改几次、愿意接受的全包价、仓库缺件、漏抓、拼错、返工时间和再次接建意愿。只有实际成本和交付质量同时成立，才扩大可售款式。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">先体验一次</a><a href="#chapter-2">参考对象给出的三个决定</a><a href="#chapter-3">引擎怎样发展</a><a href="#chapter-4">第一批交付的库存与模具决定</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

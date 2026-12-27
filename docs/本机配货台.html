@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>本机配货台 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/本机配货台.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>本机配货台</h1>
+<p>这里可以看一笔申请怎样拆成一袋袋积木，试扫元素号，再核对原单。<strong>所有拣件与机器人动作均为仿真。不会启动硬件、扣减库存、收款或发货。</strong></p>
+<p>在合单上点「出具报价」还可以按元素号填写可用量和单价，买家核对差额后可退回重报或同意。默认沙箱可以在「报价记录」中模拟买家回复。参见<a href="../docs/人工核价往返.html">人工核价往返</a>。</p>
+<p><img src="%E6%9C%AC%E6%9C%BA%E9%85%8D%E8%B4%A7%E5%8F%B0.jpg" alt="配货台中的两款图纸、第一袋与元素号" loading="lazy" /></p>
+<h2 id="chapter-1">先用临时样单练习</h2>
+<p>在项目根目录用 Node.js 18 或以上版本运行，无需安装依赖。</p>
+<pre><code class="language-sh">node scripts/fulfillment.cjs
+</code></pre>
+<p>打开 <a href="http://127.0.0.1:8790/">http://127.0.0.1:8790/</a>。如果端口已被占用，加上 <code>--port 0</code>，打开终端打印的地址。默认「沙箱演示」会新建三笔临时样单，退出进程后清理。刷新浏览器可以接着上次的进度拣件。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>样单</th>
+<th>练习内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>晴空长椅与星灯路牌</td>
+<td>2 款合单，玩家自备 1 件，供货 12 件、8 袋。首个供货袋从图册第 2 步开始。</td>
+</tr>
+<tr>
+<td>星灯路牌</td>
+<td>旧版单品申请，5 件、5 袋，保留原单的计价和图纸。</td>
+</tr>
+<tr>
+<td>咖啡与花房街角</td>
+<td>首街两家店整套配齐，560 件、79 袋。适合查看跨作品装配与长清单。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>完成第一袋</h3>
+<ol>
+<li>选中第一单。袋号 <code>01-01-002</code> 依次表示第 1 款、第 1 套、图册第 2 步。底板已由玩家自备，因此没有第 1 步的供货袋。</li>
+<li>先在输入框试填 <code>300424</code>，回车。配货台会指出该元素不属于本袋，件数保持为零。如果其他未完成袋还需要这件积木，界面会提示对应袋号。点「已移开并核实」解除拦截。</li>
+<li>输入 <code>4211210</code> 并回车，或点该行「+ 1」。重复一次，确认红棕 2 × 2 砖达到 2 件。多扫一件同样会拦截。误记的数量可用减号移出。</li>
+<li>点「核对并封袋」。系统切到下一袋。点上方数字、箭头或输入袋序号可跳转。整单复核前可以「重新打开此袋」修正件数。</li>
+<li>全部供货袋核对完成、没有待排查差异后，才能点「整单已核对」。核实单号、图纸、价格和数量，填写单号末四位并勾选确认。若供货条件不满足，可选「不受理」并说明理由。两种决定都需要二次确认。</li>
+</ol>
+<p>扫描使用<strong>键盘输入方式</strong>。让输入框获得焦点，逐件输入准确的数字元素号，回车确认。支持模拟键盘并附加回车的扫码器。普通商品条码、设计号、零件外形和相近颜色不能直接替代元素号。实际装袋仍需人工确认。</p>
+<h2 id="chapter-2">用机器人预演查路线</h2>
+<p>玩家在<a href="../docs/分拣车间.html">分拣车间</a>看到的是完整一套作品。这里按已冻结的供货清单演示，保留原单的多款、多套和自备抵扣。两处的袋号都按款序、套号与图册步骤编排。</p>
+<p><img src="%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%A2%84%E6%BC%94.jpg" alt="三维龙门夹取红棕色积木，虚拟坐标与本袋明细随之更新" loading="lazy" /></p>
+<p>点当前袋下方「机器人预演」。有 WebGL 的浏览器会显示三轴龙门、双指夹爪、备料盘和装袋盘。</p>
+<ul>
+<li>默认从所选袋开始。用「复位」回到第一件并暂停。可以逐件前后跳转、切袋、拖动时间轴或在 0.5 至 16 倍之间切换速度。浏览器切到后台时暂停。</li>
+<li>全景看整条路线，俯视检查料格，跟随镜头观察夹爪开合。拖动可旋转，滚轮可缩放。系统启用减少动态效果时，预演从暂停开始。</li>
+<li>左盘绿色格显示取件位置，右盘黄色格显示当前入袋位置。右侧显示实际元素号、原单记录的库位、图册步骤、袋号和模拟进度。首笔样单的取件路线会略过自备底板。</li>
+<li>预演顺序来自订单冻结的图纸和供货分配，依次按作品、套号、图册步骤和同一元素在步骤中的装配索引展开。只播放供货件。跳到后面的袋时，时间轴会把之前的件数视作已经演示。</li>
+<li>为便于看清，积木按格缩放，每袋重新排布虚拟料格。左右盘并非真实仓库的空间复刻。坐标、间距、夹具、加减速和估算时长只适用于动画。没有传感器、设备协议、碰撞安全验证或产能预测。</li>
+<li>预演只读取供货明细。即使播放完整单，也不会改变拣件数、封袋标记、差异记录或核价状态。已复核的订单也能回放。</li>
+</ul>
+<h2 id="chapter-3">接入自己选择的街区订单</h2>
+<p>首次使用自己的供货数据时，先让街区主机通过 <code>--stock</code> 读取可公开给买家的库存表，见<a href="../docs/材料准确性与出库门槛.html#%E6%8A%8A%E8%87%AA%E5%B7%B1%E7%9A%84%E5%BA%93%E5%AD%98%E7%94%A8%E4%BA%8E%E4%BC%B0%E4%BB%B7">库存快照接入</a>。配货台按原申请读取，不能通过换一份库存表改变既有单价或可用量。需要按更新后的供应商回复出价时，使用<a href="../docs/采购核对与供货回填.html#%E5%95%86%E5%AE%B6%E6%80%8E%E6%A0%B7%E5%9B%9E%E5%A1%AB%E4%BE%9B%E8%B4%A7%E4%BB%B7%E6%A0%BC">询价表回填</a>。</p>
+<p>将 <code>DATA</code> 换成运行街区服务时实际使用的资料目录，目录下需已有 <code>orders/</code>。街区服务与配货台各自占用一个端口，可以同时运行。</p>
+<pre><code class="language-sh">DATA='替换成街区资料目录的绝对路径'
+node scripts/fulfillment.cjs --data &quot;$DATA&quot;
+</code></pre>
+<p>此时页头显示「已接入订单目录」。点「刷新队列」读取新增申请。配货台只监听本机 IPv4 回环地址，拒绝来自其他站点的操作请求。仅供受信任的本机操作者使用。没有账号或多人权限管理。</p>
+<p><strong>显式选择目录后的写入范围</strong></p>
+<ul>
+<li>拣件、差异、封袋和最近 100 次操作保存在所选目录的 <code>fulfillment-progress/</code>。同一服务中两个页面同时操作时，过期页面会收到提示并拉取新进度。</li>
+<li>确认出具人工报价或买家答复后，原合单追加历次 <code>offers</code> 记录并更新状态。已经发出报价的合单暂停拣件和导出配货表，直到买家同意。按同意版的可用量与单价继续复核，原估价保留。</li>
+<li>确认整单复核后，原订单的 <code>status</code> 和 <code>reviewed_at</code> 会更新，街区里的买家能用原回执查询。状态为 <code>REVIEWED</code> 或 <code>DECLINED</code>，配货台不提供撤销。核价状态与付款、实物发货分开。请先备份重要资料。</li>
+<li>建议同一目录只运行一台配货服务。避免同时用命令行修改同一笔审核状态。已在别处复核的单据可以查看，配货台不会补造历史拣件记录。</li>
+<li>配货台复算原图纸、装配索引、元素号、数量与报价。数据不一致时暂停该单，其他单据可继续处理。旧单品未保存库位和可用量时显示待核，合单沿用下单时的库存快照。这里不读取实时库存。</li>
+<li>旧版单品与合单各自沿用下单时的计价规则。整套和只补缺件的分摊详见<a href="../docs/材料篮与交付.html">材料篮与交付</a>。</li>
+</ul>
+<h2 id="chapter-4">打印与导出</h2>
+<p>「核对单」列出作品、版本、用量、库存快照与当前进度。选择「附袋签」还会逐袋列出供货元素号和数量。可用浏览器打印或保存为 PDF。</p>
+<p>「逐袋 CSV」列出袋号、目标数量、已拣、待拣、封袋状态和原图纸索引。「计划 JSON」按库位列出供货分配和拣件进度，采用 <code>brick-check/v1</code>，其中 <code>dry_run</code> 始终为真。导出不包含订单私密回执或街区邀请。</p>
+<p>点「下载分袋复核台」会得到一个<a href="../docs/分袋复核台.html">独立清点页面</a>，可以交给另一位试制员逐袋登记实数，交卷后导出差异与实拣单。清点文件不会回写本机配货台。报价变化后要重新导出并核对批次。最终放行前另查<a href="../docs/材料准确性与出库门槛.html#%E4%B8%80%E4%BB%BD%E8%AF%95%E5%88%B6%E5%8D%95%E6%80%8E%E6%A0%B7%E6%94%BE%E8%A1%8C">试制条件</a>。</p>
+<h2 id="chapter-5">验证</h2>
+<pre><code class="language-sh">node scripts/test_fulfillment.cjs
+node scripts/test_market.cjs
+node scripts/test_market_offers.cjs
+</code></pre>
+<p>自动测试使用独立临时目录和随机回环端口，覆盖单品与合单回执、错袋和超量拦截、重复操作、进度恢复、原单价格不符、完整分袋与二次确认。仿真测试逐件比对装配索引与供货计划，检查夹爪连续运动和读写隔离。</p>
+<p>浏览器复测可在第一单运行 16 倍速，看到「模拟入袋 12 件」后关闭预演。未做手动拣件时，原配货界面仍为 0 / 12。切换至咖啡与花房街角，确认可读取全部 560 件的路线、跳到其他袋并导出原单。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">先用临时样单练习</a><a href="#chapter-2">用机器人预演查路线</a><a href="#chapter-3">接入自己选择的街区订单</a><a href="#chapter-4">打印与导出</a><a href="#chapter-5">验证</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

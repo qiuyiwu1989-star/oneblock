@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>怎样让一条积木街看起来更完整 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/积木组合算法实验.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>怎样让一条积木街看起来更完整</h1>
+<p><a href="../组合实验室.html">打开组合实验室</a>　·　<a href="../samples/第一条街/组合实验/五栋对比.csv">逐栋数据</a>　·　<a href="../docs/方仔作者与论文索引.html">方仔作者与论文索引</a>　·　<a href="../street.html">进入街区</a></p>
+<p><strong>先保住识别点，按建筑部位成组配色，最后求解每一块砖放在哪里。</strong> 咖啡馆需要一个看得清的红心、一扇看得见的门。六段轮流变色的雨棚、两层不同颜色的窗框，以及花箱里反复跳变的红白橙，都会分走视线。把雨棚连成一条深红色带，让两层窗框共用白色，屋顶的杯子仍然一眼就能认出来。这是我们的设计取向，可以直接在三个版本里对照。</p>
+<p><img src="%E5%92%96%E5%95%A1%E5%BA%97%E4%B8%89%E7%89%88%E5%AF%B9%E6%AF%94.jpg" alt="同一咖啡馆的原版、保色合砖版和分区配色合砖版" loading="lazy" /></p>
+<h2 id="chapter-1">用五栋实测，区分配色和合砖各自解决什么</h2>
+<p>固定原来五个 16 × 16 地块，保留建筑占格、轮廓、标高、可用凸点和光面。只调色的对照组保留所有拼缝，只合砖的对照组保留每格颜色。各组均用相同的正面正投影测量。下表是五栋的合计，元素号跨建筑去重。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>处理</th>
+<th style="text-align:right">总件数</th>
+<th style="text-align:right">底面 1×1 件</th>
+<th style="text-align:right">小色块</th>
+<th style="text-align:right">全部色块</th>
+<th style="text-align:right">共面接缝 mm</th>
+<th style="text-align:right">颜色边界 mm</th>
+<th style="text-align:right">元素号</th>
+<th style="text-align:right">步骤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 原版</td>
+<td style="text-align:right">1,397</td>
+<td style="text-align:right">280</td>
+<td style="text-align:right">114</td>
+<td style="text-align:right">269</td>
+<td style="text-align:right">8,582.4</td>
+<td style="text-align:right">9,452.8</td>
+<td style="text-align:right">186</td>
+<td style="text-align:right">204</td>
+</tr>
+<tr>
+<td>B 保色合砖</td>
+<td style="text-align:right">1,248</td>
+<td style="text-align:right">162</td>
+<td style="text-align:right">114</td>
+<td style="text-align:right">269</td>
+<td style="text-align:right">8,406.4</td>
+<td style="text-align:right">9,452.8</td>
+<td style="text-align:right">185</td>
+<td style="text-align:right">193</td>
+</tr>
+<tr>
+<td>只调色对照</td>
+<td style="text-align:right">1,397</td>
+<td style="text-align:right">280</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">171</td>
+<td style="text-align:right">8,582.4</td>
+<td style="text-align:right">8,267.2</td>
+<td style="text-align:right">173</td>
+<td style="text-align:right">204</td>
+</tr>
+<tr>
+<td>C 分区配色后合砖</td>
+<td style="text-align:right"><strong>1,186</strong></td>
+<td style="text-align:right"><strong>116</strong></td>
+<td style="text-align:right"><strong>40</strong></td>
+<td style="text-align:right"><strong>171</strong></td>
+<td style="text-align:right"><strong>8,195.2</strong></td>
+<td style="text-align:right"><strong>8,267.2</strong></td>
+<td style="text-align:right"><strong>182</strong></td>
+<td style="text-align:right"><strong>190</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>看 B 和只调色组。</strong> 保色合砖少了 149 件，但颜色投影按定义不变。只调色已经把正面小色块从 114 降到 40，实体拼缝一道也没有少。C 同时减少 15.1% 的件数、58.6% 的 1×1 件和 64.9% 的正面小色块。共面接缝长度只减了 4.5%，横向层线还在。若在意的是近看横缝，需要扩展墙板、窗框等真实件型，或让纹理和腰线顺着拼缝走。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>建筑</th>
+<th style="text-align:right">原件数 → B → C</th>
+<th style="text-align:right">原小色块 → C</th>
+<th style="text-align:right">原零件配色种数 → C</th>
+<th>保留的识别点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>晨光咖啡</td>
+<td style="text-align:right">290 → 264 → 246</td>
+<td style="text-align:right">20 → 2</td>
+<td style="text-align:right">60 → 56</td>
+<td>白瓷杯、红心、蒸汽</td>
+</tr>
+<tr>
+<td>晴天花房</td>
+<td style="text-align:right">270 → 232 → 213</td>
+<td style="text-align:right">31 → 10</td>
+<td style="text-align:right">58 → 60</td>
+<td>向日葵的花盘、花瓣和叶片</td>
+</tr>
+<tr>
+<td>晚风书局</td>
+<td style="text-align:right">309 → 277 → 264</td>
+<td style="text-align:right">34 → 10</td>
+<td style="text-align:right">76 → 72</td>
+<td>高低不同的五本彩色书</td>
+</tr>
+<tr>
+<td>海风钟楼</td>
+<td style="text-align:right">272 → 247 → 241</td>
+<td style="text-align:right">13 → 9</td>
+<td style="text-align:right">56 → 52</td>
+<td>钟盘、指针和风标</td>
+</tr>
+<tr>
+<td>灯塔旅舍</td>
+<td style="text-align:right">256 → 228 → 222</td>
+<td style="text-align:right">16 → 9</td>
+<td style="text-align:right">46 → 45</td>
+<td>红白条带、灯室和塔帽</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="%E4%B9%A6%E5%B1%80%E5%B0%8F%E8%89%B2%E5%9D%97.jpg" alt="书局的正面小色块诊断，粉线圈出待看的区域" loading="lazy" /></p>
+<p><strong>怎么读粉线。</strong> 每个投影格横向为一个凸点间距，竖向为一层薄板，名义尺寸为 8 × 3.2 mm。每格沿 +Z 方向取最靠前的颜色，同色上下左右连通就归为一片，允许跨深度。面积不超过三格算小色块，相当于一块 1×1 标准砖的正面或更小。一个色块可以由多件组成，1×1 件也可能完全隐藏。粉线是检查提示，某些小色块正是眼睛、指针或花蕊。共面接缝只统计同一深度不同零件之间的边，颜色边界不要求同深度，两者都不计外轮廓。</p>
+<p>这些阈值是项目约定。五栋样板共 2,905 个正面有效格，C 改色 540 格，约 18.6%。五栋的配色分区人工编写，评分包含小色块数，因此这是一项受控的工程实验，无法据此推出用户偏好。未测背面、斜视时的遮挡和真实光照。</p>
+<h2 id="chapter-2">方仔团队的论文怎样启发这套设计</h2>
+<p>创始人徐豪的个人页和清华回顾将他与方仔照相馆项目关联起来。按本人的论文目录及原文署名核对，品牌官网六篇积木生成研究里五篇有他署名。下面分开列出作者本人的工作、品牌收录的合作学者工作，以及我们的改造。<a href="https://xuhaocuhk.github.io/">徐豪主页</a> · <a href="https://xuhaocuhk.github.io/projects/index.html">本人论文目录</a> · <a href="https://air.tsinghua.edu.cn/info/1007/1391.htm">清华项目回顾</a> · <a href="https://www.unicus.cn/publications.html">UNICUS 研究目录</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>读什么</th>
+<th>原作者做了什么</th>
+<th>街区可以怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://air.tsinghua.edu.cn/en/Brick-Yourself-within-3-Minutes.pdf#page=4">Brick Yourself within 3 Minutes，2022，第 4–5 页</a></td>
+<td>徐豪等将人物拆成有限种部件选择，用约束和坐标下降选组合，按区域提取颜色，另外规划说明书。论文还讨论缺货时的等价替件和重新检查。</td>
+<td>给门、窗、檐口设计有限组可复用构件。供货变化时允许隐藏件换色，重新检查搭法和清单。</td>
+</tr>
+<tr>
+<td><a href="https://zhmjharmgal.github.io/Computational-Design-of-LEGO-Sketch-Art/">Computational Design of LEGO Sketch Art，2023</a></td>
+<td>徐豪参与。先提取轮廓和关键点，用可铺的候选线段做图优化，再以少量矩形件填内部。斜边、曲边件可以把有限的零件花在重要转角上。</td>
+<td>给杯把、花瓣、屋檐转角留下细节预算，墙面内部优先整件。论文解决的是平面拼画，迁移到立面需要另验连接。</td>
+</tr>
+<tr>
+<td><a href="https://www.unicus.cn/uploads/202602/69a1110dbced7.pdf#page=6">Creating LEGO Figurines from Single Images，2024，第 5–6 页</a></td>
+<td>徐豪参与。先检索可拼的人仔结构并匹配颜色，再生成衣服等表面图案，最后重投影和印刷。</td>
+<td>发型、眼镜轮廓、衣领大形保留几何。衣服纹样、细字和店牌交给表面图案。纯砖模式省略不能稳定表达的细纹。本次未接印刷。</td>
+</tr>
+<tr>
+<td><a href="https://www.unicus.cn/uploads/202602/69a10cb07bfa4.pdf#page=9">Learn to Create Simple LEGO Micro Buildings，2024，第 6 节</a></td>
+<td><strong>最直接的合砖方法</strong>。作者是港中文 Jiahao Ge、Mingjun Zhou、Chi-Wing Fu。论文先用简化表示学习结构，还原时枚举可覆盖局部 1×1 薄板、光面板的矩形件，用整数规划找件数少、无重叠的精确覆盖。文中承认按高度分配颜色缺少结构语义。</td>
+<td>从这一步借用精确覆盖。进一步按雨棚、窗框、玻璃、花箱分区。本文保留原作品的整件，不训练扩散模型。</td>
+</tr>
+<tr>
+<td><a href="https://www.unicus.cn/uploads/202602/69a107d685621.pdf#page=7">LEGO-Maker，2025，第 6.1 节</a></td>
+<td>徐豪以 UNICUS Research 共同通讯作者身份署名。用于制作训练数据的程序化生成器控制楼层、窗门排布、墙面纹理与颜色。推理时以图像为条件逐件生成，做碰撞检测和回退。</td>
+<td>先将街区生成器改为输出楼层轴线、组件类型、材质及可替换区，再学习从照片到这些参数。论文<a href="https://www.unicus.cn/uploads/202602/69a107d685621.pdf#page=13">第 13 页</a>说明未显式处理物理稳定，图 1 的路灯和植物等也由人工添加。</td>
+</tr>
+</tbody>
+</table></div>
+<p>另有独立研究把可见砖数、外露接缝对齐和结构错缝分开评分。两者可以同时满足，例如外饰面沿窗框走直线，墙内隔层错开并跨缝搭接。普通积木的真实稳定性还涉及自重、力矩和扣合力。<a href="https://backend.orbit.dtu.dk/ws/portalfiles/portal/333697686/OCCA.pdf#page=12">Kollsker 与 Stidsen，2021，第 3.4 节</a> · <a href="https://www.cs.columbia.edu/~yonghao/siga15/luo-Legolization.pdf">Luo 等，Legolization</a></p>
+<h2 id="chapter-3">实际实现</h2>
+<h3>1　给部位标明哪些东西可以变</h3>
+<p>五套样板按位置和功能标出可改色区。屋顶地标、灯塔等保护区保持颜色，重复窗格使用相同玻璃色，门和窗框保持区分，花房的花保留白色或黄色。同一方案要求整个区域能找到对应元素号。导入的任意作品只做保色合砖。这里没有通用语义识别器。</p>
+<p>在<a href="../samples/第一条街/组合实验/配色选择.csv">可行的整组配色</a>中取评分最低的一组。试验式为 <code>4 × 小色块数 + 全部色块数 + 颜色边界毫米数 / 64 + 改色正面格数 / 10</code>。这组权重由项目试设，保护区与允许的配色集合优先于评分。灯塔旅舍只有一套可行方案，在这个样本上是规则改色。</p>
+<h3>2　每个占格恰好覆盖一次</h3>
+<p>按底面高度、颜色、件型族和板层厚度分组。每块原件自身是一项保底候选。其他候选须由组内若干<strong>完整原件</strong>并成实心矩形，存在零件和配色记录，至少有两个下方凸点接触，且接触面积达到一半。光面板不能替代带凸点的薄板。保留既有悬挑时仍显示提醒。</p>
+<p>对每个候选 j 设二元变量 xⱼ。对每个原件 i，所有覆盖 i 的 xⱼ 之和必须恰好等于 1。例如八块 1×1 红砖填满 2×4 的墙基，可选一块 2×4，也可用两块 2×2 或保留原件。若中间有洞，跨洞整砖不进入候选。目标函数为 <code>100 × 件数 + 30 × 底面 1×1 件数 − 3 × 消去的正面竖缝格数</code>。</p>
+<p>浏览器按第一个未覆盖角点分支，用位集和记忆化搜索。每模组默认上限 18,000 个搜索状态，到上限后继续以可行方案补齐。五栋都没有触顶。这里保证覆盖完整，不能推断全局最优。没有把三层薄板垂直换成砖，也没有切断原有横梁重排。</p>
+<h3>3　合完要检查原来分开的连接是否过于集中</h3>
+<p>把零件作为节点，实际上下凸点接触作为无向边，底板作为根。用图的割点算法计算移除一件后，有多少其他占格失去通往底板的路径。占格单位是一个凸点乘一层薄板。若新件影响至少 12 格，且超过参与合并的每件原件各自的影响，就撤回该组，再检查。12 格相当于一块 2×2 标准砖的占格体积，是本项目复核阈值。</p>
+<p>花房若关闭保护，204 件即可覆盖，但移除最关键的一块屋顶板会使 502 格与底板失联。开启保护后用 213 件，最坏影响回到原版的 280 格。五栋共多保留 23 件。合并版仍有 44 个位置达到 12 格阈值，见<a href="../samples/第一条街/组合实验/缺件连通复核.csv">缺件连通复核</a>。局部支撑提醒为零也不能证明抗摔、抗扭、可拆性和装配可达性。</p>
+<h3>4　把料仓和拼搭顺序放回评价里</h3>
+<p>花房从 270 件减到 213 件，零件配色种数从 58 增到 60。对拣选机器人而言，取件次数、打开的料仓数、缺货件和换色成本要分别计算。当前每个零件配色取本地库的首选元素号，步骤为同一底面高度下每组最多 12 件。尚无供应商实时报价和实物装配验证。真实生产应先过滤缺货及不允许的替代件，再在视觉与结构相近的版本中比较实际到手成本、料仓切换与说明书负担。</p>
+<h2 id="chapter-4">下一轮最值得验证什么</h2>
+<ol>
+<li><strong>先在街面视角做盲测。</strong> 隐藏 A/B/C 标签、件数和价格，随机左右位置。分别在正常行走距离、近景和转角看，先问能认出哪家店，再问哪家更完整、有趣、愿意拼。把识别率、偏好和购买意愿分开记录。</li>
+<li><strong>再补侧面与转角。</strong> 将立面标注从坐标表移进构件生成器。每个构件输出区域、主轴、允许颜色、锁定点和连接面。同一排窗共享宽度和窗台高度，允许局部变体。对三个街景视角合计接缝和斑块，按实际可见面积加权。</li>
+<li><strong>最后试拼 A/C 两套花房。</strong> 优先检查屋顶、向日葵花梗、阳台。记录卡手、先后顺序、松脱和分袋问题。对频繁出现且标准件表达不好的形状，先对比现成的窗框、弧面、斜面件与印刷，再评估新模具。</li>
+</ol>
+<h2 id="chapter-5">复现和使用</h2>
+<ul>
+<li>在街区搭建台点「组合优化」，确认后才应用。自定义作品能保色合砖，五栋未改动的原始样板还可以试分区配色。应用后可撤销。</li>
+<li><a href="../组合实验室.html">组合实验室</a>可同步旋转、查看正面小色块及接缝，导出模组和可打印说明书。<a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/samples/%E7%AC%AC%E4%B8%80%E6%9D%A1%E8%A1%97/%E7%BB%84%E5%90%88%E5%AE%9E%E9%AA%8C">五套实验模组及备料表</a>单独存放，不会替换原样板。</li>
+<li><a href="../web/street-cohesion.js">合砖与连接图</a> · <a href="../web/street-finishes.js">样板的分区配色</a> · <a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/cohesion.cjs">重复实验脚本</a> · <a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/test_cohesion.cjs">独立验收脚本</a></li>
+</ul>
+<p>在项目根目录执行以下命令。第一项覆盖 25 个测试输入，包括建筑、人仔、浮雕和边界案例。第二项逐件模拟移除，交叉核对割点结果、配色保护和导出物。省略第二条的 <code>--check</code> 会重建实验文件。</p>
+<pre><code class="language-sh">node scripts/test_cohesion.cjs
+node scripts/cohesion.cjs --check
+</code></pre>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">用五栋实测，区分配色和合砖各自解决什么</a><a href="#chapter-2">方仔团队的论文怎样启发这套设计</a><a href="#chapter-3">实际实现</a><a href="#chapter-4">下一轮最值得验证什么</a><a href="#chapter-5">复现和使用</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

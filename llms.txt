@@ -1,0 +1,6 @@
+# 一块世界 · OneBlock
+
+[协作手册](AGENTS.md)
+[项目纪要](docs/共创纪要.md)
+[文档索引](agent.json)
+[公开议题](https://github.com/qiuyiwu1989-star/oneblock/issues)

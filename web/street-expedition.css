@@ -1,0 +1,67 @@
+#landPin{position:fixed;transform:translate(-50%,-100%);border:1px solid #fffcdfab;padding:6px 9px;min-height:31px;background:var(--pin);box-shadow:0 4px 10px #09203947;font-size:12px;gap:5px;color:white;text-shadow:0 1px 2px #17274177}
+#landPin:after{content:'';position:absolute;left:calc(50% - 6px);bottom:-7px;background:var(--pin);width:12px;height:7px;clip-path:polygon(0 0,100% 0,50% 100%)}
+#landPin svg{color:#ffea95;width:16px}
+#pop.exDialog{width:985px;max-height:94dvh;--deep:#1a4046;--green:#197666;color:var(--deep)}
+#pop.exDialog .head{padding-bottom:5px}
+.exHead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.exHead button{font-size:13px;min-height:33px;color:var(--green);background:#ebf7f2;padding:6px 10px}
+.exHead b{font-size:13px}
+.exRoot{display:grid;grid-template-columns:1.18fr 1fr;gap:18px}
+.exLeft{position:relative;border-radius:20px;overflow:hidden;background:var(--ex-paper);min-height:430px}
+#exStage{position:absolute;inset:0}
+#exStage canvas,#exStage img{width:100%;height:100%;object-fit:contain;cursor:grab;touch-action:none}
+#exStage canvas:active{cursor:grabbing}
+.exTabs,.exBottom{position:absolute;left:14px;display:flex;align-items:center;gap:3px;color:var(--deep)}
+.exTabs{top:13px;background:#fff9;border-radius:14px;padding:3px}
+.exTabs button,.exBottom button{min-height:34px;font-size:13px;padding:5px 10px;background:transparent}
+.exTabs [aria-pressed=true]{color:white;background:var(--deep)}
+.exBottom{bottom:13px;right:14px;justify-content:space-between;font-size:12px;text-shadow:0 0 5px white;pointer-events:none}
+.exBottom button{background:#fffe;pointer-events:auto}
+.exBottom button:disabled{pointer-events:none}
+.exRight{min-width:0;display:flex;flex-direction:column;gap:10px}
+.exPlaces,.exVariants,.exOpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.exPlaces button{display:flex;gap:0;flex-direction:column;padding:8px;border-radius:13px;background:#f2f7f8;font-size:15px;color:var(--accent)}
+.exPlaces button[aria-pressed=true]{background:var(--accent);color:#fff}
+.exPlaces small{font-size:12px;color:inherit;font-weight:500}
+.exVariants{grid-template-columns:repeat(6,minmax(0,1fr))}
+.exVariants button{min-height:38px;font-size:13px;padding:6px 2px;gap:3px;background:#edf4f6}
+.exVariants button.won{background:#d6f0df;color:var(--green)}
+.exVariants button[aria-pressed=true]{color:white;background:var(--deep)}
+.exVariants svg{width:13px}
+.exArticle{display:flex;align-items:center;gap:5px;flex:1}
+.exArticle small{font-size:12px}
+.exArticle img{width:43%;aspect-ratio:1;object-fit:contain}
+.exArticle h2{font-size:21px;margin-top:3px}
+#pop .exArticle p{font-size:14px;line-height:1.55;white-space:normal;margin:7px 0}
+.exNote{display:flex;align-items:center;gap:7px;font-size:13px;background:#fff3d9;color:#8c5022;padding:10px 14px;border-radius:12px}
+.exOpts{grid-template-columns:1fr 1fr}
+.exOpts button{background:#e0f5ed;color:var(--green);font-size:13px}
+#pop.exDialog .foot button{flex:0 1 auto}
+#pop.exDialog .foot button:last-child{margin-left:auto}
+@media(max-width:790px){
+ #pop.exDialog{width:510px;max-width:96vw}
+ #pop.exDialog>.body{padding:0 13px}
+ .exRoot{grid-template-columns:1fr;gap:9px}
+ .exLeft{min-height:0;height:clamp(210px,32dvh,300px)}
+ #exStage{inset:18px 0}
+ .exHead{margin-bottom:9px;margin-top:4px}
+ .exTabs{left:7px;top:6px}
+ .exTabs button,.exBottom button{font-size:11px;min-height:28px;padding:3px 7px;gap:4px}
+ .exBottom{right:8px;bottom:7px;font-size:10px}
+ .exRight{gap:7px}
+ .exPlaces button{flex-direction:row;gap:4px;padding:5px 3px;min-height:35px;font-size:13px}
+ .exPlaces small{font-size:11px}
+ .exArticle img{width:36%;max-width:130px}
+ .exArticle h2{font-size:17px}
+ #pop .exArticle p{font-size:12px;line-height:1.45;margin:4px 0}
+ .exNote{font-size:12px;padding:7px 10px}
+ #pop.exDialog .foot{gap:5px;padding:9px 11px max(11px,env(safe-area-inset-bottom))}
+ #pop.exDialog .foot button{font-size:12px;padding:8px 9px}
+ .exDialog .foot svg{display:none}
+}
+@media(max-width:380px){
+ #pop.exDialog .foot button:first-child{display:none}
+ .exPlaces button{gap:2px}
+ .exPlaces button small{font-size:10px}
+ .exVariants button{min-height:32px}
+}

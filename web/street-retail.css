@@ -1,0 +1,79 @@
+/* Player storefronts */
+dialog.rsDialog{width:825px;max-height:94dvh}
+.rsPanel[aria-busy=true],#pop:has(.rsPanel[aria-busy=true]) .foot{pointer-events:none;opacity:.65}
+.rsIntro,.rsRibbon,.rsChoice,.rsPrice{display:flex;align-items:center;gap:12px}
+.rsIntro{position:relative;background:linear-gradient(126deg,#173b41,#135c5a);padding:36px 22px 18px;border-radius:18px;overflow:hidden;color:#fff9eb;justify-content:space-between}
+.rsIntro:before{content:"";position:absolute;left:-8px;right:-8px;top:0;height:19px;background:repeating-linear-gradient(90deg,#ed6648 0 33px,#ffeab9 33px 66px);box-shadow:0 5px 6px #06132526}
+.rsIntro small{color:#ffdc85;font-weight:680}
+.rsIntro h2{font-size:22px;margin:5px 0}
+.rsIntro p{color:#ebf8f0;margin:0}
+.rsIntro>svg{width:54px;height:54px;color:#ffdc85;stroke-width:1.45}
+.rsFirst,.rsThumbs,.rsList,.rsTools,.rsInputs,.rsFeature,.rsEdit{display:grid;gap:10px}
+.rsFirst,.rsThumbs{grid-template-columns:repeat(3,minmax(0,1fr));margin-block:13px}
+.rsFirst>*,.rsThumbs button,.rsList button{background:#f1f6f9;white-space:normal;min-width:0;border-radius:15px}
+.rsFirst>*{display:flex;align-items:center;text-align:center;flex-direction:column;gap:4px;padding:11px}
+.rsPanel img{display:block;object-fit:contain;mix-blend-mode:multiply}
+.rsFirst img{height:150px;width:100%}
+.rsThumbs button{padding:4px 8px;justify-content:flex-start;text-align:left;font-size:13px}
+.rsThumbs img{width:73px;height:67px}
+.rsThumbs [aria-pressed=true]{box-shadow:inset 0 0 0 2px #08746b;background:#e5f7f2;color:#086052}
+.rsList{margin-top:13px}
+.rsList button{display:grid;grid-template-columns:auto 1fr auto;text-align:left;gap:16px;justify-content:stretch}
+.rsList img{width:98px;height:90px}
+.rsList b{font-size:18px}
+.rsList small,.rsList span span,.rsChoice small{display:block;margin-top:5px}
+.rsList strong{color:#a14930;font-size:14px}
+.rsList span span{font-weight:500;font-size:13px}
+.rsFeature,.rsEdit{grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}
+.rsRibbon{justify-content:space-between;gap:4px;margin-bottom:10px;min-height:36px;color:#466573}
+.rsRibbon button{color:#00695f;background:#e2f4f0}
+.rsGreet{background:#fff4de;color:#7d4a18;border-radius:12px;padding:10px 14px;margin-top:0}
+.rsPrice{gap:8px;margin:8px 0}
+.rsPrice b{font-size:25px;color:#c25020}
+.rsTools{grid-template-columns:1fr 1fr;gap:6px}
+.rsTools button{font-size:13px;min-height:36px;padding-inline:5px}
+.rsTools [aria-pressed=true]{opacity:1;background:#ffdddc;color:#ac3542}
+.rsFeature p{font-size:13px;margin-bottom:13px}
+#rs3d{height:clamp(250px,37dvh,398px);border-radius:17px;background:radial-gradient(ellipse,#fffef3,#daeff2);position:relative;overflow:hidden}
+#rs3d canvas{display:block;width:100%;height:calc(100% - 21px);touch-action:none;cursor:grab}
+#rs3d small{position:absolute;text-align:center;bottom:6px;left:0;right:0;pointer-events:none}
+.rsEdit{align-items:start;grid-template-columns:1fr 1.1fr}
+.rsInputs label{display:grid;gap:5px;grid-template-columns:65px 1fr;align-items:center;font-size:13px;font-weight:650}
+.rsInputs{background:#f1f6f8;border-radius:14px;padding:15px}
+.rsInputs :is(input,select){width:100%;min-width:0;background:#fff;font-size:14px;padding:10px 8px;border:1px solid #cedbe4;border-radius:9px}
+.rsChoice{border-bottom:1px solid #dde5e8;padding:5px 0;margin-bottom:8px;min-height:72px}
+.rsChoice img{width:74px;height:63px}
+.rsChoice>div{flex:1;min-width:0}
+.rsChoice button{min-width:32px;padding:5px}
+#studioRoom #roomShop{position:absolute;top:calc(var(--p) + 85px);left:var(--p);background:#184e46;color:#fff7d9;box-shadow:var(--shadow);min-height:38px;font-size:13px}
+#roomShop span{display:inline-block;max-width:32vw;overflow:hidden;text-overflow:ellipsis}
+.atWindow #roomShop,.planning #roomShop{display:none}
+@media(max-width:730px){
+ .rsFeature,.rsEdit{grid-template-columns:minmax(0,1fr);gap:12px}
+ .rsInputs label{grid-template-columns:55px 1fr}
+ .rsIntro{padding:30px 14px 13px}.rsIntro>svg{width:35px;height:35px}
+ .rsIntro h2{font-size:18px}
+ .rsFirst,.rsThumbs,.rsList{gap:6px}
+ .rsFirst>*{padding:6px}
+ .rsFirst b,.rsThumbs span{font-size:12px}
+ .rsThumbs button{flex-direction:column;padding:6px 4px;gap:3px;text-align:center}
+ .rsFirst img{height:94px}
+ .rsThumbs img{width:100%;height:53px}
+ .rsList button{gap:10px;padding:10px}
+ .rsList img{width:64px;height:64px}
+ .rsList b{font-size:15px}
+ .rsList span span{font-size:12px}
+ .rsRibbon{font-size:12px}
+ .rsRibbon button{font-size:12px;min-height:33px;padding:6px 8px}
+ .rsRibbon svg{display:none}
+ .rsFeature p{margin:5px 0}
+ .rsFeature>div>h2{margin-top:7px}
+ #rs3d{height:clamp(196px,31dvh,330px)}
+ .rsDialog .foot button{padding:6px 10px;font-size:13px}
+ #studioRoom #roomShop{top:77px;font-size:12px;min-height:32px;padding:6px 10px;border-radius:10px}
+ #studioRoom #insideLetter{top:119px}
+}
+@media(max-width:430px){.rsDialog .foot svg{display:none}.rsDialog .foot button{padding-inline:5px}}
+@media(max-width:365px){.rsDialog .foot button{font-size:12px}.rsIntro>svg{display:none}}
+
+@media(min-width:731px){#studioRoom #insideLetter{top:calc(var(--p) + 134px)}}

@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>双端沙盘 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/双端沙盘.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>双端沙盘</h1>
+<p>在同一台电脑上扮演买家和商家。从街区提交「星灯路牌」，在配货台给两块蓝砖改价，再用买家的私密回执确认，最后按 5 个步骤袋逐件核对。</p>
+<p><strong>所有库存和金额均为模拟值。</strong> 报价和复核只更新本次临时文件。全程不收款、不扣库存、不联系供应商、不发货、不驱动硬件。</p>
+<h2 id="chapter-1">一次启动</h2>
+<p>在 Mac 双击项目根目录的 <a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/%E4%BD%93%E9%AA%8C%E5%8F%8C%E7%AB%AF%E6%B2%99%E7%9B%98.command">体验双端沙盘.command</a>。也可在项目目录用 Node.js 18 或更新版本运行下面的命令。</p>
+<pre><code class="language-sh">node scripts/sandbox.cjs
+</code></pre>
+<p>终端会显示一个 <code>http://127.0.0.1:…/</code> 本机引导页，并尝试打开默认浏览器。希望自己选浏览器时加 <code>--no-open</code>。保留启动终端和引导页。<strong>两个入口都要用同一浏览器的同一用户配置打开</strong>，尤其不要在中途更换普通和隐私窗口。</p>
+<p>引导页根据最近提交的合单提示下一步。点「刷新进度」能立即重查，切回这个页面也会更新。两个业务页面分别用「刷新回执」和「最新一单」查看变化。</p>
+<h2 id="chapter-2">第一笔申请</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>轮到谁</th>
+<th>亲手完成</th>
+<th>成功时会看到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 买家</td>
+<td>从引导页打开材料篮，选「星灯路牌」。保留「整套配齐」和数量 1，点「核对合单」→「提交待核价单」。</td>
+<td>5 件、5 袋，模拟估价 ¥23.89。保留回执页，记下单号末四位。</td>
+</tr>
+<tr>
+<td>② 商家</td>
+<td>从引导页点「打开最新一单」。已经开着配货台时点「最新一单」。对照单号，点「出具报价」。把蓝色 2 × 2 砖 <code>300323</code> 的单价从 0.50 改为 0.60 元，核实可用量至少为 2。填入本轮说明，点「核对差额」，输入单号末四位，勾选后点「确认出具报价」。</td>
+<td>其他行保持原样时，新报价 ¥24.11。两块砖多 ¥0.20，按本项目分成和取整规则合计多 ¥0.22。此时仍不能拣件。</td>
+</tr>
+<tr>
+<td>③ 买家</td>
+<td>回到原来的回执页，点「刷新回执」→「核对报价」。核对这版单价、用量、总额、期限及依据，点「同意报价」，勾选后点「确认同意」。</td>
+<td>回执显示「已同意报价」。仅允许下一步模拟拣件。</td>
+</tr>
+<tr>
+<td>④ 商家</td>
+<td>点「最新一单」。每袋点「+ 1」，再点「核对并封袋」。也可在输入框键入当前袋正确的元素号并回车。</td>
+<td>进度逐袋增加，直到已拣 5 件、已核对 5 袋。机器人预演仅演示路线，不会代拣。</td>
+</tr>
+<tr>
+<td>⑤ 双方</td>
+<td>商家点「整单已核对」，核对订单，输入单号末四位并确认。买家点「刷新回执」。</td>
+<td>双方可查「已核对」，引导页显示「整单复核完成」。</td>
+</tr>
+</tbody>
+</table></div>
+<p>价格只适用于本次示例的预设条件。随意修改图纸、自备件或数量会重新计算。底板本身也算一件，按图纸步骤单独装袋。</p>
+<h2 id="chapter-3">再试两种情况</h2>
+<p><strong>缺一块时退回。</strong> 商家在第一版把蓝砖的可用量改为 1 并说明原因。买家会看到缺 1 件，无法同意。点「退回修改」，写明「请补足蓝砖」，确认退回。商家点「最新一单」→「重新核价」，把可用量改回 2，再核对并出具。买家刷新回执，可翻看原版和答复。报价过期也需要重报。</p>
+<p><strong>两件作品一起买。</strong> 加入星灯路牌后点「继续选作品」，再选 8 件的「晴空长椅」。整套各一份合计 13 件。引导页顶部固定展示第一课，进度栏和配货台显示本次实际合单。街区单品的直接申请使用原单流程，请从材料篮进入本练习。</p>
+<h2 id="chapter-4">找回记录和结束</h2>
+<ul>
+<li>不小心关了买家页，回引导页点「合单记录」，按单号打开同一份回执。商家点「最新一单」会清除搜索和筛选并定位最近提交的有效合单。原始申请按提交时间排序，重报不会让旧单变成新单。</li>
+<li>买家私密回执保存在这一浏览器中。若浏览器禁用存储，保留原回执页。引导页只展示尾号、流程状态、金额、数量和进度，不提供回执密钥，也不会代为答复。</li>
+<li>正常结束时在启动终端按 <strong>Control + C</strong>，看到清理完成后关闭标签页。只关闭网页不会停止服务。正常退出会清除本次沙盘的临时服务端资料，已下载文件和浏览器本地记录可能保留。异常断电或强制终止时可能留下临时文件。再次启动会使用新沙盘，原回执不能用于新沙盘。</li>
+<li>这是单机演练，三个服务仅绑定回环地址，不能供另一台设备加入。不要在共享电脑输入个人资料或导入实际库存。</li>
+</ul>
+<h2 id="chapter-5">实现与验证</h2>
+<p><a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/sandbox.cjs">启动脚本</a> 新建系统临时目录 <code>brick-pair-*</code> 和三个随机端口。仅本次街区与配货台共用同一份订单目录，启动器没有指定已有目录或开启局域网的选项。两个演示作品在街区创建，后台从候选元素号生成每件 ¥0.50、每种 1,000 件的练习表。不会预生成订单。引导页是独立的只读服务，商家没有代替买家同意的按钮。</p>
+<pre><code class="language-sh">node scripts/test_sandbox.cjs
+</code></pre>
+<p>自动测试并行启动两个隔离沙盘，验证回执互不可读、跨站拒绝、无预提交、缺料退回、商家重报、核准前禁止拣货、逐袋复核、库存表不变、最新合单与退出清理。另以 Chromium 桌面和 375、320 像素窄屏窗口实测从引导页打开两端、找回回执、改价、同意、5 袋复核和买家回查。未接入实物扫码枪或支付系统。</p>
+<p>详见 <a href="../docs/材料篮与交付.html">材料篮与交付</a>、<a href="../docs/人工核价往返.html">人工核价往返</a>、<a href="../docs/本机配货台.html">本机配货台</a>。</p>
+<p>已有 Playwright 和 Chromium 时，可另运行 <code>node scripts/sandbox-browser.cjs</code>。脚本会开全新临时浏览器环境，只允许访问本轮三个本机端口，依次检查 1280、375、320 像素宽的完整页面流程，并在每轮退回一次缺料报价。不会连接已打开的街区。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">一次启动</a><a href="#chapter-2">第一笔申请</a><a href="#chapter-3">再试两种情况</a><a href="#chapter-4">找回记录和结束</a><a href="#chapter-5">实现与验证</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

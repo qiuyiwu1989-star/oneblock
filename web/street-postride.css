@@ -1,0 +1,116 @@
+#pop.prDialog{position:fixed;inset:0;height:100dvh;width:100vw;max-width:none;max-height:none;padding:0;border-radius:0;margin:0;overflow:hidden;color:#12364b;background:#e2efeb}
+.prDialog>.head{display:none}.prDialog>.body{height:100%;padding:0;overflow:hidden}
+.prDialog>.error{position:fixed;top:10%;left:10%;right:10%;z-index:5}
+.prRoot{--edge:clamp(12px,2.2vw,34px);--ink:#153849;--accent:#196258;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:9px;background:radial-gradient(ellipse at 34% 44%,#fff8,transparent 60%),var(--paper);padding:0 var(--edge) var(--edge);color:var(--ink)}
+.prRoot button,.prCards button,.prFilter button{background:#ffffffae;color:var(--ink,#153849);border:1px solid transparent;font-size:14px;font-weight:700;gap:7px;min-height:40px;min-width:0;border-radius:13px;box-shadow:none;padding:8px 13px;white-space:nowrap}
+.prRoot button:hover:not(:disabled),.prRoot button:focus-visible,.prFilter button:hover,.prCards button:hover{border-color:currentColor}
+.prRoot button:disabled{opacity:.44}
+.prRoot svg{height:18px;width:18px;flex:none}
+.prRoot>header,.prTitle,.prTitle>b,.prRoot nav,.prLine,.prStats,.prActions,.prPaste,.prNext,.prFilter,.prRoute,.prColors,.prLabel{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.prRoot>header{min-height:clamp(61px,9vh,88px);display:grid;grid-template-columns:1fr auto 1fr}
+.prRoot>header>div:last-child{justify-self:end}
+.prTitle{justify-content:flex-start;gap:17px}.prTitle>b{font-size:19px;letter-spacing:.06em}
+.prTitle>b svg{width:24px;height:24px}
+.prRoot nav{border-radius:17px;background:#fff8;padding:5px;gap:3px}
+.prRoot nav button{min-height:36px;padding:7px 23px;background:none;font-size:15px;border-radius:12px}
+.prRoot button[aria-pressed=true],.prRoot button.prDark,.prFilter button[aria-pressed=true],.prCards button[aria-pressed=true]{background:var(--ink,#153849);color:white}
+.prRoot button.prSun{background:#ffce4f;color:#543908}
+.prBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,33%,465px);max-width:1500px;width:100%;margin:auto;height:100%;gap:var(--edge);min-height:0}
+.prDesk{display:grid;justify-items:center;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+#prStage{position:relative;width:100%;min-height:0;isolation:isolate;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#prStage canvas,.prTargets{position:absolute;inset:0;width:100%;height:100%}
+#prStage canvas{mask-image:linear-gradient(transparent,#000 4%,#000 95%,transparent)}
+.prTargets{pointer-events:none}
+#prStage .prSquare{position:absolute;min-height:0;min-width:0;pointer-events:all;transform:translate(-50%,-50%);padding:0;display:grid;place-items:center;border-radius:3px;background:transparent;border:0;font-size:calc(var(--unit)*.99);color:white;text-shadow:0 2px 4px #12314045;cursor:pointer;line-height:1}
+#prStage .prSquare:hover,#prStage .prSquare:focus-visible{background:#1a6b6d22;outline:2px solid #15596f88;outline-offset:-2px}
+#prStage .prSquare span{font-weight:920;font-family:system-ui;transform:scaleY(.92)}
+#prStage .prSquare[data-symbol=S],#prStage .prSquare[data-symbol=C]{color:#172d36;text-shadow:none}
+#prStage .prSquare[data-lit=target]{box-shadow:inset 0 0 0 3px #fffce9,0 0 0 2px #ff9335;z-index:1}
+#prStage .prSquare em{color:#fff9;font-style:normal}
+#prStage .prSquare i{position:absolute;background:#0d5d61;color:white;font-size:calc(var(--unit)*.62);letter-spacing:0;font-style:normal;line-height:1;width:calc(var(--unit)*.9);height:calc(var(--unit)*.9);display:grid;place-items:center;border-radius:100%;box-shadow:0 1px 5px #102d4780;border:1px solid #e2ffe7;text-shadow:none}
+#prStage .prSquare i.d0{bottom:-21%}#prStage .prSquare i.d2{top:-21%}#prStage .prSquare i.d1{left:-21%}#prStage .prSquare i.d3{right:-21%}
+.prLabel{font-size:13px;min-height:34px;background:#ffffff81;border:1px solid #fff9;border-radius:50px;padding:8px 19px;gap:14px;margin:3px 0 1vh}
+.prLabel span{font-weight:600;color:#4d686e}.prLabel b{font-weight:850;letter-spacing:.05em}
+.prPanel{align-self:center;max-height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;border-radius:25px;background:#fffdf6;box-shadow:0 6px 0 #d3d0b7,0 16px 46px #1647411d;overflow:hidden;position:relative}
+.prPanel::after{content:'';position:absolute;inset:0 0 auto;height:8px;background:repeating-linear-gradient(-55deg,#187c83 0 17px,#fffbe2 17px 25px,#ea6545 25px 42px,#fffbe2 42px 50px);pointer-events:none}
+.prScroll{padding:28px 26px 14px;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.prPanel small,.prCards small{color:#5e7675;line-height:1.55;font-size:12px;font-weight:600}
+.prPanel h2{font-size:clamp(19px,1.75vw,27px);margin:8px 0;line-height:1.42;color:var(--ink);font-weight:870;letter-spacing:-.015em}
+.prPanel h3{font-size:16px;margin:18px 0 5px}
+.prPanel p{font-size:14px;color:#45616a;line-height:1.65;margin:6px 0 14px;white-space:normal}
+.prPanel button{background:#e9f0ee}
+.prLine>button{min-height:29px;font-size:13px;color:#1c665f;background:none;gap:4px;padding:3px 5px}
+.prLine>button svg{height:16px;width:16px}
+.prRoute{gap:5px;justify-content:flex-start}
+.prRoute>span{flex:none}
+.prMark{display:inline-grid;place-items:center;width:28px;height:28px;font-weight:860;font-size:15px;line-height:1;font-family:system-ui,sans-serif;text-align:center;color:white;background:var(--m);border-radius:7px;box-shadow:inset 0 -3px 0 #0002}
+.prMark.pC,.prMark.pS{color:#172d36}.prRoute .sent{opacity:.57}.prRoute .aim{border-radius:7px;outline:2px solid #e99831;outline-offset:2px;margin:0 4px}
+.prStats{margin:13px 0;padding:10px 0;border-block:1px dashed #cfdbd4;font-size:14px;font-weight:620}
+.prStats b,.prStats strong{font-size:23px;font-variant-numeric:tabular-nums}
+.prTrace{padding:4px;text-align:center;min-height:25px;white-space:nowrap;font-size:14px;color:#426166;font-weight:750;letter-spacing:.15em}
+.prPad{width:fit-content;margin:14px auto 24px;display:grid;grid-template-columns:repeat(3,57px);grid-auto-rows:53px;gap:6px;justify-content:center}
+.prPad button{background:var(--accent);box-shadow:0 4px 0 #144a4e;color:white;font:800 24px/1 system-ui;border-radius:16px;padding:0;touch-action:manipulation}
+.prPad button:active{transform:translateY(2px)}
+.prPad .p0{grid-column:2;grid-row:1}.prPad .p1{grid-column:3;grid-row:2}.prPad .p2{grid-column:2;grid-row:3}.prPad .p3{grid-column:1;grid-row:2}
+.prPad b{align-self:center;text-align:center;grid-column:2;grid-row:2;letter-spacing:.04em;color:#39626a}
+.prActions button,.prNext button,.prFilter button{flex:1;padding-inline:5px;font-size:13px}
+.prNext{margin-top:9px}.prNext button{color:var(--accent);background:none}
+.prNote{background:#f6f1df;padding:12px 22px;font-size:13px;text-align:center;font-weight:650;color:#4d635e;min-height:45px;line-height:1.45}
+.prNote:empty::before{content:'滑动或按方向键　·　遇墙才停'}
+.prRoot:not([data-mode=play]) .prNote:empty{display:none}
+.prCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.prCards button{display:flex;flex-direction:column;background:#f1f5f1;font-size:14px;padding:12px 8px;gap:7px}
+.prCards button i{display:block;height:9px;width:46px;border-radius:30px}
+.prCards button[aria-pressed=true] small{color:white}
+.prFilter{margin-bottom:13px}.prFilter button{background:#f0f4f1}.prRules h3{margin:10px 0 4px}
+.prStack{display:grid;gap:9px;margin:15px 0}.prStack button span{margin-right:auto;font-weight:650;overflow:hidden;text-overflow:ellipsis}
+.prWin{display:grid;gap:10px;justify-content:stretch;text-align:center}.prWin .prSun{min-height:54px;font-size:16px}
+.prCode{background:#f4f0df;padding:13px 0;margin:10px 0;text-align:center;font:bold 21px monospace;letter-spacing:.09em;border-radius:12px}
+.prPaste{margin:12px 0 23px}.prPaste input{flex:1;min-width:0}
+.prCheck{margin:12px 0;padding:13px 15px;border-radius:14px;font-size:14px}.prCheck p{font-size:13px;margin:5px 0 0}
+.prCheck.ok{background:#def4e6;color:#1c6552}.prCheck.issue{background:#ffe4d5;color:#94361d}
+.prBrush{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0 21px}
+.prBrush button{display:grid;padding:9px 4px;justify-items:center;gap:5px}.prBrush button[aria-pressed=true] small{color:#fff}
+.prColors{margin:14px 3px 20px;justify-content:space-evenly}
+.prColors button{border-radius:100%;width:33px;min-height:33px;padding:0;background:var(--tone)!important;border:2px solid #fffffff0;box-shadow:0 2px 3px #0c394621}
+.prColors button[aria-pressed=true]{outline:2px solid #1d4f5f;outline-offset:2px}
+@media(max-height:740px){
+ .prPad{grid-template-columns:repeat(3,47px);grid-auto-rows:44px;gap:5px;margin:5px auto 14px}
+ .prScroll{padding:17px 18px 10px}.prBody{padding-bottom:5px}
+ .prRoot>header{min-height:55px}.prRoot{gap:0}.prStats{margin:6px 0;padding:6px 0}
+}
+@media(max-width:970px){.prTitle b{font-size:16px}.prTitle{gap:6px}.prTitle b svg{display:none}.prRoot nav button{padding-inline:14px}.prBody{grid-template-columns:minmax(0,1fr) 345px}.prScroll{padding-inline:16px}}
+@media(max-width:800px) and (orientation:portrait),(max-width:600px){
+ .prRoot{padding:0;gap:0}.prRoot>header{padding:6px 10px;grid-template-columns:auto 1fr auto;gap:9px;min-height:50px}
+ .prRoot>header button{padding:5px 8px;font-size:13px;min-height:34px;border-radius:12px}
+ .prRoot nav{padding:3px;gap:0;border-radius:13px}.prRoot nav button{flex:1;padding-inline:1px;min-height:29px;border-radius:10px}
+ .prRoot .prTitle b,.prRoot>header button span{display:none}
+ .prBody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.13fr) minmax(0,1fr);gap:7px;padding:0}
+ .prDesk{position:relative;grid-template-rows:minmax(0,1fr)}
+ .prLabel{position:absolute;bottom:0;margin:0;right:9px;gap:5px;border-radius:7px;padding:3px 6px;font-size:10px;min-height:16px;pointer-events:none}
+ .prPanel{height:100%;border-radius:20px 20px 0 0;align-self:stretch;box-shadow:0 -5px 26px #134a5a10}
+ .prPanel::after{height:5px}.prScroll{padding:14px 16px 9px;max-width:480px;width:100%;margin:auto}
+ .prLine>button{font-size:12px;min-height:25px}.prRoot button svg{width:15px;height:15px}
+ .prPanel h2{font-size:18px;margin:4px 0}.prPanel p{font-size:13px;line-height:1.5;margin:4px 0 7px}
+ .prStats{padding-block:4px;margin:4px 0 8px;font-size:13px}.prStats b,.prStats strong{font-size:17px}
+ .prMark{width:24px;height:24px;font-size:13px}.prTrace{font-size:12px;min-height:18px;padding:0;letter-spacing:.11em}
+ .prActions button,.prNext button{padding-block:6px;min-height:35px;font-size:12px;gap:4px}.prNext{margin-top:4px}
+ .prPad{grid-template-columns:repeat(3,46px);grid-auto-rows:39px;margin:3px auto 13px;gap:5px}
+ .prPad button{min-height:35px;font-size:20px;border-radius:12px}
+ .prNote{padding:8px 10px max(env(safe-area-inset-bottom),8px);font-size:12px;min-height:32px}
+ .prBrush{margin:9px 0}.prBrush button{gap:3px;padding:6px 3px}.prColors{margin:9px 0 12px}.prColors button{min-height:29px;width:29px}.prCheck{padding:9px 11px;margin:9px 0}
+ .prCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){.prLabel b{display:none}.prFilter button{font-size:12px}.prCards button{font-size:13px}.prCards .prRoute{gap:3px}}
+@media(max-width:800px) and (max-height:745px){.prPad{display:flex;width:100%;gap:9px;margin:7px auto 14px}.prPad b{display:none}.prPad button{width:19%;min-height:39px}.prTrace{display:none}.prPanel small{font-size:11px}.prLabel{font-size:10px}}
+@media(max-height:525px) and (min-width:601px){.prBody{grid-template-columns:minmax(0,1fr) 300px}.prTitle b,.prRoot>header button span{display:none}.prRoot nav button{font-size:13px;min-height:27px}.prPad{display:flex;gap:8px;margin:6px auto 14px}.prPad button{width:47px}.prPad b{display:none}.prLabel{display:none}}
+.prRoot .prScroll{min-height:0;scroll-padding-block:18px}
+@media(max-width:800px) and (orientation:portrait){
+ .prBody{grid-template-rows:minmax(0,1fr) minmax(0,1.05fr)}
+ .prScroll{padding-block:13px 7px;align-self:stretch}
+ .prPad{grid-auto-rows:clamp(36px,4.3vh,43px);margin-bottom:12px}
+ .prTrace{font-size:12px}
+ #prStage .prSquare:hover{background:transparent;outline:0}
+}
+@media(max-width:800px) and (max-height:802px){.prPad{display:flex;width:100%;gap:9px;margin:7px auto 14px}.prPad b{display:none}.prPad button{width:19%;min-height:39px}.prTrace{display:none}.prPanel small{font-size:11px}.prLabel{font-size:10px}}
+@media(max-width:390px) and (max-height:710px){.prRoot .prLine:nth-child(1)>small{font-size:11px}.prRoot .prPanel .prLine{min-height:22px}.prRoot .prScroll{padding-block:10px 5px}.prRoot .prStats{padding:3px 0;margin:2px 0 4px}.prRoot .prNote:empty{display:none}}

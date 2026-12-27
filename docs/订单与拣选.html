@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>从世界中的一个模组到一袋可拼的零件 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/订单与拣选.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>从世界中的一个模组到一袋可拼的零件</h1>
+<p>本文是生产接入方案和验收样例。库里的零件记录、演示料位与需求清单都不代表有货。当前没有提交采购、收款、占用真实库存或控制机器人。</p>
+<p>当前可用的<a href="../docs/材料准确性与出库门槛.html">库存快照接入与试制核对</a>支持把商家可供量、对外材料单价与汇总库位接入本机估价。演练顺序可以从<a href="../docs/分拣车间.html">分拣车间</a>的一套模型开始，再到<a href="../docs/双端沙盘.html">双端沙盘</a>试合单、核价和模拟拣件。下文的并发预留、超时释放和实际出库仍是后续验收目标。</p>
+<h2 id="chapter-1">先确定货源</h2>
+<p>若在中国大陆交付，建议先和供应商约定一小批能持续补货、可追溯的原厂零件，按颜色分料盒入库。接入库存后，可给生成器增加“仅用有货零件”的选项。自由创作允许缺货，但下单前要显示缺件和交期。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>渠道</th>
+<th>用法和限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大陆供货洽谈</td>
+<td>LEGO 中国的<a href="https://www.lego.com/zh-cn/service/help-topics/article/selling-lego-products-in-your-shop">零售合作入口</a>列出凯知乐，电话 400-666-0575。需另行确认散件供货、分装销售、品牌使用、起订量、批次凭证、价格表和交期。公告没有承诺提供散件或接口。</td>
+</tr>
+<tr>
+<td>LEGO Pick a Brick</td>
+<td><a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick">美国站</a>的 Upload List 提供 CSV、JSON 模板。用当地最新模板填写 Element ID 和数量，检查缺件和配送地区，再由购买者结账。<a href="https://www.lego.com/en-us/page/terms-and-conditions?opt-out-modal=show">美国商店条款</a>限定为个人消费，不适合作为工厂转售的采购渠道。</td>
+</tr>
+<tr>
+<td>BrickLink</td>
+<td><a href="https://www.bricklink.com/help.asp?helpID=2643">平台公告</a>说明自 2024 年 8 月 1 日起取消中国大陆会员买卖权限。在支持交易的地区，可按<a href="https://www.bricklink.com/help.asp?helpID=207">官方 XML 规范</a>上传需求清单，再选店结账。<a href="https://www.bricklink.com/v2/api/welcome.page">Store API</a>需要注册，<a href="https://www.bricklink.com/helpLang.asp?helpID=2216&amp;viewType=shop">API 条款</a>限制内容缓存及复制或绕过其结账流程。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-2">同一块砖在不同系统中的编号</h2>
+<p>LEGO <a href="https://www.lego.com/en-at/adults-welcome/article/how-to-create-a-lego-ring">区分形状和具体带色零件</a>。以下两种都是无印刷的 2×4 标准砖。颜色编码只在各自的系统内有意义。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>颜色</th>
+<th>LEGO Design ID</th>
+<th>LEGO 色号</th>
+<th>LEGO Element ID</th>
+<th>LDraw 色号</th>
+<th>BrickLink 零件号 / 色号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>亮红 Bright Red</td>
+<td>3001</td>
+<td>21</td>
+<td>300121</td>
+<td>4</td>
+<td><a href="https://www.bricklink.com/catalogItemIn.asp?P=3001&amp;colorID=5&amp;in=A">3001 / 5</a></td>
+</tr>
+<tr>
+<td>亮蓝 Bright Blue</td>
+<td>3001</td>
+<td>23</td>
+<td>300123</td>
+<td>1</td>
+<td><a href="https://www.bricklink.com/catalogItemIn.asp?P=3001&amp;colorID=7&amp;in=A">3001 / 7</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>可交叉核对 <a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt4ed6569546c47a39/5ebab388299d9f7aacccaa3c/element-survey.pdf">LEGO 配件表</a>、<a href="https://library.ldraw.org/library/official/LDConfig.ldr">LDraw 配色文件</a>及 <a href="https://v2.bricklink.com/en-us/catalog/set/1340-1/inventory?show-inventory-ids=true">BrickLink 套装清单</a>。同款同色可能有多个候选编号。所有编号按字符串保存，记录来源和核对日期。禁止拼接形状号和色号猜测 Element ID，也不要按屏幕 RGB 代替实物色号。</p>
+<h2 id="chapter-3">生产接入顺序</h2>
+<ol>
+<li><strong>冻结模组。</strong> 保存模组版本、生成器版本、种子、用户修改后的完整摆放记录及边界连接件的归属。多人继续修改世界时，已确认的订单引用原快照。若模组依靠邻块支撑，单卖前补齐支撑件并更新说明书，或改为组合出售。</li>
+<li><strong>核对装配。</strong> 从底至顶检查占用冲突、真实连接点、装入路径、遮挡和临时支撑。按步骤绘图，高亮新增件，注明方向、数量和袋号。新结构先做实物试拼。可用 <a href="https://studiohelp.bricklink.com/hc/en-us/articles/5626403887511-Introduction-to-instructions-maker">Studio 步骤编辑器</a>人工复核。交付时使用有权分发的原创图文，分别核对<a href="https://studiohelp.bricklink.com/hc/en-us/articles/6606313426711-Studio-Software-License-Agreement">软件许可</a>与<a href="https://studiohelp.bricklink.com/hc/en-us/articles/6610276581015-IP-Guidance-Statement">作品使用说明</a>。</li>
+<li><strong>报价并预留。</strong> 用已核实的零件、颜色、模具版本、印刷与成色匹配仓库 SKU。可用数为在库数减已预留数、隔离数和安全库存。按 SKU 汇总所有模组的需求，备件单列。任一缺货或映射不明，返回差额，等待补货或用户确认替代。全单一次预留，报价列出零件、分拣、包装、运费和有效期。超时或取消释放预留。</li>
+<li><strong>拣选与复核。</strong> 确认成交后按袋号和料位拆任务。每条任务带唯一编号、订单版本、SKU、批次、料位、数量、目的袋。仓库把料位映射到已标定的工位。模型中的搭建坐标不能直接发给机械臂。扫码核对料盒，逐件确认颜色、轮廓和数量，称重只作辅助。遇到漏抓、连抓或不确定回执，隔离复核后再继续。重复回执只记一次。</li>
+<li><strong>封袋发货。</strong> 按 SKU 逐项比较说明书用量、积木清单、实拣数量与装袋数量。另核对备件，确认账实相符再封袋。袋签和说明书共用订单版本，保留批次和任务记录供补发追溯。</li>
+</ol>
+<h2 id="chapter-4">首次验收建议 · 两个料盒、六块砖</h2>
+<p>这是独立的实物小试。街区图纸还需要一块 16 × 16 的起始板，直接在游戏复现时应把它单独计入，并相应调整步骤、袋号和件数。</p>
+<p>用红色 2×4 四块、蓝色 2×4 两块。第 1 袋两红并排铺成 4×4，第 2 袋两蓝转 90° 跨缝压住底层，第 3 袋两红沿底层方向盖住蓝砖。三个步骤对应两行采购需求和三条分袋任务。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>测试动作</th>
+<th>验收标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先设置红 4、蓝 1</td>
+<td>显示缺蓝 1，整单不放行，无部分预留。</td>
+</tr>
+<tr>
+<td>补蓝 1 后模拟两人同时购买同一款</td>
+<td>只有一单成功预留。超时释放后可再次预留。</td>
+</tr>
+<tr>
+<td>重放第 2 袋任务的成功回执</td>
+<td>蓝色累计实拣仍为 2。若回执丢失，先检查实袋，再决定是否补拣。</td>
+</tr>
+<tr>
+<td>故意在第 2 袋放入一块红砖替换蓝砖</td>
+<td>即使总数正确也阻止封袋，指出袋号和色差。</td>
+</tr>
+<tr>
+<td>修正后交给未见模型的人按说明书试拼</td>
+<td>三袋共 6 件，零缺件、零多件。成品为红蓝红三层，交错锁合，可独立取起。</td>
+</tr>
+</tbody>
+</table></div>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">先确定货源</a><a href="#chapter-2">同一块砖在不同系统中的编号</a><a href="#chapter-3">生产接入顺序</a><a href="#chapter-4">首次验收建议 · 两个料盒、六块砖</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

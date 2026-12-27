@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>发布前回归测试 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/回归测试.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>发布前回归测试</h1>
+<p>解压后在项目根目录运行。需要 Node.js 18 或更高版本，建议使用所在大版本的最新补丁。无需 npm、Git、浏览器、模型文件或开发缓存。</p>
+<pre><code class="language-sh">node scripts/check-release.cjs --quick
+node scripts/check-release.cjs
+node scripts/check-release.cjs --materials
+</code></pre>
+<p>快速版检查核心图纸、工作室、共建、材料篮、采购、分袋复核、分拣车间和<a href="../docs/实物试拼记录台.html">实物试拼记录台</a>等流程，适合解压后先验一遍。发布前跑第二条，查看结尾的失败和可选跳过两栏。第三条单独复算<a href="../docs/材料准确性与出库门槛.html">款色与材料准确性概况</a>，只读附带图纸和公开资料，已包含在前两条中。用 <code>--list</code> 查看计划，加 <code>--verbose</code> 查看各项输出。</p>
+<h2 id="chapter-1">覆盖范围</h2>
+<ul>
+<li>全量版逐个运行 <code>scripts/test*.cjs</code> 的默认入口，包括 <code>test.cjs</code>。新增测试自动纳入。相片街角、分拣车间、自由飞行和联机公园等项目也已加入发布包必备脚本清单。已列入的测试若在打包时遗漏，会明确报缺失。</li>
+<li>六个 <code>--check</code> 核对纸质样板、分袋复核教学件、滑行邮局纸卡、街区套件、组合实验和首页索引。同时核对通缝数据与花店组合表。</li>
+<li>在独立空目录重建松林小屋、照片工坊与第一条街的模型、清单和说明书等样板，逐文件比对字节。差异可能来自图纸、打印模板或换行符变化，先对照再决定是否更新交付物。</li>
+<li>有 Python 3.9+ 时核对配色、试拼清单、模拟拣件。全量版还从现有数据快照重建网页资料和 SQLite，核对完整性、外键、主要表和配色视图。人工实测记录不参与重建。若有 <code>pypdf</code>，额外回读纸质样板与邮局任务卡 PDF，核对页内文字和编号。</li>
+</ul>
+<p>默认自动寻找 Python。若已安装带 <code>pypdf</code> 的虚拟环境，可用 <code>node scripts/check-release.cjs --python .venv/bin/python</code> 指定解释器。Python 使用隔离模式，忽略用户级包目录。没有 Python 或缺少 <code>pypdf</code> 时仅跳过对应可选检查，依赖已找到但执行失败会计为失败。</p>
+<h2 id="chapter-2">如何读结果</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>退出码</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>实际执行的项目全部通过。若有跳过，查看末尾的「未覆盖」清单。</td>
+</tr>
+<tr>
+<td>1</td>
+<td>有测试、重建比对或文件完整性检查失败。其余检查继续执行。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>参数、指定解释器或启动环境异常，回归未完成。</td>
+</tr>
+<tr>
+<td>130</td>
+<td>手动中断。</td>
+</tr>
+</tbody>
+</table></div>
+<p>工具只复制项目所需目录与入口文件，在临时副本运行，子进程使用独立主目录和缓存目录。部分测试会在本机回环地址开启临时端口，使用自建的模拟房间与订单。结束后自动清理。每个子进程最多运行 300 秒，输出上限 16 MB。</p>
+<p>此流程不下载资料，不更新原始 CAD、配色快照或本机模型，也不覆盖浏览器模式、实物试拼、真实供货或支付。请仅运行可信发布包，新加入的测试也要保持默认离线并使用临时数据。</p>
+<h2 id="chapter-3">从压缩包再跑一次</h2>
+<p>在确认目录只含适合交付的样例后，可在根目录用以下命令生成压缩包。它会重建临时 ZIP、检查内链和启动权限、解压到另一个目录，在解压副本中跑完整测试。通过后才将文件写到目标位置。指定已有 Python 虚拟环境时，加 <code>--python</code> 和解释器路径。默认不带 <code>--quick</code>，发布前请保留全量测试。</p>
+<pre><code class="language-sh">python3 scripts/offline-release.py --output .cache/待验收.zip
+</code></pre>
+<p>程序跳过隐藏目录、缓存、依赖与常见业务数据目录，并阻止含实测批次的 SQLite 入包。团队后来添加的真实试拼表、工作照片、报价单和导出文件可能有不同文件名。请把这些材料保存在打包目录外，另行核对归档目录和权限。</p>
+<p><a href="../docs/浏览器验收.html">浏览器验收</a>测试首页真实点击和浏览器启动。<a href="../docs/本机生成与AI工具.html">本机工具</a>另测本机实际语言模型和结构化输出。需复测传送门的纸面读色，可参照<a href="../docs/拼砖传送门.html">拼砖传送门</a>运行专用脚本。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">覆盖范围</a><a href="#chapter-2">如何读结果</a><a href="#chapter-3">从压缩包再跑一次</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

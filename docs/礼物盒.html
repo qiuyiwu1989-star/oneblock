@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>把作品装进礼盒 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/礼物盒.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>把作品装进礼盒</h1>
+<p><a href="../samples/积木礼盒·朱砂红花灯.html">直接打开朱砂红花灯礼盒</a>。这是一个约 62 KiB 的独立 HTML 文件，可以复制到另一台电脑，用支持 JavaScript 的现代浏览器打开。不需要账号、街区服务、网络或额外资源目录。</p>
+<p>点一下盒盖或「解开缎带」，就能看到一盏 99 件的花灯。拖动旋转，试着从正面找到黄色的心，再拉开「拆层」看看它怎么拼成。右上角能单独打印一张礼物卡，或者把 23 个步骤一起印出来。</p>
+<h2 id="chapter-1">送给朋友</h2>
+<ol>
+<li>在 <a href="../street.html?play=gift">我的第一条街</a> 选花灯或当前街区的作品。其他收藏可打开作品架，选中作品后点「装进礼盒」。</li>
+<li>核对标题、版本、件数，选石榴红、星夜蓝或薄荷绿。称呼与署名默认留空，写昵称即可。可以换一句祝福，也可以自己写。空白祝福使用一条通用短句。</li>
+<li>点「拆盒预览」。浏览器会尝试打开新页面。如拦截弹窗，请先保存礼盒再预览。</li>
+<li>点「保存礼盒」，浏览器下载单个 <code>积木礼盒-版本号.html</code>。请先打开文件核对，再自行交给对方。没有自动发送、订单、下单链接、付款或发货动作。</li>
+</ol>
+<p><strong>文件包含完整图纸和你确认的公开文字。</strong> 收礼人可以复制、打印、另存和改建。不要在标题、称呼、署名和祝福语中输入真实姓名、地址、联系方式、订单或凭证。编辑器会阻止部分网址、尖括号、邮箱和凭证形式，无法判断每一段文字是否涉及个人信息。</p>
+<h2 id="chapter-2">收礼之后</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>想做的事</th>
+<th>怎么操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看立体作品</td>
+<td>拖动调整方位和俯仰。也能用「环看」「复位」、加减键和方向键。拆层滑块只改变观看距离。</td>
+</tr>
+<tr>
+<td>跟着搭</td>
+<td>点「跟拼」。原色对应本步，旧件淡化。拖动步号，或用「自动拼」「倒放」。点零件行突出显示该件，再点取消。点俯视图或「看俯图」放大定位图。</td>
+</tr>
+<tr>
+<td>对照实物</td>
+<td>「材料」页按每种配色件汇总，可搜索颜色、规格或编号。勾选表示该行数量已齐。「导出用量」保存完整的 <code>element_id,qty</code> 清单，与勾选和筛选无关。不要把需求清单当成已拥有的库存。</td>
+</tr>
+<tr>
+<td>打印</td>
+<td>点「打印礼物卡」只印一页。点「打印图册」包含卡片、全套清单和每一步的定位图。建议 A4 纵向、默认缩放、关闭浏览器页眉页脚。沿卡片外围虚线裁下。</td>
+</tr>
+<tr>
+<td>放到街上</td>
+<td>点「欣赏」→「导出图纸」，得到 <code>brick-world/v1</code> JSON。在自己的<a href="../street.html?play=shelf">作品架</a>点「导入」，选该文件，再选「放到街上」。也可以从空地的搭建台导入。模型文件只保留作品标题和图纸，称呼、祝福和署名不随 JSON 导出。</td>
+</tr>
+<tr>
+<td>再拆一次</td>
+<td>点「重新装盒」。跟拼步号和备料勾选只留在当前网页，关闭或刷新即丢失。</td>
+</tr>
+</tbody>
+</table></div>
+<p>文件管理器、邮件和聊天软件的内置预览可能不执行网页脚本。把可信文件保存到本机，用浏览器打开。打印对话框、下载与弹窗由浏览器管理。若浏览器不允许打开本地 HTML，可请制作者直接提供图册 PDF 和 JSON 图纸。只打开可信来源的文件。</p>
+<h2 id="chapter-3">看懂实物图纸</h2>
+<ul>
+<li>16 × 16 起始板的左后角是 A1。纸面上从左往右为 A 至 P，从上往下为第 1 至 16 行。第 16 行靠近你。编号圆点表示零件起点，从该格向右、向图下方数「横 × 纵」的格数，包含起点。</li>
+<li>一格横向节距按 8 毫米计，一板高按 3.2 毫米计。底面高从地面算，第一件为 0。立体图按模数绘制，旋钮、倒角和颜色为示意，不含真实底部管壁、压字、生产公差或材料模拟。</li>
+<li>俯视图的灰点是等高可扣的下层凸点，斜线表示该格下方没有可扣凸点。表中支撑是实际可扣格数与该件占地格数的比。光面板上不能扣积木。悬挑位置沿有支撑处按压。数字模型仍需试拼。</li>
+<li>材料用量以款式和颜色汇总，元素号取项目标准库中的首个候选。颜色和模具版本需人工复核，不表示官方归属、供应、价格或库存。见<a href="../docs/配色证据.html">配色证据</a>与<a href="../docs/试拼诊所.html">试拼诊所</a>。</li>
+</ul>
+<h2 id="chapter-4">花灯样本和验证</h2>
+<p>版本 <code>7a0637c7</code> 与<a href="../docs/纸质样板/技术来源说明.html">纸质样板</a>共用同一份原创建模。两者都是 99 件、40 种配色件、23 步。礼盒的紧凑图册共 15 页，第 1 页为可裁礼物卡，第 2、3 页为清单，后 12 页为带坐标、朝向和支撑格数的拼搭图。纸质样板另有逐步讲解、配货和袋签，两种排版不同。</p>
+<p><a href="../web/street-gift-core.js">装盒代码</a>只取图纸的款式、颜色、坐标、朝向和标题，按现有 <a href="../web/model.js">B.pack</a> 重新生成版本、清单和步骤。房间号、邀请链接、回执、报价、个人头像、玩家记录和原照片不进入文件。单文件内的<a href="../web/street-gift-view.js">显示与打印器</a>使用原创矢量包装、Canvas 正交投影、坐标表和 SVG 图例，不内嵌第三方模型、脚本、图像、音乐或外部字体。</p>
+<p>打开时复算几何、扣点、图纸版本、逐件数量和分步索引。若文件中的图纸与清单不一致或数据段意外变化，页面停止打开。该检查只用于发现损坏，无法认证文件来源。礼盒没有加密，分享前请核对内容。</p>
+<p>在项目根目录可做离线复测。</p>
+<pre><code class="language-sh">node scripts/test_gift.cjs
+node scripts/test_gift.cjs --browser
+</code></pre>
+<p>第一条只需 Node.js，核对现有样本和生成器、787 种配色件的两个朝向、2,500 件上限、错误输入、清单与分步复建。第二条还需已有 Playwright 与 Chromium。使用全新浏览器环境禁用对外请求，验证 1280、375、320 像素宽窗口的选件、预览、保存、离线重开、材料核对、打印排版、图纸导出、重新导入作品架和再次装盒。已验证浏览器生成的 PDF 页数，未在实体打印机或真实手机上试印。</p>
+<p>仅在需要更新样本时执行 <code>node scripts/test_gift.cjs --sample</code>。此命令会重写上述演示 HTML，不读取或修改个人存档。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">送给朋友</a><a href="#chapter-2">收礼之后</a><a href="#chapter-3">看懂实物图纸</a><a href="#chapter-4">花灯样本和验证</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

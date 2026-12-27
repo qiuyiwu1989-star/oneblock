@@ -1,0 +1,29 @@
+{
+  "source": "https://library.ldraw.org/library/updates/complete.zip",
+  "sha256": "5aa29ab0e89f8956922eb3ccee8bdc98b99c1b51f2766ca3419315b9ad210241",
+  "release": "2026-11",
+  "files": 37815,
+  "top_level": 25235,
+  "standard": 133,
+  "families": {
+    "Brick": 58,
+    "Plate": 37,
+    "Tile": 22,
+    "Baseplate": 16
+  },
+  "types": {
+    "Part": 18954,
+    "Part Alias": 503,
+    "Shortcut": 5138,
+    "Part Flexible_Section": 129,
+    "Part Physical_Colour": 279,
+    "Shortcut Physical_Colour": 227,
+    "Shortcut Alias": 5
+  },
+  "no_cad": [
+    "6637a",
+    "6637b",
+    "6637c",
+    "6637d"
+  ]
+}

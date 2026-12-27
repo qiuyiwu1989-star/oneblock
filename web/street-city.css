@@ -1,0 +1,253 @@
+/* Full-viewport street model, editing desk pinned to one side. */
+#pop.ctDialog{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;padding:0;margin:0;border-radius:0;border:0;overflow:hidden;background:#f9f7ef;color:#193d3c}
+#pop.ctDialog>.head{display:none}
+#pop.ctDialog>.body{height:100%;padding:0;overflow:hidden;max-height:none}
+.ctRoot{--black:#183e3e;--quiet:#637570;--mint:#ecf1ea;--accent:#196a60;--light:#fffef8;--gold:#ffd465;--pad:clamp(17px,1.85vw,37px);height:100%;width:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(395px,31vw,536px);color:var(--black);font-size:14px;line-height:1.5;overflow:hidden}
+.ctRoot button{min-height:37px;background:var(--mint);font-size:13px;font-weight:680;padding:8px 13px;border-radius:12px;gap:6px;box-shadow:none;color:var(--black);line-height:1.28;min-width:0}
+.ctRoot button:hover,.ctRoot button:focus-visible{filter:none;box-shadow:inset 0 0 0 2px #19796c59}
+.ctRoot button:focus-visible{outline:2px solid #13716d;outline-offset:1px}
+.ctRoot button:disabled{opacity:.4}
+.ctRoot svg{width:18px;height:18px;display:inline-block}
+.ctRoot img{max-width:100%;max-height:100%}
+.ctRoot small{color:var(--quiet);font-size:12px;line-height:1.5}
+.ctRoot p{color:var(--quiet);font-size:13px;line-height:1.6;margin:0}
+.ctRoot h4{font-size:14px;margin:16px 0 9px}
+.ctRoot h3{font-size:clamp(16px,1.22vw,21px);line-height:1.45;overflow-wrap:anywhere}
+.ctRoot .ctIcon,.ctRoot .ctBack{padding:0;width:38px;height:38px;min-height:38px;flex:none}
+.ctLine,.ctTop,.ctTop>div,#ctFace,#ctMenu,#ctBrand,.ctTotals,.ctMore,.ctSiteTools{display:flex;align-items:center;gap:7px}
+.ctLine,.ctTop,.ctTotals{justify-content:space-between}
+.ctWorld{isolation:isolate;background:#d7ebef;position:relative;min-height:0;overflow:hidden}
+#ctStage,#ctStage canvas{inset:0;position:absolute;display:block;width:100%;height:100%;touch-action:none}
+#ctStage canvas{cursor:grab}
+#ctStage canvas:active{cursor:grabbing}
+.ctTop,.ctDock{position:absolute;left:var(--pad);right:var(--pad);pointer-events:none}
+.ctTop{top:calc(var(--pad) + env(safe-area-inset-top));align-items:flex-start}
+.ctTop>div:first-child{align-items:flex-start;min-width:0;gap:15px}
+.ctTop button,.ctDock button,.ctTop #ctFace,.ctDock #ctPlaces,.ctDock #ctMenu{pointer-events:auto}
+.ctTop #ctFace,.ctTop .ctBack,.ctDock #ctMenu{background:#fffef4ed;box-shadow:0 4px 14px #132c361c;backdrop-filter:blur(12px)}
+.ctTop #ctFace,.ctDock #ctMenu{padding:4px;gap:0;border-radius:15px}
+.ctTop #ctFace button,.ctDock #ctMenu button{background:transparent;min-height:34px;height:34px;border-radius:11px}
+.ctTop #ctFace button{width:36px}
+.ctTop .ctBack{width:42px;height:42px;border-radius:14px}
+#ctStageTitle{max-width:100%;min-width:0;text-shadow:0 1px 8px #fff9}
+#ctStageTitle button{font-size:clamp(24px,2.6vw,48px);gap:10px;background:none;padding:0;letter-spacing:-.04em;box-shadow:none;max-width:100%;line-height:1.14;font-weight:810;color:#153f42;text-shadow:inherit;min-height:30px}
+#ctStageTitle button span{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+#ctStageTitle p{margin:6px 0;color:#234d50;font-size:13px;font-weight:610;white-space:nowrap}
+.ctDock{bottom:calc(var(--pad) + env(safe-area-inset-bottom));margin:0 auto;max-width:1020px}
+.ctDock>.ctLine{margin-bottom:10px;align-items:flex-end}
+#ctStageNote{font-size:12px;color:white;text-shadow:0 1px 4px #0b273b88;font-weight:620;border-radius:12px;background:#163d405e;padding:7px 12px}
+.ctDock #ctMenu button{padding:6px 11px}
+.ctDock #ctMenu .ctLocked{background:var(--gold)}
+#ctPlaces{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;padding:8px;background:#fffdf1d9;border-radius:18px;box-shadow:0 6px 24px #1b334531;backdrop-filter:blur(16px)}
+#ctPlaces button{background:#fffef9cf;display:flex;flex-direction:column;gap:2px;padding:4px 2px 6px;position:relative;border:2px solid transparent}
+#ctPlaces .ctEmpty{background:#faf8ed63;border:1.5px dashed #244c4447}
+#ctPlaces .ctSelected{border:2px solid var(--accent);background:#fff;box-shadow:0 2px 7px #1c5c4e20}
+#ctPlaces .ctSelected small{color:var(--accent);font-weight:bold}
+#ctPlaces span{width:100%;height:clamp(39px,4.5vw,72px);display:grid;place-items:center;min-height:0;overflow:hidden}
+#ctPlaces img{width:100%;height:clamp(39px,4.5vw,72px);object-fit:contain}
+#ctPlaces small{display:block;color:var(--black);max-width:96%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:clamp(10px,.85vw,14px)}
+#ctPlaces i,#ctPlaces em{position:absolute;top:3px;left:3px;background:var(--black);color:#fff;display:grid;place-items:center;width:19px;height:19px;border-radius:6px}
+#ctPlaces em{left:auto;right:3px;color:#664200;background:#ffdf81}
+#ctPlaces i svg,#ctPlaces em svg{width:12px;height:12px}
+.ctSheet{display:flex;flex-direction:column;position:relative;z-index:2;min-width:0;min-height:0;overflow:hidden;background:var(--light);box-shadow:-10px 0 42px #0b363d10;padding:calc(var(--pad) + env(safe-area-inset-top)) 0 0}
+#ctBrand,#ctTabs,#ctStatus{margin:0 var(--pad);flex:none}
+#ctBrand{gap:10px;margin-bottom:clamp(11px,2.4vh,24px)}
+#ctBrand span{width:38px;height:38px;border-radius:12px;color:#ffe58c;background:var(--black);display:grid;place-items:center}
+#ctBrand svg{width:23px;height:23px}
+#ctBrand h2{font-size:22px;font-weight:800;letter-spacing:-.025em}
+#ctBrand small{margin-left:auto;color:#327463;background:#e9f3e8;padding:5px 10px;border-radius:16px;font-weight:620}
+#ctTabs,.ctGrid,.ctButtons,.ctLimits,.ctChoices,.ctStyles{display:grid;gap:8px}
+#ctTabs{grid-template-columns:repeat(4,1fr);background:var(--mint);border-radius:14px;gap:2px;padding:4px}
+#ctTabs button{padding:6px 4px;gap:5px;background:transparent}
+#ctTabs .ctActive,.ctRoot button.ctMain,.ctChoices button.ctActive,.ctSiteTools .ctActive{background:var(--black);color:#fff}
+.ctMain svg{color:#ffdf84}
+#ctPanel{padding:clamp(15px,2.5vh,30px) var(--pad) 19px;flex:auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e1e5dd transparent}
+#ctPanel button.ctLink{font-size:13px;min-height:30px;padding:4px 0 4px 5px;color:var(--accent);background:none}
+.ctRoot input:not([type="checkbox"]),.ctRoot textarea{font:inherit;color:#193633;font-size:14px;line-height:1.65;width:100%;max-width:100%;min-width:0;border:1px solid #dce4dc;box-shadow:none;background:#fff;box-sizing:border-box;border-radius:11px;margin:5px 0 0;padding:10px;user-select:text;display:block;resize:none}
+.ctRoot input:focus,.ctRoot textarea:focus{outline:2px solid #1b8c85;outline-offset:0}
+.ctRoot .ctComposer{margin:12px 0 9px;border-radius:17px;box-shadow:0 4px 14px #173f4120;border:1.5px solid #cfdbd4;background:#fff;padding:14px}
+.ctRoot .ctComposer:focus-within{border-color:#36897a;box-shadow:0 0 0 2px #3180702f}
+.ctRoot #ctBrief{background:none;padding:0;margin:0 0 9px;outline:none;font-size:16px;line-height:1.72;border:0;min-height:83px}
+.ctRoot .ctComposer button.ctMain{padding:9px 16px;min-height:40px;font-size:14px}
+.ctRoot #ctTip{font-size:12px}
+.ctStyleHead{margin:clamp(16px,3vh,30px) 0 11px}
+.ctStyles{grid-template-columns:repeat(6,1fr);gap:5px}
+.ctStyles button{flex-direction:column;padding:2px 2px 5px;border:2px solid transparent;gap:6px;background:none;font-size:12px}
+.ctStyles .ctActive{border-color:#187f76;background:#f0f7ee}
+.ctStyles i{aspect-ratio:1.05;width:100%;position:relative;border-radius:8px;background:linear-gradient(168deg,#bdeaf5 0 55%,#65c8d3 56%);display:grid;place-items:center;isolation:isolate;overflow:hidden;color:#14516a}
+.ctStyles i:after{content:"";position:absolute;inset:71% -18% -30%;z-index:-1;border-radius:50%;background:#fffa;transform:rotate(12deg)}
+.ctStyles svg{width:54%;height:54%;stroke-width:1.7}
+.ctStyles .ctSky1{background:linear-gradient(160deg,#fce1e5 0 58%,#efa9bb 59%);color:#ab455e}
+.ctStyles .ctSky2{background:linear-gradient(162deg,#c7e6b4 0 56%,#83b793 57%);color:#25624c}
+.ctStyles .ctSky3{background:linear-gradient(158deg,#ffe49e 0 57%,#f3af72 58%);color:#a74926}
+.ctStyles .ctSky4{background:linear-gradient(159deg,#c6dcf3 0 56%,#d9eafa 57%);color:#346593}
+.ctStyles .ctSky5{background:linear-gradient(160deg,#5c5588 0 58%,#9d89b7 59%);color:#fff0ab}
+.ctStoryCard{display:flex;align-items:flex-start;gap:11px;padding:16px 10px 16px 16px;margin:clamp(14px,2.5vh,25px) 0 11px;border-radius:15px;background:#f8f0db}
+.ctStoryCard>svg{margin-top:1px;color:#946322}
+.ctStoryCard div{flex:1;min-width:0;overflow-wrap:anywhere}
+.ctStoryCard p{margin-top:4px;color:#6e624d}
+.ctStoryCard .ctIcon{align-self:center;width:27px;background:none}
+.ctQuick button,.ctSiteTools button,.ctMore button{flex:1;overflow:hidden}
+.ctMore{margin:8px 0 0;gap:6px}
+.ctMore button{background:none;color:var(--quiet);font-size:12px;padding:5px 1px;gap:4px}
+.ctMore button svg{width:15px;height:15px}
+#ctStatus{margin-top:3px;margin-bottom:5px;font-size:13px;line-height:1.6;padding:9px 13px;border-radius:12px;background:#e6f2e6;color:#1a694a;max-height:77px;overflow:auto}
+#ctStatus.ctDanger,.ctWarning,.ctRoot p.ctWarning{background:#ffede5;color:#9b3e2e;border-radius:10px}
+#ctFooter{flex:none;background:var(--light);box-shadow:0 -7px 14px #39483104;border-top:1px solid #e9e9de;padding:15px var(--pad) calc(var(--pad) + env(safe-area-inset-bottom))}
+.ctTotals{color:var(--quiet);font-size:12px;margin-bottom:10px;gap:4px}
+.ctRoot .ctTally{padding:0;min-height:26px;color:var(--black);font-size:14px;background:transparent;gap:5px}
+.ctRoot .ctTally span{font-weight:450;font-size:12px;color:var(--quiet)}
+.ctTotals strong{font-size:clamp(18px,1.28vw,23px);color:#a04820;letter-spacing:-.02em}
+.ctButtons,.ctGrid,.ctLimits,.ctChoices,.ctShelfList{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctButtons{grid-template-columns:1fr 1.24fr}
+.ctButtons button{font-size:15px;min-height:47px;gap:8px}
+.ctRoot button.ctGold{background:var(--gold);box-shadow:inset 0 -3px #e9a9244d;color:#463411}
+.ctRoot .ctOver{padding:5px;min-height:32px;background:#ffe9de;color:#9b401e;margin-bottom:9px;width:100%}
+.ctRoot .ctFull{width:100%;margin-top:10px}
+.ctProduct{border:1px solid #e6e9df;background:#f7f8f0;border-radius:14px;padding:8px;display:flex;gap:7px;align-items:center;margin:13px 0}
+.ctProduct img{width:25%;height:88px;object-fit:contain}
+.ctProduct div{flex:1;font-size:13px;white-space:nowrap}
+.ctProduct p{font-size:12px}
+.ctProduct button{padding:7px;gap:3px}
+.ctSiteTools button{gap:5px;padding:5px}
+.ctRack{margin:19px 0 9px}
+.ctOptions{border-top:1px solid #e1e7dd}
+.ctOptions button.ctFold{flex-direction:row-reverse;justify-content:space-between;width:100%;font-size:14px;padding:10px 2px;background:none;min-height:42px}
+.ctChoices{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px}
+.ctChoices button{padding:6px 2px;font-size:13px}
+.ctRoot p.ctHelp,.ctRoot p.ctWarning,.ctDelta{padding:12px 14px;margin:10px 0;font-size:13px;border-radius:12px}
+.ctRoot p.ctHelp{background:#f1f4ed;color:#49615c}
+.ctDelta{color:#336241;background:#e9f4dc}
+.ctRoot .ctPick{flex-direction:column;white-space:normal;min-width:0;background:#f0f3ec;padding:10px 4px}
+.ctPick img{width:100%;height:85px;object-fit:contain}
+.ctPick span,.ctPick b,.ctPick small{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ctPick small{margin-top:3px}
+.ctShelfList{display:grid;gap:6px}
+.ctShelfList button.ctPick{flex-direction:row;padding:9px 10px;text-align:left;justify-content:start}
+.ctLimits label,.ctField{font-size:13px;font-weight:650;display:block;margin-top:13px}
+.ctTrim{font-size:13px;display:flex;gap:6px;align-items:center;margin:14px 0 2px;cursor:pointer}
+.ctTrim input{accent-color:var(--accent);width:16px;height:16px;flex:none;margin:0}
+.ctRoot button.ctLineItem{gap:10px;border-radius:0;border-bottom:1px solid #e3e6dc;width:100%;background:none;min-height:41px;padding:7px 0}
+.ctLineItem b{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.ctLineItem span{font-weight:500}
+.ctSeal{padding:16px 10px;background:#f9f0d6;border-radius:15px;margin-top:10px;text-align:center}
+.ctSeal svg{color:#b96a26}
+.ctSeal h2{margin:3px;font-size:23px;overflow-wrap:anywhere}
+.ctGrid.ctThree{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ctThree img{height:70px}
+.ctThree .ctPick{font-size:12px}
+.ctNext{padding-left:18px;font-size:14px;line-height:1.7}
+.ctNext li{padding:3px 0}
+.ctWaiting{text-align:center;padding:10vh 0 30px}
+.ctWaiting svg{width:18px;height:18px}
+.ctWaiting>div svg{width:48px;height:48px;margin-bottom:20px;color:#2d8478;animation:ctSpin 1.8s ease-in-out infinite}
+.ctWaiting p{margin:13px 0 20px}
+@keyframes ctSpin{50%{transform:rotate(12deg) translateY(-8px);color:#ebaf40}}
+@media(max-height:760px) and (min-width:801px){
+ .ctRoot{--pad:17px}
+ .ctSheet{padding-top:15px}
+ #ctBrand{margin-bottom:12px}
+ #ctBrand span{height:33px;width:33px}
+ #ctPanel{padding-top:14px}
+ .ctRoot .ctComposer{padding:10px 13px;margin:7px 0}
+ .ctRoot #ctBrief{min-height:74px;font-size:15px;line-height:1.6;margin-bottom:3px}
+ .ctStoryCard{margin-top:12px;padding:12px}
+ .ctStyleHead{margin:14px 0 8px}
+ #ctFooter{padding-top:10px}
+ .ctButtons button{min-height:41px}
+ .ctTotals{margin-bottom:7px}
+}
+@media(max-width:1120px){
+ .ctRoot{grid-template-columns:minmax(0,1fr) 370px;--pad:17px}
+ #ctPlaces{gap:3px;padding:6px}
+ #ctPlaces em,#ctPlaces i{top:1px;width:15px;height:15px;border-radius:4px}
+ #ctPlaces em{right:1px}#ctPlaces i{left:1px}
+ #ctPlaces em svg,#ctPlaces i svg{width:10px;height:10px}
+ .ctTop>div:first-child{gap:8px}
+ .ctRoot .ctTally span{display:none}
+ .ctRoot .ctBack{width:38px;height:38px}
+ .ctTop #ctFace button{width:32px}
+ #ctStageTitle p{font-size:11px}
+ #ctStageTitle button{font-size:23px}
+ #ctStageNote{display:none}
+ .ctDock>.ctLine{justify-content:flex-end}
+}
+@media(max-width:840px) and (orientation:portrait),(max-width:670px) and (min-height:550px){
+ .ctRoot{grid-template-columns:100%;grid-template-rows:47% minmax(0,1fr);--pad:14px}
+ .ctSheet{padding-top:10px;box-shadow:0 -10px 18px #17473a0b}
+ #ctBrand{display:none}
+ .ctTop{top:calc(10px + env(safe-area-inset-top))}
+ .ctTop #ctFace{padding:2px}
+ #ctStageTitle button{font-size:20px;min-height:23px;gap:5px}
+ #ctStageTitle p{margin-top:1px}
+ .ctDock{bottom:9px;left:8px;right:8px;max-width:600px}
+ #ctPlaces{gap:3px;padding:4px;border-radius:11px}
+ #ctPlaces button{border-radius:7px;padding:1px}
+ #ctPlaces span,#ctPlaces img{height:clamp(34px,5vh,50px)}
+ #ctPlaces small,#ctPlaces em{display:none}
+ .ctDock #ctMenu{padding:2px;border-radius:11px}
+ .ctDock #ctMenu button{padding:3px 8px;height:29px;min-height:29px;font-size:11px}
+ .ctDock #ctMenu svg{width:14px;height:14px}
+ .ctDock>.ctLine{margin-bottom:6px}
+ #ctTabs{padding:3px}
+ #ctTabs button{min-height:32px;font-size:12px}
+ #ctPanel{padding:9px var(--pad) 17px}
+ .ctRoot .ctComposer{margin:5px 0 8px;padding:10px 12px}
+ .ctRoot #ctBrief{font-size:16px;line-height:1.5;margin-bottom:5px;min-height:64px}
+ .ctRoot .ctComposer button.ctMain{min-height:36px}
+ #ctFooter{padding:6px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+ .ctTotals{margin-bottom:4px}
+ .ctButtons button{min-height:40px;font-size:14px}
+ .ctRoot h3{font-size:16px}
+ .ctWaiting{padding:16px 0}
+ .ctRoot .ctTally span{display:inline}
+ #ctStatus{padding:6px 9px;font-size:12px}
+}
+@media(max-width:380px){
+ .ctRoot{--pad:10px}
+ .ctTop #ctFace button{width:29px}
+ #ctStageTitle button{font-size:18px}
+ .ctRoot .ctTally span{display:none}
+ .ctStyles button{font-size:11px;padding-inline:1px}
+ .ctSiteTools button,.ctChoices button,.ctRoot .ctProduct button{font-size:12px}
+ .ctRoot button.ctPick{font-size:12px}
+ .ctThree img{height:55px}
+}
+@media(max-height:545px) and (orientation:landscape){
+ .ctRoot{--pad:10px;grid-template-columns:minmax(0,1fr) clamp(280px,42%,355px)}
+ .ctSheet{padding-top:7px}
+ #ctBrand,#ctStageTitle p,#ctPlaces small,#ctPlaces em,.ctRoot .ctTally span{display:none}
+ #ctTabs{gap:1px;padding:2px}
+ #ctTabs button{font-size:12px;min-height:29px;padding:4px;gap:3px}
+ #ctTabs svg{width:14px;height:14px}
+ #ctPanel{padding:8px var(--pad)}
+ .ctDock{bottom:6px;left:5px;right:5px}
+ .ctDock #ctMenu{padding:2px;border-radius:9px}
+ .ctDock #ctMenu button{min-height:27px;height:26px;font-size:11px;padding:3px 7px}
+ #ctMenu svg{width:13px;height:13px}
+ #ctPlaces{gap:2px;padding:4px;border-radius:9px}
+ #ctPlaces button{padding:0;min-height:30px;border-radius:6px}
+ #ctPlaces span,#ctPlaces img{height:32px}
+ #ctFace button{width:27px!important}
+ #ctFace svg{width:15px}
+ #ctStageTitle button{font-size:18px}
+ #ctFooter{padding:5px var(--pad)}
+ .ctTotals{margin:0}
+ .ctButtons button{min-height:33px;font-size:13px;padding:5px}
+ .ctTop #ctFace{padding:1px}
+ .ctRoot .ctComposer{margin:4px 0;padding:7px}
+ .ctRoot #ctBrief{font-size:14px;min-height:52px}
+ .ctWaiting{padding:10px 0}
+ #ctStatus{font-size:11px;max-height:52px;padding:4px}
+}
+#ctStageTitle{background:#fffef2df;padding:10px 16px 9px;backdrop-filter:blur(12px);box-shadow:0 4px 14px #15303212;border-radius:16px}
+#ctStageTitle p{margin:4px 0 0}
+.ctTop>div:first-child{gap:9px;min-width:0}
+#ctStageTitle button{font-size:clamp(22px,2.2vw,37px)}
+@media(max-width:840px),(max-height:530px){
+ #ctStageTitle{padding:5px 9px;border-radius:11px}
+ #ctStageTitle button{font-size:18px}
+ #ctStageTitle p{font-size:10px;margin-top:1px}
+ .ctTop>div:first-child{gap:5px}
+}
+@media(max-width:370px){#ctStageTitle p{display:none}#ctStageTitle button{min-height:27px}#ctStageTitle button svg{display:none}}

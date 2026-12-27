@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>出厂前核验 · 试制员工作单 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/出厂前核验.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>出厂前核验 · 试制员工作单</h1>
+<p>收到一份积木工厂图纸和几份来历不一的导出件，先检查它们能不能用来试拼同一套作品。工具会以图纸的实际零件坐标为依据，独立重建实体占位、扣点和步骤，再逐份核对文件。<strong>最高结论是待试拼，仍需现场核对。</strong> 本工具没有采购、扣库存、放行、发货或硬件控制功能。</p>
+<p>可以直接打开<a href="../docs/出厂前核验/三款样板/preflight.html">三款样板的 29 页核验单</a>或<a href="../docs/出厂前核验/教学退回/preflight.html">9 页故障教学单</a>。均为离线 HTML，无脚本或外部资源。请用浏览器的打印功能选择 A4 纵向，关闭网页页眉页脚。现场填写时优先打印当前作品的资料核对、试拼定位和材料页。</p>
+<h2 id="chapter-1">第一次使用</h2>
+<p>需要 Node.js 18 或更新版本。在项目目录执行。第一条命令只显示摘要，第二条写出报告，输出目录须是新目录。</p>
+<pre><code class="language-sh">node scripts/preflight.cjs --samples
+node scripts/preflight.cjs --samples --out 试制复核-第一批
+</code></pre>
+<p>使用自己的资料时，把「作品架 → 导出模组」得到的 <code>brick-world/v1</code> JSON 放在最前面。每个 <code>--with</code> 只跟随前一份主件，可以重复。下面用项目已有样板模拟两款一同送检。</p>
+<pre><code class="language-sh">node scripts/preflight.cjs \
+  &quot;docs/纸质样板/桃桃的朱砂红花灯.json&quot; \
+  --with &quot;docs/纸质样板/花灯个人用量.csv&quot; \
+  --with &quot;docs/纸质样板/桃桃的朱砂红花灯.ldr&quot; \
+  --with &quot;samples/积木礼盒·朱砂红花灯.html&quot; \
+  &quot;samples/街景系列01/时光照相馆.json&quot; \
+  --with &quot;samples/街景系列01/时光照相馆分袋.csv&quot; \
+  --out 试制复核-第二批
+</code></pre>
+<ul>
+<li><code>preflight.html</code> 供打印，<code>preflight.json</code> 含逐项结果、材料证据链接、文件摘要和规则来源。加 <code>--json</code> 可将完整 JSON 输出到终端。加 <code>--help</code> 可查看参数。</li>
+<li>原件不会改写。工具只接受显式文件或预定义样板，不搜索街区存档。不要提交订单、回执、玩家资料、备份或实际库存。报告保留经基本清理的作品名，输出前请检查标题。试拼备注、收礼人文字和输入路径不会复制到报告。</li>
+<li>每批最多 24 款，每款 1 件主文件和最多 12 个附件。每份为非空、最多 6,000,000 字节的 UTF-8 普通文件。拒绝指向文件的符号链接。每份图纸按单套计，数量列不能含自备抵扣、备件、整箱倍数或多款汇总。</li>
+<li>按提交顺序编号。图纸版本来自零件顺序和坐标，不能证明数量表或其他附件未变。核验单列出每份文件 SHA-256 的前 12 位，JSON 保留完整值。相同输入、顺序、运行环境和本地规则版本应产生相同结果。摘要用于复核文件，不证明文件来自谁。</li>
+</ul>
+<h2 id="chapter-2">如何处理结论</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>现场动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>退回校正</td>
+<td>先暂停备料，按主件或附件序号找差异。由原作者改正并重新导出，不能在两张清单间挑一个看起来顺眼的数字。</td>
+</tr>
+<tr>
+<td>待复测</td>
+<td>数字资料相符，但附带的诊所记录显示松动、改版或待复测。逐项处理，保留改版前后的记录。</td>
+</tr>
+<tr>
+<td>待试拼</td>
+<td>仅表示所检资料未发现冲突。先按单套备齐、独立读图、试搭，填写复核卡，再决定下一步。</td>
+</tr>
+</tbody>
+</table></div>
+<p>只收图纸也能运行，报告会指出没有附件。遇到无法复算的主件，后续附件标为跳过。每份文件列前 50 处差异，保留分类总数。批量任务中任何一件退回或待复测，命令退出码为 1，报告仍会生成。全批待试拼为 0。用法或输出目录错误为 2。</p>
+<h2 id="chapter-3">样板怎么读</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>作品</th>
+<th>图纸与附件</th>
+<th>可以拿去做的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>朱砂红花灯 <code>7a0637c7</code></td>
+<td>99 件、40 种、23 步。比对 7 个附件，含 LDraw、分段备料、逐件定位、两种个人清单、询价表和礼盒。</td>
+<td>检出 760 个接合凸点、136 对相连零件，30 件跨接多件。第 8、16、18 步的板下有留空，重点观察扣点周围的变形。仍有 29 种配色件缺本机官方图示抽核记录。</td>
+</tr>
+<tr>
+<td>松林小屋 <code>6f1172c5</code></td>
+<td>123 件、40 种、28 步。比对 2 个 CSV 和 1 个旧版 LDraw。</td>
+<td>旧版正面为 +Z，已按旧约定反算。6 件底面支撑少于一半。逐卡核对悬挑、接缝与局部连接。</td>
+</tr>
+<tr>
+<td>时光照相馆 <code>5b37c7d5</code></td>
+<td>474 件、124 种、69 步。比对三袋分层表。</td>
+<td>分别试拼 180、145、149 件，检查每层取下后能否保持一个整体。接口在 C、D、H、I、M、N 列的第 3、9 行，合计各 12 个接点。</td>
+</tr>
+</tbody>
+</table></div>
+<p>复核卡的小图只画选中件。左上角 A1，第 16 行朝你。圆点代表下方等高且有凸点，斜线是留空。件序与步骤从 1 起。通缝标出第一件，完整结构可在<a href="../docs/试拼诊所.html">试拼诊所</a>旋转查看。补充定位选占地至少 6 格、有部分留空且未被诊所点名的零件，每步选留空最多的一件。它只是试拼抽样，不能据此断定结构有问题。</p>
+<h2 id="chapter-4">三个故障练习</h2>
+<p>运行 <code>node scripts/preflight.cjs --exercise --out 故障练习</code>。此命令预期退出 1，只在内存中改动副本。可先看<a href="../docs/出厂前核验/教学退回/preflight.html">故障报告</a>，再用 <a href="../docs/出厂前核验/教学退回/preflight.json">JSON 记录</a>复盘。</p>
+<ol>
+<li>花灯总量仍为 99，却有两种砖的用量互换。元素 300421 多 1 件，300521 少 1 件。第二步重复列入第 3 件，漏掉第 2 件。实际 LDraw 第 7 行的参考位置也偏移一格。</li>
+<li>围墙数字图纸与诊所完全一致，但课堂模拟记录写有松动。此时应复测，不能以数字通过覆盖实物意见。</li>
+<li>照相馆一块薄板与一块光面板交换位置。件数、用量、接点数量和整体跨度都没变，仍有两个凸点从 H3、I3 移到 H4、I4。接口可能影响互换，工具按格位拦截。</li>
+</ol>
+<h2 id="chapter-5">适用范围</h2>
+<ul>
+<li>主件支持 16 × 16 街区、2 至 2,500 件、最高 120 板的标准矩形件。一个格子按 8 毫米，一板按 3.2 毫米计算。高度指主体模数，不含凸点。检查整数坐标和方向、逐格实体碰撞、垂直落件路径、逐步扣合、实际凸点连通、依赖先后、漏件复件和标准分步。项目每步 1 至 12 件，同一底高按原数组次序。自行另排的步骤即使能拼也需要另外复核。</li>
+<li>整套清单接受 <code>element_id,qty</code>、<code>elementId,quantity</code>、个人用量 JSON、项目标准六列备料表、空白个人逐项询价表。还接受花灯专用分段表、逐件定位表和街景系列三层分袋表。仅接受原列顺序及原始正整数，不处理含换行的单元格。无版本号的表格只能证明整套需求相同，不能证明来源相同。扩展包差额、实际报价、库存与多套订单不在核对范围。</li>
+<li>LDraw 仅解析本项目两种约定的单层标准引用。逐件反算原点、轴向、底高、款式、颜色及旋转。不展开外部引用，不加载模型资源。可附本地导出的 LDraw 检查报告 JSON，附报告不能替代附实际 <code>.ldr</code> 文件。外部软件另存、子模型、柔性件、任意角度、Studio 专有文件均不支持。</li>
+<li>礼盒 HTML 只提取唯一的数据段，不执行任何脚本，也不验证页面是否能打开。一般网页、PDF、成品照片与纸面排版需要另验。诊所 JSON 只接受当前规则、同一版本且几何和检查项能够复算的记录，自报结果没有第三方认证。</li>
+<li>官方图示抽核依据本机<a href="../docs/配色证据.html">配色证据</a>与目录快照。没有查实时供应，未证明制造来源、模具互换、颜色批次、插拔力、承载、运输强度或安全合规。详见<a href="../docs/实体模型导出.html">实体模型导出</a>、<a href="../docs/纸质样板/技术来源说明.html">纸质样板</a>和<a href="../docs/街景系列01与模块开发.html">街景层间接口</a>。</li>
+</ul>
+<h2 id="chapter-6">复测</h2>
+<pre><code class="language-sh">node scripts/test_preflight.cjs
+node scripts/test_preflight.cjs --browser
+</code></pre>
+<p>第一条覆盖 787 种款式配色、实际双版本 LDraw、清单错配、图纸异常、分层移位、诊所记录和输出保护。第二条另需已有 Playwright 和 Chromium，关闭脚本检查样板 29 页、教学 9 页和 12 个附件的压力样本 6 页，核对页数、横向溢出和打印边界。未在实体打印机上测试。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">第一次使用</a><a href="#chapter-2">如何处理结论</a><a href="#chapter-3">样板怎么读</a><a href="#chapter-4">三个故障练习</a><a href="#chapter-5">适用范围</a><a href="#chapter-6">复测</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

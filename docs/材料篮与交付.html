@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>材料篮与交付 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/材料篮与交付.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>材料篮与交付</h1>
+<p>材料篮把跨街区的作品、每款套数和你手上的散件合成一份配货计划。<strong>提交只会在当前街区服务生成一笔待核价申请。没有在线支付、库存锁定、机器人操作或发货。</strong></p>
+<p>商家可以在<a href="../docs/本机配货台.html">本机配货台</a>对合单出具分项报价。买家在回执页点「刷新回执」→「核对报价」，查看调整的单价与缺件，退回或确认后再继续模拟拣件。详见<a href="../docs/人工核价往返.html">人工核价往返</a>。</p>
+<p>点「采购核对」可逐个查锁定元素号、设计号、官方抽核证据，导出已扣除自备件的询价表或个人拼搭清单。详见<a href="../docs/采购核对与供货回填.html">采购核对与供货回填</a>。</p>
+<p>想看一套作品怎么从图纸装进袋里，可在商品页点「模拟分拣」，或从作品架进入<a href="../docs/分拣车间.html">分拣车间</a>。车间按一套完整作品演示，不使用材料篮里的套数和自备数量。要接入自己的供货表，请先读<a href="../docs/材料准确性与出库门槛.html#%E6%8A%8A%E8%87%AA%E5%B7%B1%E7%9A%84%E5%BA%93%E5%AD%98%E7%94%A8%E4%BA%8E%E4%BC%B0%E4%BB%B7">库存快照与放行条件</a>。</p>
+<h2 id="chapter-1">先拼两套咖啡店</h2>
+<ol>
+<li>打开街区的「材料篮」，点「晨光咖啡」，用加号选两套。也可以检查一栋建筑后点「加材料篮」。</li>
+<li>在「整套配齐」看全价，再切到「只补缺件」→「我的零件」。展开「我已有某个作品的零件」，点击一套晨光咖啡。这个操作会替换当前草稿里的自备数量。对照手上的积木后点「应用抵扣」。</li>
+<li>看「配货清单」，筛选自备件、供货件或缺货件。可逐种勾选，保存本机清点进度。点「图册」或「3D 拼搭」按原步骤组装。</li>
+<li>试试「继续选作品」。可从附近街区作品或作品架加入另一款。关掉窗口并去别的街区，原来的作品仍在同一世界的材料篮里。</li>
+<li>联机时点「核对合单」→「提交待核价单」。收到 BS- 开头的回执后可在「材料篮」→「合单记录」查询最新状态。请单独下载并妥善保存「私密回执」，持有者可以读取该笔合单和图纸、同意或退回报价。</li>
+</ol>
+<p>用初始的 290 件晨光咖啡和默认演示单价，可复算以下结果。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>两套合计</th>
+<th style="text-align:right">自备</th>
+<th style="text-align:right">供货</th>
+<th style="text-align:right">袋数</th>
+<th>图册</th>
+<th style="text-align:right">演示估价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整套配齐</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">580</td>
+<td style="text-align:right">82</td>
+<td>两本纸质</td>
+<td style="text-align:right">¥366.00</td>
+</tr>
+<tr>
+<td>只补缺件，已有一套</td>
+<td style="text-align:right">290</td>
+<td style="text-align:right">290</td>
+<td style="text-align:right">41</td>
+<td>电子</td>
+<td style="text-align:right">¥186.89</td>
+</tr>
+<tr>
+<td>只补缺件，已有两套</td>
+<td style="text-align:right">580</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>电子</td>
+<td style="text-align:right">¥0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>全部自备时直接开始备料。系统不会生成零件数为零的供货申请。</p>
+<p>也可以先在<a href="../docs/家庭零件箱.html">家庭零件箱</a>盘点实物，再从材料篮「我的零件」点「从家庭零件箱读取」。只核对当前篮中出现的元素号。点「应用抵扣」后按整篮重新分配一次。家庭清单变化后可重新读取，演示箱和个人参考价不会带入核价。</p>
+<h2 id="chapter-2">同一份清单怎样分给两边</h2>
+<ul>
+<li>全套模式按完整用量供货。只补缺件模式先按元素号聚合，每颗自备件只能用一次。依次分给篮中作品、同款套号、图册步骤，再按步骤中的零件顺序分配。颜色或元素号不同的零件不自动互换。</li>
+<li>每个含供货件的步骤一袋。全部自备的步骤沿用原图册编号，跳过对应袋号。补件申请只寄余下的积木，图册始终展示完整模型。数字图纸可在两种模式下打开。</li>
+<li>自备数量只在当前材料篮中使用。可从「我的零件」下载 UTF-8 CSV 模板，在 <code>qty</code> 填非负整数，<code>element_id</code> 为元素号，<code>need</code> 是当前需要量。重新导入会覆盖编辑中的数量，点「应用抵扣」后生效。超出总需求的自备件不会获得现金折抵。</li>
+<li>库存表中的可用量只分给供货部分。同一个元素跨作品或跨套重复出现时必须共用库存。缺少单价或数量不足会阻止申请。用户可补充自备件、调整套数或分开计划。请先核实自己确实拥有相应积木。</li>
+<li>游戏中的图纸只做连接、位置与候选元素映射检查。实际强度、装配顺序、颜色、模具和可售性仍需人工试拼和核对。</li>
+</ul>
+<h3>计价规则</h3>
+<p>单位为人民币分。默认材料单价每件 50 分。导入库存时用对应元素的报价。另计每个供货袋 20 分，整套模式每套纸质图册 300 分，每个需供货的套件包装 200 分。合单仅加一次运费 800 分和一次服务费 500 分。将以上小计除以 0.90，四舍五入到分，差额为创作者份额试算。没有供货时全部费用为零。</p>
+<p>以上参数均为演示假设。旧的单品下单入口仍按单套估价乘套数，详见<a href="../docs/街区联机与接单.html">街区联机与接单</a>。</p>
+<h2 id="chapter-3">版本、离线和重试</h2>
+<ul>
+<li>每篮最多 12 款，每款 1 至 99 套，合计上限 100,000 件。每款需在 16 × 16 底板上有实际积木。重复加入同一快照会叠加套数。</li>
+<li>联机地块按当时的街区、地块编号、版本和图纸锁定。作品架、导入文件等按自带设计核对坐标。两种来源都由主机生成完整装配包，包含材料表、步骤和当时的元素号。之后继续改建不会改变已入篮的版本。</li>
+<li>离线可保存本机草稿。点「导出方案」保存含完整图纸的 JSON 文件。另一台设备或联机入口可用「导入图纸或方案」核对并加入，按自带设计重新报价。导入现有非空篮会保留当前篮的采购方式和自备数量。普通图纸 JSON 也可以单独导入。</li>
+<li>导出方案含图纸、估价和适用的库存信息，不含私密回执、报价往返说明、房间邀请或重试凭证。需要与他人分享单一设计时，建议从作品详情导出单独图纸。私密回执文件用于从同一服务查询原单和答复商家。</li>
+<li>服务收到申请前会重新读取锁定版本、计算费用并比对报价。若报价变化，需要重新确认。提交时浏览器先保存本次重试凭证。断网或刷新后，在原设备和原世界重新打开材料篮，点「找回回执」。同一凭证与请求只会得到同一笔申请，即使服务已重启。避免清除浏览器数据或另开新申请。丢失凭证时请先按昵称、时间和版本向主机核查。</li>
+<li>本机浏览器存储受容量限制。建议将重要草稿导出。不同网址、浏览器和世界的篮子互相独立。主机的 <code>market-snapshots/</code> 保存加入过的图纸，<code>orders/</code> 保存合单原件与状态。移出篮子不会删除主机的历史快照。备份和访问权限由主机管理。只在可信局域网使用。</li>
+</ul>
+<h2 id="chapter-4">复现一次缺件补齐</h2>
+<p>在项目根目录执行以下命令。演示使用单独的临时资料目录和随机端口，不修改平时的街区存档。</p>
+<pre><code class="language-sh">DEMO=&quot;$(mktemp -d)&quot;
+node scripts/market-stock.cjs --low &gt; &quot;$DEMO/库存.csv&quot;
+node scripts/street-server.cjs --data &quot;$DEMO&quot; --stock &quot;$DEMO/库存.csv&quot; --port 0
+</code></pre>
+<p>打开终端打印的本机网址。将一套初始「晨光咖啡」加入材料篮，可见库存缺一块底板。在「只补缺件」→「我的零件」筛选原缺货件，填入自备 1 块底板后应用。此时只需供货 289 件，40 袋。第 1 步使用自备底板，供货袋签从第 2 步开始。演示库存覆盖首街五件初始作品，去掉 <code>--low</code> 参数会生成足量演示库存。</p>
+<p>可用以下结果检查是否连到了正确的服务。演示表共有 186 行元素。底板元素号为 <code>4611414</code>，低库存表将其可用量置零。表内材料单价随款色变化，与上文每件 50 分的默认估价不同。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>一套晨光咖啡</th>
+<th style="text-align:right">供货</th>
+<th style="text-align:right">供货袋</th>
+<th style="text-align:right">演示总价</th>
+<th>申请</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>低库存表，全套</td>
+<td style="text-align:right">290 件</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">¥161.62</td>
+<td>缺 1 件，不能提交</td>
+</tr>
+<tr>
+<td>低库存表，自备底板</td>
+<td style="text-align:right">289 件</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">¥157.24</td>
+<td>可提交待核价</td>
+</tr>
+<tr>
+<td>足量演示表，全套</td>
+<td style="text-align:right">290 件</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">¥161.62</td>
+<td>可提交待核价</td>
+</tr>
+</tbody>
+</table></div>
+<p>商家 CSV 的必填列为 <code>element_id,unit_price,available</code>，可选 <code>bin</code>。元素号为数字字符串，单价按元且最多两位小数，可用量为非负整数，每个元素一行。库位使用简短的字母、数字、中文、下划线、点或短横线，首字符为字母、汉字或数字，最多 32 个字符。当前合单按每元素一个汇总库位处理。</p>
+<pre><code class="language-csv">bin,element_id,unit_price,available
+A-01,4611414,2.90,3
+B-01,4109995,0.38,100
+</code></pre>
+<p>库存仅在服务启动时载入。更新后需重启同一个资料目录。单据不会扣减库存，同一批库存可能被多笔申请同时引用。请在实际配货前逐单复核。</p>
+<h2 id="chapter-5">主机导出</h2>
+<p>在另一个终端把资料目录和合单号替换为实际值。以下命令均为读取或导出，输出文件请选用新的文件名。</p>
+<pre><code class="language-sh">DATA='替换成资料目录的绝对路径'
+ID='替换成完整的 BS- 合单号'
+node scripts/street-server.cjs --data &quot;$DATA&quot; --list
+node scripts/street-server.cjs --data &quot;$DATA&quot; --show &quot;$ID&quot;
+node scripts/street-server.cjs --data &quot;$DATA&quot; --pack &quot;$ID&quot; &gt; &quot;$ID-图纸.json&quot;
+node scripts/street-server.cjs --data &quot;$DATA&quot; --pick &quot;$ID&quot; &gt; &quot;$ID-逐步配货.csv&quot;
+node scripts/market-manifest.cjs --data &quot;$DATA&quot; --json &quot;$ID&quot; &gt; &quot;$ID-库位计划.json&quot;
+node scripts/market-manifest.cjs --data &quot;$DATA&quot; --labels &quot;$ID&quot; &gt; &quot;$ID-核对单与袋签.html&quot;
+</code></pre>
+<ul>
+<li><code>--show</code> 包含原估价、费用、自备与供货、缺件、锁定图纸和核价状态。商家界面不打印回执密钥。合单的 <code>--pack</code> 格式是 <code>brick-basket/v1</code>，每个 <code>lines[i].doc</code> 是独立的 <code>brick-world/v1</code> 装配包。</li>
+<li><code>--pick</code> 以作品、套号、步骤、元素号展开。<code>line,copy,step</code> 从 1 开始。每行 <code>need = self + supply</code>。有库存表时 <code>supply = allocated + short</code>。无库存表时可拣与缺件两列留空。<code>part_indices_zero_based</code> 指向该作品装配包的 <code>parts</code> 数组，前 <code>self</code> 个索引由玩家自备。</li>
+<li><code>--json</code> 按库位聚合供货件，附目标袋号和装配索引。袋号 <code>01-02-003</code> 代表第 1 款第 2 套第 3 步。输出为 <code>brick-pick/v1</code> 且 <code>dry_run</code> 恒为真，只供预演和复核。无库存时 <code>allocated</code> 与 <code>short</code> 为 <code>null</code>。</li>
+<li><code>--labels</code> 生成可离线打开、打印或另存 PDF 的 A4 核对单及供货袋签。<code>--sheet</code> 只输出核对单。也可直接在游戏「配货清单」打开这些文件。</li>
+<li>尚未发出人工报价时可按<a href="../docs/街区联机与接单.html">街区联机与接单</a>中的 <code>--review</code> 操作。人工报价一经发出，需买家同意才能继续在配货台复核，此时 <code>--review</code> 会拒绝更新。合单同意后 <code>--show</code> 中的 <code>active_cents</code> 为当前金额，<code>total_cents</code> 保留提交时的估价。已核对仅表示状态更新，不会触发配货设备或支付。</li>
+</ul>
+<h2 id="chapter-6">开发与回归</h2>
+<p>浏览器的 <code>StreetAPI.market(action,payload)</code> 提供四个动作。用 <code>capture</code> 固化地块版本或自带设计，用 <code>quote</code> 提交快照标识、套数、模式和本篮消耗的自备件，用 <code>submit</code> 追加 <code>quote_id</code> 与随机重试凭证 <code>requestId</code>，用 <code>reply</code> 答复特定版本的报价。服务拒绝客户端传入单价或金额。用 <code>StreetAPI.receipt(order_id,receipt)</code> 查询合单。</p>
+<pre><code class="language-sh">node scripts/test_market.cjs
+node scripts/test_market_offers.cjs
+node scripts/test_server.cjs
+</code></pre>
+<p>测试使用临时目录和本机 HTTP，覆盖库存不足、跨区合单、同一自备件只用一次、私密回执、重复提交、重启后改价、清单与装配步骤对账。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">先拼两套咖啡店</a><a href="#chapter-2">同一份清单怎样分给两边</a><a href="#chapter-3">版本、离线和重试</a><a href="#chapter-4">复现一次缺件补齐</a><a href="#chapter-5">主机导出</a><a href="#chapter-6">开发与回归</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

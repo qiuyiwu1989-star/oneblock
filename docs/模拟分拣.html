@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>离线验收一份模组 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/模拟分拣.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>离线验收一份模组</h1>
+<p>用 Python 3.9 或更高版本在项目目录运行 <a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/picking.py">picking.py</a>。脚本只读模组和库存，按仓位生成模拟任务，不连接机器人，也不占库存、扣款或下单。输出始终标有 <code>simulation_only: true</code> 和 <code>dispatch_allowed: false</code>。</p>
+<h2 id="chapter-1">用自己的模组试两次</h2>
+<p>把导出的模组 JSON 放在项目目录，以下示例用文件名 <code>模组.json</code>。第一次按清单生成恰好够用的演示库存。</p>
+<pre><code class="language-sh">python3 scripts/picking.py demo-stock 模组.json -o 足量.csv
+python3 scripts/picking.py plan 模组.json 足量.csv -o 模拟拣货.json
+</code></pre>
+<p>查看 <code>模拟拣货.json</code>。库存齐全时，<code>status</code> 为 <code>ready</code>，<code>planned_qty</code> 等于 <code>requested_qty</code>。每条任务给出仓位、带色零件号、总数。模组带有说明书步骤时，每步模拟装一袋，<code>bags</code> 列出步骤号和分配数量。仓库可以一次取出同款件，再按袋号分装。</p>
+<p>第二次让第一个已映射零件少一件。</p>
+<pre><code class="language-sh">python3 scripts/picking.py demo-stock 模组.json --short-one -o 少一件.csv
+python3 scripts/picking.py plan 模组.json 少一件.csv -o 缺件.json
+</code></pre>
+<p>预期最后一条命令返回退出码 1，仍写入缺件报告。<code>status</code> 为 <code>blocked</code>，<code>shortages[0].missing</code> 为 1，<code>tasks</code> 为空，<code>planned_qty</code> 为 0。这样不会把有货的部分提前发往分拣。</p>
+<h2 id="chapter-2">用库存 CSV 核对</h2>
+<p>可直接用仓库导出的 UTF-8 逗号分隔文件替换 <code>足量.csv</code>。表头用 <code>bin,element_id,available</code> 或 <code>仓位,element_id,可用数</code>，列顺序不限，允许额外列。每个仓位只写一行，填可用于本单的非负整数。</p>
+<pre><code class="language-csv">bin,element_id,available
+A-01,300121,3
+A-02,300121,1
+B-01,300123,2
+</code></pre>
+<p>下面这份最小清单与上面的三行库存匹配，可保存为 <code>六块砖.json</code> 独立复测。</p>
+<pre><code class="language-json">{
+  &quot;format&quot;: &quot;brick-world/v1&quot;,
+  &quot;module_id&quot;: &quot;0_0&quot;,
+  &quot;revision&quot;: &quot;demo-1&quot;,
+  &quot;bom&quot;: [
+    {&quot;id&quot;: &quot;3001&quot;, &quot;color&quot;: 4, &quot;element_id&quot;: &quot;300121&quot;, &quot;qty&quot;: 4},
+    {&quot;id&quot;: &quot;3001&quot;, &quot;color&quot;: 1, &quot;element_id&quot;: &quot;300123&quot;, &quot;qty&quot;: 2}
+  ]
+}
+</code></pre>
+<p>应产生三条任务，从 A-01 和 A-02 各取 3 件和 1 件红砖，从 B-01 取 2 件蓝砖。将 A-02 可用数改为 0 后，缺件行显示 <code>qty=4</code>、<code>available=3</code>、<code>missing=1</code>。用不同仓位记录同一零件可以拆拣，重复写同一个仓位会报错，避免重复计数。</p>
+<h2 id="chapter-3">数据约定</h2>
+<ul>
+<li><code>id</code> 为 LDraw 零件字符串，<code>color</code> 为 Rebrickable 非负整数色号，<code>qty</code> 为正整数。按带色零件号 <code>element_id</code> 的数字字符串精确匹配库存，不作替换。同一形状、颜色和带色号的重复需求相加。同一带色号若指向不同形状或颜色，输入校验失败。</li>
+<li><code>element_id</code> 缺失、为空字符串或为 <code>null</code> 的行记入 <code>unmapped</code>。演示库存跳过这些行并返回 1，计划阻断。脚本信任清单已有的带色号，无法鉴定实物、证明货源或验证编号与供应商完全一致。</li>
+<li><code>parts</code> 存在时按形状和颜色比对清单总数。<code>steps</code> 存在时，检查从 0 开始的零件索引恰好各出现一次。任务中的 <code>bags[].step</code> 从 1 开始，对应说明书的页内步骤号。省略 <code>steps</code> 时只给按仓位汇总的任务。</li>
+<li>仓位按字符串顺序分配，同一组需求、仓位分配及分袋结果在同一模组版本下会得到相同的 <code>plan_id</code> 和 <code>task_id</code>。这方便比对两次模拟结果，实际仓库仍需独立管理预留、并发和已执行任务。</li>
+<li>不指定 <code>-o</code> 时，结果输出到终端。演示库存不会覆盖内容不同的已有文件。<code>plan</code> 允许重新生成指定报告，输出路径须与输入路径不同。退出码 0 表示模拟通过，1 表示缺件或缺映射，2 表示输入或文件错误。遇到 2 时请看错误输出，旧报告不能作为本次结果。</li>
+</ul>
+<p>更多实物试拼、库存确认、连抓和漏抓复核见<a href="../docs/订单与拣选.html">订单与拣选</a>。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">用自己的模组试两次</a><a href="#chapter-2">用库存 CSV 核对</a><a href="#chapter-3">数据约定</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>浏览器验收 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/浏览器验收.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>浏览器验收</h1>
+<p>从<a href="../开始游玩.html">开始游玩</a>的真实链接开始，逐张点开图鉴。适合发布前检查新卡片有没有指错界面、三维预览能不能启动、小屏上有没有按钮跑出窗口。脚本独立于 <code>node scripts/check-release.cjs</code>，不影响常规发布检查。</p>
+<h2 id="chapter-1">运行</h2>
+<p>需要 Node.js、Playwright 和本机可用的 Chromium，建议使用 Node.js 20 及以上。脚本会查找项目常规依赖与 <code>.cache/node_modules/playwright</code>，不会自动安装或联网下载。已有兼容的浏览器时，可以把环境变量 <code>CHROME_PATH</code> 设为它的可执行文件路径。</p>
+<p>在项目目录运行。首次可先用 <code>--list</code> 看有哪些入口。</p>
+<pre><code class="language-sh">node scripts/street-browser.cjs --list --mobile
+node scripts/street-browser.cjs --mobile --only city,room,series
+node scripts/street-browser.cjs --desktop --file
+node scripts/street-browser.cjs
+node scripts/street-browser.cjs --all
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认</td>
+<td>临时 HTTP 共建版，依次测 1366 × 900 桌面和 320 × 740 触屏</td>
+</tr>
+<tr>
+<td><code>--mobile</code> 或 <code>--desktop</code></td>
+<td>只跑一种视口。手机用 Chromium 触摸模拟，实际执行点按</td>
+</tr>
+<tr>
+<td><code>--file</code></td>
+<td>直接打开本地 HTML，不启动服务</td>
+</tr>
+<tr>
+<td><code>--all</code></td>
+<td>HTTP 和 file 都测</td>
+</tr>
+<tr>
+<td><code>--list</code></td>
+<td>仅加载首页，列出本次发现的目标</td>
+</tr>
+<tr>
+<td><code>--only city,room,series</code></td>
+<td>仅测指定入口。填写斜线前的名称，<code>series</code> 覆盖所有展厅，<code>room</code> 覆盖两种进屋视角</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mac 上若图形加速不可用，可在命令前加 <code>STREET_SOFTWARE=1</code> 让 Chromium 自行选择图形后端。程序仍会检查预览画布。</p>
+<h2 id="chapter-2">怎么判断结果</h2>
+<ul>
+<li>脚本从首页的图鉴、路线、轮播和其他街区链接发现目标，同一目标优先点击卡片。点击前先将卡片滚入视口，检查封面图片能否解码。也检查独立的「照片工坊」链接能否切换到照片编辑器。新增卡片无需更新总数。</li>
+<li>每个目标都重新打开首页。除检查真实导航，还要看到对应标题或场景、路线名称、展厅选项或房间视角。主要三维玩法还需有非空尺寸的画布。标题和卡片不同的新玩法，请在<a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/street-browser.cjs">脚本</a>的 <code>titles</code> 补充名称。有独立画布的可把容器选择器加入 <code>previews</code>。</li>
+<li>页面脚本异常、资源错误、目标未就绪、主要容器或控件越过视口会报错。尺寸允许 2 个 CSS 像素的舍入误差。进屋缩放结束后再测量，局部可滚动的选项条和可拖动地图上的地名标签允许越过局部边界。</li>
+<li>退出码 <code>0</code> 表示本次选择的检查通过，<code>1</code> 表示有失败，<code>2</code> 表示参数或浏览器依赖问题。失败时按输出的入口名和视口缩小重跑范围。这项检查覆盖启动和首屏，不能证明后续游戏逻辑、跨设备联机或实物交付已通过。</li>
+</ul>
+<h2 id="chapter-3">数据隔离</h2>
+<p>每个目标使用新的临时浏览器上下文。HTTP 模式只启动一次绑定回环地址的临时街区服务，由系统分配空闲端口，使用全新的临时数据目录。每次点开街道都新建空白玩家会话，结束时关闭服务并清理临时目录。不会复用正在玩的街区、浏览器档案或现有库存。</p>
+<p>测试限制页面请求到本次服务或本地项目。模型就绪探测统一返回未启用，生成请求会被拦截。不下单，不接收下载，不保存截图、邀请链接或回执。输出只记录入口代号、视口、检查结果和错误类别。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">运行</a><a href="#chapter-2">怎么判断结果</a><a href="#chapter-3">数据隔离</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

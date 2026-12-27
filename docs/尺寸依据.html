@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>一块 2×4 砖有多大 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/尺寸依据.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>一块 2×4 砖有多大</h1>
+<p>在世界中给 3001 留出 <strong>32 × 16 mm</strong> 的位置。单件砖身参考外廓为 <strong>31.8 × 15.8 × 9.6 mm</strong>，计入凸点后总高约 <strong>11.4 mm</strong>。同尺寸薄板 3020 的主体高 3.2 mm，计入凸点约 5.0 mm。三块薄板扣紧后和一块砖等高。编号见 <a href="https://www.lego.com/cdn/cs/set/assets/bltf823d995ccfe0442/LEGO_Masters-Bricklist-Beach.pdf#page=4">LEGO 官方零件表第 4 页</a>，外廓取自 Christoph Bartneck 的 <a href="https://www.bartneck.de/wp-content/uploads/2019/04/lego-2x4-brick-dimensions-measurements-3001.pdf">3001 图纸</a>和 <a href="https://www.bartneck.de/wp-content/uploads/2019/04/lego-2x4-plate-dimensions-measurements-3020.pdf">3020 图纸</a>。</p>
+<h2 id="chapter-1">选用哪组数字</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>3001 的长 × 宽 × 高，mm</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生成世界、吸附、跨区拼接</td>
+<td>32 × 16 × 9.6，按叠放步长计</td>
+<td><a href="https://patents.google.com/patent/US20210001240A1/en">LEGO A/S 专利说明</a>给出传统 2×4 砖概略尺寸和凸点直径，另一份<a href="https://patents.google.com/patent/WO2012052021A1/en">专利说明</a>给出中心距 8 与直径 4.8。</td>
+</tr>
+<tr>
+<td>数字模型包围盒</td>
+<td>32 × 16 × 11.2，含凸点</td>
+<td><a href="https://library.ldraw.org/documentation/ldraw-file-format/ldraw-file-format-specification">LDraw 文件规范</a>约定一格 20 LDU、砖高 24、薄板高 8、凸点直径 12、高 4。每 LDU 约 0.4 mm。</td>
+</tr>
+<tr>
+<td>初步估算散件外廓</td>
+<td>31.8 × 15.8 × 11.4，含凸点</td>
+<td>采用上面两张独立绘制的工程图，凸点高统一取 1.8。<a href="https://www.brickowl.com/help/lego-size-chart">Brick Owl 尺寸表</a>按 1.7 计，给出的总高为 11.3。</td>
+</tr>
+<tr>
+<td>夹具、视觉、分拣</td>
+<td>以本批次复测为准</td>
+<td><a href="https://www.brightontoymuseum.co.uk/index/Lego_dimensions">Brighton 玩具与模型博物馆</a>用数字千分尺测量不同年代样品，观察到两格约 15.9、四格约 31.9，凸点直径常见 4.88、4.89。</td>
+</tr>
+</tbody>
+</table></div>
+<p>图纸、模型和第三方实测值各有适用场景。<strong>这些差异不能用作工厂公差或机械臂抓取容差。</strong> 本项目没有测量库存实物，也没有取得逐模具验收图。参考常量、来源链接和替代取值保存在 <a href="../data/dimensions.json">dimensions.json</a>。</p>
+<h2 id="chapter-2">由格数算外廓</h2>
+<p>以下规则适用于直立的规则矩形件，单位为毫米。按<a href="https://www.bartneck.de/2019/04/21/lego-brick-dimensions-and-measurements/">相邻件留缝说明</a>，每件每个水平方向总共扣除 0.2，两端各缩进 0.1。</p>
+<ul>
+<li>长边占 <code>l</code> 格，短边占 <code>w</code> 格。单件参考长宽为 <code>8 × l − 0.2</code>、<code>8 × w − 0.2</code>。凸点中心距实体外缘约 3.9，后续中心按 8 递增。</li>
+<li>本体高 <code>body = 3.2 × plates</code>。标准砖占 3 板，常规薄板及光面板占 1 板。厚板 86996 占 2 板，高砖按各自板数计。</li>
+<li>顶面有标准凸点时，单件总高 <code>total = body + 1.8</code>。光面板的 <code>total = body</code>，上面没有可扣合的凸点。可核对 <a href="https://library.ldraw.org/library/official/parts/s/3068bs01.dat">3068b 模型主体</a>。</li>
+<li>两块 2×4 砖长边相邻，拼成 4×4 格，外宽约 <code>15.8 + 0.2 + 15.8 = 31.8</code>。两块上下扣紧，总高约 <code>9.6 × 2 + 1.8 = 21.0</code>。多层或阶梯结构按所有零件的顶点高度取最大值。</li>
+<li>底板单独处理。<a href="https://library.ldraw.org/library/official/parts/s/3811s01.dat">3811 底板模型</a>主体为 4 LDU，含凸点共 8 LDU。库中只给 CAD 包围盒，实物尺寸留空。异形件、侧向接口、斜面、轮胎、软管、机械件及 DUPLO 需要分别核对。</li>
+</ul>
+<h2 id="chapter-3">读库和复核</h2>
+<p><a href="../data/standard.json">标准件表</a>按 <a href="../data/manifest.json">LDraw 快照</a>收录 133 个编号，按类别、格数和高度合并后为 106 个规格。2 个编号有上述图纸参考，115 个按公式估算，16 个底板仅有 CAD 尺寸。相同外廓可能有不同底部加强筋、空心凸点或侧槽，下单时保留具体版本。</p>
+<p>其中 <code>width</code>、<code>length</code>、<code>body</code>、<code>total</code> 对应短边、长边、本体高和含凸点总高。<code>cad</code> 按 LDraw 原生 <strong>[X, Y, Z]</strong> 排列，向上为负 Y。3001 的 <code>[32, 11.2, 16]</code> 中第二项为高。</p>
+<p>准备试拣时，按实际供应批次、带色零件号和模具版本留样。记录样品编号、仪器、日期、测量位置及重复读数，分别量长宽、本体高、含凸点总高、凸点直径和重量。可再量多件扣紧后的塔高，比较不同件数的高度差来检查叠放步长。<a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/data/bricks.sqlite">SQLite 库</a>预留了 <code>measurements</code> 表，重量和测量位置可写入 <code>notes</code>。另行备份原始读数和异常样品，避免重建目录时丢失。先验证单抓、连抓和漏抓，再按<a href="../docs/订单与拣选.html">订单与拣选方案</a>复核颜色、数量和袋号。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">选用哪组数字</a><a href="#chapter-2">由格数算外廓</a><a href="#chapter-3">读库和复核</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

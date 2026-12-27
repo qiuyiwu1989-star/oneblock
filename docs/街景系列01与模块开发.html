@@ -1,0 +1,288 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>街景系列 01 · 从时光照相馆到自制模块 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/街景系列01与模块开发.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>街景系列 01 · 从时光照相馆到自制模块</h1>
+<p><a href="../street.html?kit=1">打开模块工坊</a>，或在街上按 <strong>K</strong>。各选一间店铺、一层空间和一件屋顶招牌。拖动旋转，点「拆层」检查接口，点「并排」与晨光咖啡、晚风书局一起看。试摆使用原款邻居，确认「放到街上」后才会在选定的空地建造。</p>
+<p>内置 <strong>4 间店铺 × 4 个二层 × 6 件屋顶，共 96 款</strong>，包含<a href="../docs/潮汐嘉年华.html">潮汐嘉年华</a>。清单从 416 到 555 件，说明书从 60 到 87 步。增加一个屋顶能多搭 16 款，增加一间店铺或一个二层能多搭 24 款。个人收录的层会继续增加可选组合。</p>
+<p>第一次试做，建议先<a href="#%E6%8A%8A%E5%B1%B1%E8%8C%B6%E5%A3%B6%E6%94%BE%E8%BF%9B%E8%87%AA%E5%B7%B1%E7%9A%84%E5%B7%A5%E5%9D%8A">给照相馆换一把山茶壶</a>。已有图纸可直接跳到<a href="#%E6%A8%A1%E5%9D%97%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">模块开发工具</a>。</p>
+<p><img src="%E6%97%B6%E5%85%89%E7%85%A7%E7%9B%B8%E9%A6%86%E8%AF%95%E6%91%86.jpg" alt="把照相馆放进旧街比较" loading="lazy" /></p>
+<h2 id="chapter-1">第一件值得打样的作品</h2>
+<p>时光照相馆适合做首轮打样。远处用相机的大镜头辨认这家店，走近看红白遮篷和窗台花，转到背面找到取件柜台与写字桌。试着给朋友拍一张街景，再用相同的屋顶在另一条街开一家分店。实体样品按微缩陈列尺度设计，柜台和书桌计入零件，网页里进入的数字房间另算。红色快门只是造型，尚无机械联动。</p>
+<p><a href="../samples/街景系列01/时光照相馆说明书.pdf">44 页 A4 说明书</a>　·　<a href="../samples/街景系列01/时光照相馆说明书.html">网页版</a>　·　<a href="../samples/街景系列01/时光照相馆分袋.csv">分袋清单</a>　·　<a href="../samples/街景系列01/时光照相馆.json">可导入图纸</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>原版 5b37c7d5</th>
+<th>步骤</th>
+<th>用量</th>
+<th>首轮实拼观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 红绒橱窗</td>
+<td>1–25</td>
+<td>180</td>
+<td>压实后拱门、灯柱和雨棚是否松动，伸手能否碰到取件柜台</td>
+</tr>
+<tr>
+<td>02 花窗画室</td>
+<td>26–45</td>
+<td>145</td>
+<td>抓住两侧墙面提起时，六处连接垫是否跟随楼板，窗台会不会掉</td>
+</tr>
+<tr>
+<td>03 胶片相机</td>
+<td>46–69</td>
+<td>149</td>
+<td>侧向拿取相机时镜头会不会先脱落，换顶后屋檐能否对齐</td>
+</tr>
+</tbody>
+</table></div>
+<p>首版 474 件，124 种零件与颜色搭配。底板标称 128 × 128 毫米，64 板高，约 204.8 毫米，不计顶端凸点。实际尺寸、咬合力与抗扭性待测。总表、分袋表是同一批零件的两种视图，不能相加。</p>
+<p><img src="%E6%97%B6%E5%85%89%E7%85%A7%E7%9B%B8%E9%A6%86%E6%8B%86%E5%B1%82.jpg" alt="三个组件和两处分层面" loading="lazy" /></p>
+<h2 id="chapter-2">玩家怎样增加一个模块</h2>
+<ol>
+<li>先在模块工坊选搭并放到街上。站到房子前按 <strong>E → 改建</strong>，改一块屋顶砖的颜色，按「回街上」。底板、层间垫片、楼板和接口保持原样。</li>
+<li>按 <strong>E → 收录一层 → 屋顶招牌</strong>，取名并选「收录并试搭」。系统会把这一层装到标准样品上，检查能否独立连成一体、是否有支撑疑点。收录后可配另一组店铺与二层。</li>
+<li>个人模块保存在该浏览器。联机伙伴能看到落在街上的成品，同样可以收录自己喜欢的一层。跨设备可从工坊导出整栋图纸，在另一台设备的搭建台导入并收录。清除浏览器数据前记得导出。</li>
+<li>原有任意地块仍能自由搭建。收录目前只向保留本系列标准楼板的作品开放。个人模块不会自动进入所有人的随机街区。</li>
+</ol>
+<p>也可以在工坊点「小砌帮我改」，锁住喜欢的层，设置最多补件数，再看它试搭的方案。点「采用到工坊」只改变预览。进入搭建台以后，按 <strong>G</strong> 可再试小砌的配色或合砖工具。具体规则见<a href="../docs/小砌与AI共创.html">小砌与 AI 共创</a>。</p>
+<p><img src="%E8%87%AA%E5%88%B6%E5%B1%8B%E9%A1%B6.jpg" alt="给相机换一块红砖，收录为独立模块" loading="lazy" /></p>
+<h2 id="chapter-3">一套底座，两种备料方式</h2>
+<p>以原版照相馆为起点，只换第三袋。若保留旧屋顶完整陈列，新顶要单独备齐。若愿意拆旧，按同零件号及同颜色逐项抵扣，剩余砖另存。两种方案只能选一种。这是备料试算，尚未开通扩展包独立下单。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>新屋顶</th>
+<th style="text-align:right">保留相机，另备</th>
+<th style="text-align:right">拆掉相机可复用</th>
+<th style="text-align:right">拆旧还需补</th>
+<th style="text-align:right">拆旧剩下</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>爱心来信</td>
+<td style="text-align:right">112</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">117</td>
+</tr>
+<tr>
+<td>观星圆顶</td>
+<td style="text-align:right">91</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">122</td>
+</tr>
+<tr>
+<td>喷泉蓝鲸</td>
+<td style="text-align:right">149</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">122</td>
+<td style="text-align:right">122</td>
+</tr>
+<tr>
+<td>霞光飞艇</td>
+<td style="text-align:right">130</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">109</td>
+<td style="text-align:right">128</td>
+</tr>
+<tr>
+<td>星环摩天轮</td>
+<td style="text-align:right">155</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">130</td>
+<td style="text-align:right">124</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../samples/街景系列01/屋顶扩展包.csv">下载屋顶扩展包明细</a>　·　<a href="../samples/街景系列01/组合检查表.csv">96 款组合检查表</a></p>
+<p>切换多层时，工坊只重算有变化的模块。以原版照相馆为参照，非原版整栋图纸在 <code>series.extension</code> 保留两份用料方案。下单仍按选定的整栋作品核价。需求量按图纸计算，不能代表实际库存或采购价。</p>
+<p><img src="%E6%98%8E%E6%97%A5%E9%82%AE%E5%B1%80.jpg" alt="更换底层和屋顶后的明日邮局" loading="lazy" /></p>
+<h2 id="chapter-4">把山茶壶放进自己的工坊</h2>
+<p><img src="../samples/%E6%A8%A1%E5%9D%97%E5%BC%80%E5%8F%91/%E5%B1%B1%E8%8C%B6%E5%A3%B6%E8%AF%95%E6%90%AD.jpg" alt="在隔离的工坊里加载山茶壶插件，屋顶有一个粉色山茶花图案" loading="lazy" /></p>
+<p>山茶壶是独立示例，内置 96 款未包含它。壶身正面有一朵粉色山茶花，壶把和壶嘴用两条不同的搭接路线向外伸出。<strong>只想玩，不用安装开发工具</strong>。</p>
+<ol>
+<li>下载<a href="../samples/模块开发/云雾茶社.json">云雾茶社整栋图纸</a>。在街上按 <strong>B</strong>，选一块空地，在搭建台点「导入模组」选择文件。联机时，同街伙伴也能看到落在地块上的作品。</li>
+<li>看到 411 件后点「回街上」，站在门前按 <strong>E → 收录一层 → 屋顶招牌</strong>。取名「山茶壶」，点「收录并试搭」。</li>
+<li>点「拆层」，再换一间店铺看效果。若此前没有其它个人模块，工坊会显示 <strong>112 种搭配</strong>。个人收录版沿用工坊的默认标题规则，显示为「山茶壶小屋」。图中插件版自带「云雾茶社」标题和故事。配回红绒橱窗、花窗画室后，两种方式生成的整栋图纸版本均为 <code>c5e3da1e</code>。</li>
+</ol>
+<p>茶壶设计有 70 件，加上固定楼板的 16 件，整层共 86 件。若拆掉原版相机，可复用 18 件，另补 68 件。整栋共 411 件、104 种配色件、65 步，茶壶在第 46 至 65 步。</p>
+<p><a href="../samples/模块开发/云雾茶社分袋.csv">三袋用量表</a>　·　<a href="../samples/模块开发/山茶壶兼容性.csv">山茶壶与内置店铺、二层的 16 组搭配</a>　·　<a href="../samples/模块开发/山茶壶.json">茶壶局部设计源文件</a></p>
+<h2 id="chapter-5">模块开发工具</h2>
+<p><a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/street-module.cjs">street-module.cjs</a> 可以先试遍其它两层的组合，再生成可复用的模块。需要 Node.js 18 或更新版本。在项目根目录运行，使用本地目录，无需启动共建服务。默认只在终端报告，不改动网页、模块库或存档。</p>
+<pre><code class="language-sh">node scripts/street-module.cjs --list
+node scripts/street-module.cjs samples/模块开发/山茶壶.json
+node scripts/street-module.cjs samples/模块开发/山茶壶.json --out .cache/茶社首版
+node scripts/street-module.cjs samples/模块开发/山茶壶.json --check .cache/茶社首版
+</code></pre>
+<p><code>--out</code> 写入<strong>新目录</strong>。输出位置已存在时，换一个目录名，或用 <code>--check</code> 逐份比对。加 <code>--json</code> 可把完整检查报告交给其它本地程序。工具只接受 JSON 设计输入。自己编写的 JS 插件请走后面的登记和回归测试流程。</p>
+<h3>三种输入</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>手里的文件</th>
+<th>怎么使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工坊或搭建台导出的整栋图纸</td>
+<td>用 <code>--slot shop</code>、<code>--slot floor</code> 或 <code>--slot roof</code> 选一层，用 <code>--name</code> 给新层命名。工具检查整栋并抽取该层。若带有 <code>revision</code>，要与实际零件相符。</td>
+</tr>
+<tr>
+<td>工坊的单层记录</td>
+<td>记录为 <code>{i,name,parts}</code>，其中 <code>i</code> 为 0、1、2，坐标使用整栋板高，保留接口。也接受仅含一层的零件数组，此时要明确层位和名称。</td>
+</tr>
+<tr>
+<td>自制的局部设计</td>
+<td>仿照<a href="../samples/模块开发/山茶壶.json">山茶壶源文件</a>，写 <code>places</code> 放置指令，或用 <code>parts</code> 逐件写明编号、颜色、朝向和坐标。二选一。局部设计不含固定结构。</td>
+</tr>
+</tbody>
+</table></div>
+<p>已有整栋图纸时可以这样抽出屋顶，再对照原始设计的报告。</p>
+<pre><code class="language-sh">node scripts/street-module.cjs samples/模块开发/云雾茶社.json \
+  --slot roof --id my-teapot --name 山茶壶 --title 云雾茶社 --color 2 \
+  --story &quot;给旅行的朋友备好一壶茶。&quot; --out .cache/茶社抽层
+node scripts/street-module.cjs .cache/茶社抽层/record.json
+</code></pre>
+<p>抽层时若没有指定 ID，会根据该层图纸生成一个以 <code>draft-</code> 开头的 ID。图纸抽层保留砖块位置。标题、主题色和故事可通过参数补上。已经在公共目录登记过的同形同色设计会提示重复，单纯调整记录顺序不能登记为新款。</p>
+<h3>编写局部设计</h3>
+<ul>
+<li><code>format</code> 写 <code>promenade-module/v1</code>，接口 <code>interface</code> 写 <code>12x8-pads-v1</code>。层位 <code>kind</code> 取下表中的一种。给设计一个以小写字母开头、只含小写字母、数字或短横线的 <code>id</code>，最长 35 字符。<code>local-</code> 前缀留给个人收录。用正整数 <code>version</code> 标记版本。</li>
+<li><code>name</code> 为层名，最长 12 字。<code>story</code> 为一段简短介绍，<code>c</code> 为工坊显示的色号。屋顶还可以指定整栋的 <code>title</code>。主题色只影响选项色标，真正换砖色要修改零件记录。</li>
+<li>每行放置指令依次写类型、颜色编号、X、Z、局部 Y、宽、深。宽和深可省略，默认各为 1。<code>b</code> 放砖，<code>p</code> 放薄板，<code>t</code> 放光面板。例如 <code>[&quot;p&quot;,19,2,2,0,12,8]</code> 从局部高度 0 开始铺一片 12 × 8 的沙色薄板。项目会用目录里的矩形件拼出该区域，一条指令可能落成多件。</li>
+<li>精确零件记录采用 <code>{id,color,x,z,y,r}</code>。零件编号是字符串，例如 <code>&quot;3020&quot;</code>。颜色编号、三个坐标和 <code>r</code> 为整数。<code>r</code> 取 0 或 1，交换矩形的长宽。可在导出的 <code>module.json</code> 里查看放置指令实际用了哪些砖。</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>层位</th>
+<th style="text-align:right">这段在整栋的起点</th>
+<th style="text-align:right">局部 0 对应整栋</th>
+<th>可用局部板层</th>
+<th>由工坊装配的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shop</code> 街边店铺</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td>0–15</td>
+<td>起始底板和第 17 板层上接口</td>
+</tr>
+<tr>
+<td><code>floor</code> 二层空间</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">21</td>
+<td>0–15</td>
+<td>第 18–20 板层楼板和第 37 板层上接口</td>
+</tr>
+<tr>
+<td><code>roof</code> 屋顶招牌</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">41</td>
+<td>0–78</td>
+<td>第 38–40 板层楼板</td>
+</tr>
+</tbody>
+</table></div>
+<p>坐标从零数起。砖的整个高度都要落在可用范围内。16 × 16 地块面向 +Z，背面在小 Z 端。店铺作者需铺好人行道，在 Z 为 13、14、15 的三行铺 48 格光面板，完成面达到整栋标高 2。各地块可并排，目前没有机械侧扣。</p>
+<p>上层平台覆盖 X 2–13、Z 2–9。两排搭接横梁托住跨向楼板。每个层间接口有六块连接垫，Z 取 2 和 8，每排在 X 2–3、7–8、12–13 留出凸点。每处接口共 12 个凸点，其余位置为光面。轮廓能伸出平台，但不可超出地块，且须按图检查支撑。</p>
+<h3>读报告和交接文件</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>输出</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>module.json</code></td>
+<td>局部坐标的明确零件记录。可以直接作为下一轮开发的输入。</td>
+</tr>
+<tr>
+<td><code>record.json</code></td>
+<td>带接口的个人单层记录，适合回读验证。玩家在搭建台导入整栋时请用下面的 <code>house.json</code>。</td>
+</tr>
+<tr>
+<td><code>house.json</code></td>
+<td>把候选层换到原版照相馆上得到的整栋图纸，含三段用量、接口、步骤和两种备料方案。</td>
+</tr>
+<tr>
+<td><code>bags.csv</code>、<code>manual.html</code></td>
+<td>样品的分袋表和可离线打印的说明书。</td>
+</tr>
+<tr>
+<td><code>compatibility.csv</code></td>
+<td>替换候选层后，其它两层全部当前版本组合的件数、步骤、版本、路面、接点和试拼提示数量。</td>
+</tr>
+<tr>
+<td><code>report.json</code></td>
+<td>各搭配的检查详情、低收录配色件和扩展包差额。</td>
+</tr>
+<tr>
+<td><code>street-kit-&lt;id&gt;-v&lt;版本&gt;.js</code></td>
+<td>按确定零件生成的 <code>StreetKits.add</code> 插件。工具只输出文件，不会自动登记。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>先看接口验收，再看试拼提示。</strong> 模型须符合目录、占位、支撑、路面、分段连通和接口约定。搭配未通过时命令返回非零状态，不输出插件。若报告显示某格支撑不足，先检查这块砖下方是不是光面、悬空或只有一个凸点。图纸行序不受限制。检测到重叠或整块悬空时，先按提示的行号和局部坐标回查。</p>
+<p>试拼诊所会另外提示通缝、悬挑和细连接。报告中 <code>houseNotes</code> 统计整栋，<code>notes</code> 保留涉及候选设计件的提示，并给出其局部坐标。云雾茶社样品整栋有 11 条诊所提示，涉及新茶壶设计件的为 0 条。新壶 16 组搭配均通过接口验收，设计件没有 1 × 1 件。目录里收录不足 50 套的候选配色件列在 <code>layer.rare</code>。这是选件参考，库存和实物配色仍需独立核对。</p>
+<p>可将整栋图纸和分袋表送入<a href="../docs/出厂前核验.html">出厂前核验</a>。说明书页面供人工阅读，核验工具使用结构化图纸和 CSV 逐袋比对。</p>
+<pre><code class="language-sh">node scripts/preflight.cjs .cache/茶社首版/house.json --with .cache/茶社首版/bags.csv
+</code></pre>
+<h3>登记和回归测试</h3>
+<p>先保留已有版本，再给大改动增加新版本号。需要自己写代码时可参考<a href="../web/street-kit-camera.js">胶片相机</a>或<a href="../web/street-kit-carnival.js">潮汐嘉年华</a>。<code>make</code> 取得的 <code>b</code>、<code>p</code>、<code>t</code> 与局部放置指令参数相同，<code>put</code> 可直接放一件明确的零件。</p>
+<p>先在临时进程里验证自己生成的插件。以山茶壶为例，下面的命令只在此次运行中登记它。应显示 4 间店铺、4 个二层和 7 件屋顶。只加载自己已审阅的本地脚本。</p>
+<pre><code class="language-sh">node --require ./scripts/street-kits.cjs \
+  --require ./.cache/茶社首版/street-kit-hill-teapot-v1.js \
+  scripts/street-module.cjs --list
+</code></pre>
+<p>决定纳入公共目录后，把插件放在 <code>web</code> 下，保留 <code>street-kit-</code> 开头的文件名。在 <code>street.html</code> 中将脚本列在 <code>street-kits.js</code> 之后、<code>street-kit-room.js</code> 之前。工坊按 ID 列出最新版，旧图纸可按明确的版本号重建。若只在自己的浏览器使用，按前面的玩家收录方法即可。</p>
+<pre><code class="language-sh">node scripts/test_street_module.cjs
+node scripts/test_kit_check.cjs
+node scripts/test_kits.cjs
+node scripts/test_carnival.cjs
+node scripts/street-kits.cjs --check
+</code></pre>
+<p>内置 96 款已检查全部 9,216 对互换方案，包括保留原样的情况。开发工具测试另用新店铺、新二层、新屋顶覆盖 24、24、16 组搭配，检查插件回读、个人记录、三袋清单和错误输入。若刚更新公共目录，最后的 <code>--check</code> 可能提示现有样品不同。核对版本和新旧差异后，运行 <code>node scripts/street-kits.cjs</code> 更新系列的 JSON、CSV 和说明书 HTML，再用 <code>--check</code> 对照。原版说明书改动时需另行按 A4 重新打印、复核 PDF。</p>
+<h2 id="chapter-6">从可玩走到可发行</h2>
+<p>首版处在数字样品阶段。优先打样时光照相馆和一个观星圆顶。先验证屋顶能换、柜台能摸到、按图能独立拼完，再决定是否扩大生产。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>进入下一阶段前应留下的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>造型与故事</td>
+<td>遮住名字让试搭者辨认店铺。记录第一眼看到了什么，是否能自己找到背面的物件</td>
+</tr>
+<tr>
+<td>数字检查</td>
+<td>零件与颜色有候选编号，分层后各自连通，接口和街面合规，步骤及分袋清单与图纸一致</td>
+</tr>
+<tr>
+<td>结构与复搭</td>
+<td>实物拆装、托底搬移和换顶视频。让没见过原作的人独立拼完，逐步记录误读与掉件，修订后重测</td>
+</tr>
+<tr>
+<td>供货与交付</td>
+<td>对每个候选元素号核对可买的实物、替代件、到货成本与库存。试分袋，逐袋清点并复拼，另做适用市场的安全、标识与授权复核</td>
+</tr>
+<tr>
+<td>版本冻结</td>
+<td>保留签样、整套与扩展包清单、说明书、包装和补件记录。同名作品改动后重新验证受影响部分</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../docs/街景设计与实拼评审.html">空白试拼记录和复测单</a>　·　<a href="../docs/街区联机与接单.html">联机与待核价说明</a></p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">第一件值得打样的作品</a><a href="#chapter-2">玩家怎样增加一个模块</a><a href="#chapter-3">一套底座，两种备料方式</a><a href="#chapter-4">把山茶壶放进自己的工坊</a><a href="#chapter-5">模块开发工具</a><a href="#chapter-6">从可玩走到可发行</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

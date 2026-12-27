@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffbec">
+<title>我的第一条街 · 一块世界</title>
+<link rel="stylesheet" href="web/street-start.css">
+<link rel="preload" as="image" href="web/scenes/city.jpg">
+<style>
+@media(max-width:950px){.mast nav{display:none}.mast .mobileReal{display:block;margin-left:auto}}
+@media(max-width:410px){.mast{gap:6px}.mast .small{font-size:12px;padding:0 7px;gap:3px}.mast .brand{font-size:17px}.mast .brand svg{width:30px}}
+.publicNote{padding:12px 6%;background:#173c46;color:white;font-size:14px;text-align:center}.publicNote a{color:#ffda54;font-weight:bold;white-space:nowrap}
+</style></head>
+<body>
+<header class="wrap mast">
+ <a class="brand" href="开始游玩.html">
+  <svg width="52" height="50" viewBox="0 0 56 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+   <path fill="#00b3af" d="m4 18 7-6h35l6 6v22l-6 6H10l-6-6Z"/>
+   <path fill="#ffcf41" d="M22 12V5h12v7"/><rect x="9" y="17" width="37" height="23" rx="8" fill="#fffcf2"/>
+   <path d="M20 25v5m15-5v5" stroke-width="4.5" stroke-linecap="round"/><path d="M25 32q2 3 5 0M13 46v5m28-5v5"/>
+  </svg>一块世界</a>
+ <nav aria-label="主导航"><a href="#play">游玩图鉴</a><a href="#real">做成实物</a><a href="memory.html">项目记忆</a><a href="bus.html">Agent Bus</a></nav>
+ <a class="mobileReal" href="memory.html">文档</a>
+ <a class="pressed small" href="street.html?play=shelf"><i data-icon="boxes"></i>我的作品架</a>
+</header>
+<main>
+ <section class="coast" aria-label="今日推荐">
+  <div class="wrap intro">
+   <div id="pitch" aria-live="polite">
+    <span class="flag"><i data-icon="map-pin"></i><span id="chapter">造城计划　01 / 05</span></span>
+    <h1 id="headline">我的第一条街</h1>
+    <p id="lead">和小砌一起设计海边小镇，给朋友留块空地。走进你搭的房子，还能把整条街拼到书桌上。</p>
+    <div class="join">
+     <a class="pressed go" id="feature" href="street.html?play=city"><span id="cta">和小砌造城</span><i data-icon="arrow-right"></i></a>
+     <a class="pressed" href="street.html">进街逛逛</a>
+    </div>
+   </div>
+   <div class="postcard">
+    <a id="sceneLink" href="street.html?play=city"><img id="scene" src="web/scenes/city.jpg" alt="风铃湾的花店和木马俯瞰海边码头"></a>
+    <div class="strip" aria-label="切换推荐玩法"></div>
+   </div>
+  </div>
+ </section>
+ <div class="wrap itinerary">
+  <div class="help"><b>第一次来？</b><a href="street.html?play=start">跟着小砌走 <i data-icon="chevron-right"></i></a></div>
+  <div class="paths"></div>
+ </div>
+ <section id="play" class="wrap">
+  <div class="head">
+   <h2>游玩图鉴</h2>
+   <label class="find"><i data-icon="search"></i><input type="search" id="query" placeholder="试试「照片」「开车」" aria-label="搜索玩法" maxlength="40"></label>
+  </div>
+  <div id="filters" aria-label="玩法类别"></div>
+  <p id="feedback" role="status"></p>
+  <div class="games"></div>
+  <p id="empty" hidden>换个词找找，或者 <button id="all">看看全部玩法</button></p>
+  <a class="friends" href="street.html?play=invite"><span class="round"><i data-icon="globe"></i></span><span><b>把这条街送到朋友手里</b><span id="how">在主机上打开「启动共建.command」，再把游戏里的邀请发给同一网络的好友。</span></span><i data-icon="arrow-right"></i></a>
+ </section>
+ <div class="publicNote">浏览器试玩 · 作品保存在本机，估价仅供演示。　<a href="memory.html">项目记忆 ↗</a>　<a href="bus.html">Agent Bus ↗</a>　<a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div><section id="real">
+  <div class="wrap">
+   <div class="head"><h2>从屏幕拼到桌面</h2><a class="pressed small" href="street.html?play=market"><i data-icon="shopping-bag"></i>看材料篮</a></div>
+   <div class="steps">
+    <div><i data-icon="boxes"></i><h3>01　找到对应的砖</h3>
+     <p>查型号、尺寸和依据。133 个矩形件编号涵盖 106 种规格，其中 38 款可以在世界里搭建。</p>
+     <a href="library.html#library">打开零件库</a> <a download href="outputs/stud-library/标准积木尺寸.xlsx">下载尺寸表</a></div>
+    <div><i data-icon="pencil-ruler"></i><h3>02　把模型拼得更稳</h3>
+     <p>看同一面墙如何减少小碎块，用手边的积木试拼，记录实测尺寸与容易松开的部位。</p>
+     <a href="组合实验室.html">组合实验室</a> <a href="实物试拼记录台.html">试拼记录台</a></div>
+    <div><i data-icon="package-check"></i><h3>03　算出家里缺的件</h3>
+     <p>录入已有零件，合并图纸算差额。在联机版发起核价申请，或用分拣车间演练一次配货。</p>
+     <a href="street.html?play=stockroom">家庭零件箱</a> <a href="street.html?play=factory">分拣车间</a></div>
+   </div>
+   <h3 class="printTitle">选一份带到桌上玩</h3>
+   <a class="printPack" target="_blank" rel="noopener noreferrer" href="samples/双人试玩/乘风去寄信.pdf"><span><b>乘风去寄信 · 双人试玩册</b><small>彩色门牌、六张街坊委托、桌游和解法 · 10 页 A4</small></span><strong>打开 PDF <i data-icon="file-down"></i></strong></a>
+   <div class="printFiles">
+    <a href="samples/拼砖传送门/帆影集市.pdf" target="_blank" rel="noopener noreferrer"><span><b>拼砖传送门</b><small>1 页 · 拼一张去海边的门牌</small></span><em>PDF <i data-icon="file-down"></i></em></a>
+    <a href="docs/滑行邮局纸卡/潮汐邮局·先玩不看答案.pdf" target="_blank" rel="noopener noreferrer"><span><b>滑行邮局</b><small>4 页 · 用硬币玩 12 关</small></span><em>PDF <i data-icon="file-down"></i></em></a>
+    <a href="output/pdf/松林小屋拼搭说明书.pdf" target="_blank" rel="noopener noreferrer"><span><b>松林小屋</b><small>123 件 · 第一栋试拼小屋</small></span><em>PDF <i data-icon="file-down"></i></em></a>
+    <a href="samples/街景系列01/时光照相馆说明书.pdf" target="_blank" rel="noopener noreferrer"><span><b>时光照相馆</b><small>474 件 · 模块化店铺</small></span><em>PDF <i data-icon="file-down"></i></em></a>
+   </div>
+   <p class="note">独立创作原型。尺寸含图纸、公式推算和 CAD 参考值，尚未实物测量。价格为演示估算，提交核价不会扣款、锁定库存或发货。双击项目里的「体验双端沙盘.command」可分别体验买家和商家流程。</p>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><b>一块世界</b><a href="library.html">造物世界</a><a href="照片工坊.html">照片工坊</a><a href="street.html?play=passport">造物护照</a><a href="#">回到顶部 ↑</a></footer>
+<script src="vendor/icons.js"></script>
+<script src="web/street-paths.js"></script>
+<script src="web/street-start.js"></script>
+</body></html>

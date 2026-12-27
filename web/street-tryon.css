@@ -1,0 +1,153 @@
+/* A warm photographic workbench, scoped to the shared dialog. */
+#pop.toPop{
+ --to-ink:#15333f;--to-muted:#536d74;--to-teal:#026e69;--to-line:#dfe7e6;--to-pale:#e6f6f1;
+ width:1160px;max-width:min(96vw,calc(100vw - 18px));max-height:95dvh;color:var(--to-ink)
+}
+.toPop>.head{padding:15px 21px 12px;border-bottom:1px solid var(--to-line)}
+.toPop>.head h2{display:flex;align-items:center;gap:11px}
+.toPop>.head h2:after{content:"本机预览";display:inline-block;font-size:11px;letter-spacing:.03em;font-weight:650;background:var(--to-pale);color:var(--to-teal);border-radius:7px;padding:3px 8px}
+.toPop>.body{padding:0}
+#toDesk{display:grid;grid-template-columns:minmax(0,1fr) 296px;align-items:stretch}
+#toDesk button{font-size:13px;min-height:36px;line-height:1.25;padding:8px 11px;white-space:nowrap;border-radius:10px;gap:6px;background:#edf2f3;box-shadow:none}
+#toDesk button svg{width:17px;height:17px}
+#toDesk button[aria-pressed=true],#toDesk .toPick{background:var(--to-teal);color:white}
+#toDesk button:focus-visible,#toDesk input:focus-visible,#toDesk select:focus-visible,#toDesk summary:focus-visible{outline:3px solid #56d0bf;outline-offset:2px}
+#toDesk small,#toDesk .toMeta{color:var(--to-muted);font-size:12px;line-height:1.52}
+.toStage{display:flex;flex-flow:column;gap:10px;min-width:0;min-height:0;padding:14px 16px 12px;background:#f7f9f8;border-right:1px solid var(--to-line)}
+.toTop,.toTools,.toActions,.toMeta,.toLine,.toNudge,.toRotate,.toPlan,.toSwitch{display:flex;align-items:center;gap:8px}
+.toTop,.toTools,.toMeta,.toLine,.toPlan{justify-content:space-between}
+.toSource{display:flex;align-items:baseline;gap:9px}
+.toActions{flex:none}
+#toFrame{
+ position:relative;min-width:0;min-height:250px;height:clamp(300px,58dvh,570px);flex-grow:1;
+ display:grid;place-items:center;overflow:hidden;border-radius:14px;background:radial-gradient(#c7d4d366 .85px,transparent .85px) 0 0/14px 14px,#e5ebeb;
+ contain:size layout;isolation:isolate
+}
+#toBoard{position:relative;line-height:0;max-width:100%;max-height:100%;box-shadow:0 2px 20px #12303116;background:white}
+#toBoard canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#toInk{cursor:grab;outline:none}
+#toInk:active{cursor:grabbing}
+#toInk:focus-visible{outline:3px solid #56d0bf;outline-offset:-3px}
+.toMarking #toInk{cursor:crosshair}
+#toWait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#28464c;font-size:14px;font-weight:700;background:#eff5f5ef}
+#toWait:before{content:"";display:block;width:27px;height:27px;border-radius:50%;border:3px solid #ccdfdb;border-top-color:var(--to-teal);animation:toSpin .9s linear infinite}
+@keyframes toSpin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#toWait:before{animation:none}}
+#toTip{min-width:0;line-height:1.4;margin:0;font-size:13px;color:var(--to-muted)}
+.toMarking #toTip{color:var(--to-teal);font-weight:720}
+.toSide{padding:20px 17px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.toMeta label,.toLine b{color:var(--to-ink);font-weight:700}
+.toMeta label,.toLine,.toLine output{font-size:14px}
+#toCount{font-weight:600;letter-spacing:.02em;color:var(--to-muted)}
+#toWork{display:block;width:100%;font-size:15px;font-weight:720;letter-spacing:.005em;background:white;border:1px solid #ccd8d9;margin:8px 0 12px;min-height:42px;border-radius:10px;padding:5px 9px;text-overflow:ellipsis}
+#toWork:disabled{opacity:1;-webkit-text-fill-color:var(--to-ink)}
+.toSize{display:grid;grid-template-columns:1.25fr 1fr;background:#eff6f4;border-radius:12px;padding:12px 11px;line-height:1.4}
+.toSize>span{display:block;font-size:12px;color:var(--to-muted)}
+.toSize>span+span{border-left:1px solid #cedfda;padding-left:12px}
+.toSize b{display:block;font-size:16px;font-variant-numeric:tabular-nums;margin-top:4px;color:var(--to-teal);letter-spacing:-.025em}
+.toSize i{font-style:normal;font-size:11px;letter-spacing:0;font-weight:600}
+.toLine output,#toTiltOut{font-variant-numeric:tabular-nums;color:var(--to-teal);font-weight:690}
+.toRotate,.toMove{margin-top:9px}
+#toDesk .toArrow{padding:0;width:37px;height:37px;flex:none;font-family:system-ui,sans-serif;font-size:19px;font-weight:540;color:var(--to-ink);border:1px solid var(--to-line);background:#f7faf9}
+#toDesk .toNudge .toArrow{min-height:33px;width:35px;height:35px}
+.toNudge{gap:4px}
+.toRotate input{width:100%;flex:1;min-width:0;margin:0;height:35px;cursor:pointer;accent-color:var(--to-teal)}
+.toConfidence{border-top:1px solid var(--to-line);padding-top:10px;margin-top:15px;gap:3px}
+#toStatus{font-size:13px;display:flex;align-items:center;gap:6px}
+#toStatus:before{content:"";display:inline-block;width:8px;height:8px;background:#0a9b79;border-radius:50%;flex:none}
+#toStatus[data-quality=fair]:before{background:#c58b18}
+#toStatus[data-quality=low]:before{background:#ce4e23}
+#toDesk .toLink{background:#e7f4ef;color:var(--to-teal);font-size:12px;min-height:30px;border-radius:9px}
+#toAdvanced{margin-top:11px;border:0;font-size:13px;color:var(--to-muted)}
+#toAdvanced summary{font-size:13px;font-weight:650;cursor:pointer;padding:4px 0}
+#toAdvanced summary::marker{color:var(--to-teal)}
+#toTiltOut{float:right}
+#toLight{margin-top:7px}
+#toDesk .toNote,#toFeedback{font-size:12px;line-height:1.62;border-radius:10px;margin:11px 0 0;padding:10px 11px;background:#f2f6f5;color:#456067}
+#toDesk .toNote.toWarn,#toFeedback{background:#fff3e3;color:#8c470d}
+#toFeedback{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);margin:0;max-width:calc(100% - 16px);width:max-content;box-shadow:0 6px 16px #14363621;font-weight:600;pointer-events:none}
+#toFeedback[data-status=ok]{background:var(--to-pale);color:var(--to-teal)}
+#toStep{font-weight:700;color:var(--to-teal);font-variant-numeric:tabular-nums}
+.toPlan{gap:19px;margin:19px 4px 22px 12px}
+.toPaperDiagram{position:relative;display:grid;place-items:center;flex:none;width:74px;height:53px;background:#f2faf6;border:1.5px dashed var(--to-teal);border-radius:2px;font-size:12px;font-weight:750;color:var(--to-teal)}
+.toShort .toPaperDiagram{width:53px;height:74px;margin:0 10px}
+#toDesk .toPaperDiagram button{position:absolute;display:block;min-height:0;height:22px;width:22px;padding:0;background:#ddebe8;border:2px solid white;border-radius:50%;font-size:12px;opacity:1}
+#toDesk .toPaperDiagram button:enabled{background:#183e4a;color:white}
+#toDesk .toPaperDiagram button[aria-pressed=true]{background:var(--to-teal);box-shadow:0 0 0 2px #88dfd0}
+.toPaperDiagram button:nth-child(1){top:-12px;left:-12px}
+.toPaperDiagram button:nth-child(2){top:-12px;right:-12px}
+.toPaperDiagram button:nth-child(3){bottom:-12px;right:-12px}
+.toPaperDiagram button:nth-child(4){bottom:-12px;left:-12px}
+.toSwitch{margin-top:8px;gap:5px}
+#toDesk .toSwitch button{flex:1;padding:9px 5px;font-size:12px}
+#toMark>small{display:block;margin-top:14px}
+#toDesk .toLegal{grid-column:1/-1;color:var(--to-muted);margin:0;padding:12px 18px;border-top:1px solid var(--to-line);font-size:12px;line-height:1.55}
+.toLegal span{margin-left:6px}
+#pop.toPop .foot{border-top:1px solid var(--to-line);box-shadow:none;padding:12px 17px 14px;align-items:center}
+#pop.toPop .foot button{flex:none;min-height:42px}
+#pop.toPop .foot .sun{margin-left:auto;min-width:177px;box-shadow:none}
+@media(max-width:940px){
+ #toDesk{grid-template-columns:minmax(0,1fr) 266px}
+ .toSide{padding:15px 12px}
+ .toStage{padding:12px}
+ .toSource{flex-direction:column;gap:0}
+ .toTop{gap:4px}
+ .toSize{padding:10px 8px}
+ .toSize b{font-size:15px}
+}
+@media(max-width:760px){
+ #pop.toPop{width:610px;border-radius:19px;max-height:96dvh}
+ .toPop>.head{padding:10px 13px}
+ .toPop>.head h2{font-size:17px;gap:7px}
+ #toDesk{grid-template-columns:minmax(0,1fr)}
+ .toStage{border-right:0;border-bottom:1px solid var(--to-line);gap:8px;padding:9px 10px}
+ #toFrame{height:clamp(212px,min(65vw,42dvh),390px);min-height:0;border-radius:11px}
+ #toDesk.toPortrait #toFrame{height:clamp(264px,50dvh,540px)}
+ #toDesk button{padding:8px;font-size:12px;min-height:35px}
+ .toTop .toActions,.toTools .toActions{gap:4px}
+ #toTip{font-size:12px}
+ .toSide{padding:13px 15px;gap:12px}
+ #toItem{display:grid;grid-template-columns:minmax(0,1fr) 1.45fr;gap:3px 9px;align-items:center}
+ #toWork{min-height:37px;margin:0;font-size:13px}
+ .toSize{grid-column:1/-1;display:flex;justify-content:space-evenly;align-items:center;gap:9px;padding:8px 5px;margin-top:5px}
+ .toSize>span{display:flex;flex-direction:row;align-items:baseline;gap:6px;font-size:11px}
+ .toSize b{font-size:14px;margin:0}
+ #toDesk .toNudge .toArrow{width:44px}
+ .toRotate,.toMove{margin-top:5px}
+ .toConfidence{margin-top:10px;padding-top:7px}
+ #toAdvanced{margin-top:6px}
+ #toDesk .toNote{margin-top:6px;padding:7px 9px}
+ .toPlan{margin:16px 4px 17px 12px;gap:21px}
+ #toMark>small{margin-top:8px}
+ .toLegal span{margin-left:0}
+ #toDesk .toLegal{padding:10px 15px}
+ #pop.toPop .foot{padding:9px 12px;gap:7px}
+ #pop.toPop .foot button{flex:1;padding-inline:8px}
+ #pop.toPop .foot .sun{min-width:132px}
+}
+@media(max-width:370px){
+ #toDesk button{padding-inline:7px}
+ #toDesk .toNudge .toArrow{width:38px}
+ #toDesk .toActions button svg{display:none}
+ .toSide{padding-inline:10px}
+ .toSize>span{flex-direction:column;gap:2px}
+ .toPop>.head h2:after{display:none}
+ #toDesk .toMeta label{font-size:12px}
+}
+@media(max-height:550px) and (min-width:620px){
+ #pop.toPop{width:1140px;max-height:98dvh}
+ #toDesk{grid-template-columns:minmax(0,1fr) 258px}
+ #toFrame,#toDesk.toPortrait #toFrame{grid-row:2;grid-column:1/-1;height:clamp(142px,calc(98dvh - 164px),345px);min-height:0}
+ .toPop>.head{position:static;padding:6px 12px}
+ .toStage{position:sticky;top:0;align-self:start;padding:8px;gap:5px;display:grid;grid-template-columns:auto 1fr}
+ .toTop,.toTools{grid-row:1}
+ .toTools{justify-content:flex-end}
+ .toSource{display:none}
+ #toTip{font-size:11px;text-align:center;flex:1}
+ #pop.toPop .foot{padding-top:6px;padding-bottom:6px}
+ #pop.toPop .foot button{min-height:36px}
+}
+@media(max-height:550px) and (min-width:620px) and (max-width:774px){
+ #toTip{display:none}
+ #toDesk .toActions button svg{display:none}
+}

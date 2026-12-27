@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>街区联机与接单 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/街区联机与接单.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>街区联机与接单</h1>
+<p>两位玩家可以同时进街区、看见对方走动、改建同一栋楼。服务端保存已提交的作品和待核价单。<strong>申请还需商家核对库存、费用、实拼和配送条件。没有接入支付、分账、发货或机器人。</strong></p>
+<h2 id="chapter-1">让两台设备一起玩</h2>
+<p>Mac 可直接双击根目录的「启动共建.command」，保持打开的终端运行。使用命令行启动时，需要 Node.js 18 或以上版本，在项目根目录执行以下命令。无需安装 npm 包。</p>
+<pre><code class="language-sh">node scripts/street-server.cjs --lan
+</code></pre>
+<ol>
+<li>主机浏览器打开终端列出的 <code>/street.html</code> 地址，保持终端运行。旧工坊保留在同一地址的 <code>/index.html</code>。直接双击 HTML 可离线搭建和导出，无法提交给商家。不同网址的浏览器存档独立，可通过模组 JSON 搬迁作品。</li>
+<li>在街区点「邀请好友」，把完整链接私发给同网伙伴。伙伴打开链接后可加入。邀请链接末尾的 <code>#street=…</code> 是房间钥匙，请自己留存。同一浏览器再次打开无钥匙的主地址时，优先返回自己创建的街区。新设备首次打开主地址会创建另一条街。重启同一份资料目录后，原链接仍能使用。若主机 IP 或端口改变，请用新地址替换链接中 <code>#</code> 前的部分。</li>
+<li>两人分别走动和编辑，确认另一端看到变化。一次保存提交一块地的全量布局。若两人从同一版本提交，先保存的一份生效。后提交者应核对最新版后再改。网络中断后页面自动重连，断线期间不要假定改动已保存。</li>
+<li>选择已保存的作品，核对版本、套数和金额后提交。收到 <code>BS-</code> 开头的订单号及保密回执，才表示服务端已收件。可按下节在主机查单。</li>
+</ol>
+<p><strong>只在可信网络中启用联机。</strong> 省略 <code>--lan</code> 时只监听 <code>127.0.0.1:8787</code>，可开两个窗口测试。加 <code>--lan</code> 后仅接受本机及与接入网卡同子网的私有 IPv4 客户端。多网卡、VPN 或邀请地址不合适时，用 <code>--host 192.168.1.20 --port 8787</code> 替代 <code>--lan</code>，将示例 IP 换成本机实际的 Wi-Fi 地址。找不到私网地址会回到仅本机模式。若另一台设备无法连接，检查是否同子网、路由器是否隔离访客、主机是否允许该端口的局域网连接。</p>
+<p>此服务使用明文 HTTP，未做实名、角色隔离或公网上线防护。持有链接者均可改建整条街和提交申请。请勿做公网端口转发。只用昵称，原照片不随玩家状态上传。回执与邀请链接都应妥善保管。</p>
+<h2 id="chapter-2">在主机核价</h2>
+<p>默认资料目录是 <code>~/.brick-street</code>，其中 <code>rooms/</code> 保存街区，<code>orders/</code> 按单保存完整 JSON。也可在启动和查询命令中加入同一个 <code>--data /路径/资料目录</code>。一个目录可同时供一个街区服务和一个<a href="../docs/本机配货台.html">本机配货台</a>使用。请限制目录的读取权限并自行备份，避免多个操作者同时修改同一笔申请。</p>
+<p><strong>先分清两种申请。</strong> 从「材料篮」提交的合单即使只有一款，也按合单规则处理。<code>--pack</code> 输出 <code>brick-basket/v1</code>，每款的 <code>lines[i].doc</code> 是一份单套图纸。合单可抵扣自备件、共用配送费用、在刷新后用原凭证找回回执。商家发出人工报价后，必须通过买家答复和配货台复核流程处理，命令行 <code>--review</code> 会拒绝修改。详见<a href="../docs/材料篮与交付.html">材料篮与交付</a>和<a href="../docs/人工核价往返.html">人工核价往返</a>。第一次练习可以直接用<a href="../docs/双端沙盘.html">双端沙盘</a>。</p>
+<h3>旧版单品申请</h3>
+<p>以下说明针对从单件作品详情直接提交的旧版单品申请。在另一个终端运行。</p>
+<pre><code class="language-sh">node scripts/street-server.cjs --list
+ORDER_ID='把这里换成完整订单号'
+node scripts/street-server.cjs --show &quot;$ORDER_ID&quot;
+node scripts/street-server.cjs --pack &quot;$ORDER_ID&quot; &gt; &quot;$ORDER_ID-单套.json&quot;
+</code></pre>
+<ul>
+<li><code>--show</code> 显示下单时冻结的买家昵称、地块、版本、用料、估价与单套装配包，不打印回执密钥。后续改建不会改写旧订单。</li>
+<li><code>--pack</code> 导出冻结的<strong>单套</strong>模组，可用于<a href="../docs/模拟分拣.html">模拟分拣</a>和装配说明书。多套订单按 <code>items[].total_qty</code> 核对总需求。先处理悬挑提醒、实拼、替代模具与配色复核，再核对可用量和交付费用。</li>
+<li>新单状态为 <code>PENDING_REVIEW</code>。核对完成后，在下列命令中选择一条。前者标为已复核，后者标为已拒绝。每单只处理一次。已复核不代表已付款或进入生产。</li>
+</ul>
+<pre><code class="language-sh">node scripts/street-server.cjs --review &quot;$ORDER_ID&quot; REVIEWED
+node scripts/street-server.cjs --review &quot;$ORDER_ID&quot; DECLINED
+</code></pre>
+<p>同一页面会话重复提交同一请求标识只生成一单。超时后请在原会话使用同一请求重试。刷新、离开再加入或换设备会获得新会话，若没有回执，先请商家按昵称、版本和套数查单，避免重复申请。</p>
+<h2 id="chapter-3">单品演示估价与库存快照</h2>
+<p>默认每件按 ¥0.50 试算，不查在库量。每套独立计算分袋 ¥0.20 × 步数、印刷 ¥3、包装 ¥2、配送 ¥8 和平台 ¥5。材料及上述费用之和除以 0.90，四舍五入到分，差额为创作者份额试算。总额为单套价格乘套数，限 1 至 99 套。<strong>全部固定参数均为演示假设，不代表市场报价或实际收益。</strong></p>
+<p>已有商家价格和库存时，将下列格式的 UTF-8 CSV 放在私有目录。按 <code>element_id</code> 汇总到每个元素一行，单价单位为元，最多两位小数，可用量为非负整数。以下演示数据只覆盖两种元素。</p>
+<pre><code class="language-csv">element_id,unit_price,available
+6382507,2.34,12
+4109995,0.42,66
+</code></pre>
+<pre><code class="language-sh">node scripts/street-server.cjs --data '/请替换/试制街区资料' --stock '/请替换/可供库存.csv' --port 0
+</code></pre>
+<p>启动时读取一次，更新 CSV 后重启。此选项只替换材料单价并核对申请总件数，其他费用仍用演示假设。缺价格时总价为空，缺价格或数量不足均禁止接单。单据不预留、不扣减库存，多笔申请可能争用同一批货，商家需逐笔复核。仓位分拣 CSV 与本表用途不同，不能直接替用。</p>
+<p>建议先按<a href="../docs/材料准确性与出库门槛.html#%E6%8A%8A%E8%87%AA%E5%B7%B1%E7%9A%84%E5%BA%93%E5%AD%98%E7%94%A8%E4%BA%8E%E4%BC%B0%E4%BB%B7">库存快照接入</a>在本机验证，以上命令只监听本机。选择局域网联机前，先确认单价、可供量及库位可以给参与者查看。供应商报价回复另用整数分，不能直接作为库存表。</p>
+<h2 id="chapter-4">街区与单品接口回归测试</h2>
+<p><a href="../web/street-api.js">客户端脚本</a> 提供 <code>window.StreetAPI</code>，以下以 <code>A</code> 代称。网络调用返回 Promise。<code>A.available</code> 仅判断页面协议，普通静态服务器不提供街区接口。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>调用</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A.create(player, lots?)</code>、<code>A.join(token, player)</code></td>
+<td>返回 <code>token, inviteUrl, roomId, selfId, players, lots</code>。可从 <code>A.invite()</code> 读取网址中的钥匙。创建时可传本机作品，缺项由预设建筑和三块空地补齐。</td>
+</tr>
+<tr>
+<td><code>A.move(player)</code>、<code>A.leave()</code></td>
+<td>同步昵称、造型、坐标、朝向和行走状态。在线上限 24 人，约 12 秒无心跳后移出。</td>
+</tr>
+<tr>
+<td><code>A.onchange = fn</code></td>
+<td>回调按 <code>type</code> 分发 <code>players</code>、<code>lot</code> 或 <code>status</code>，状态为 <code>online</code>、<code>reconnecting</code> 或 <code>offline</code>。</td>
+</tr>
+<tr>
+<td><code>A.save({key,name,parts,version})</code></td>
+<td>地块 key 为从 0 起的字符串，版本从 1 递增。成功返回新地块，版本冲突时异常含 <code>code='CONFLICT'</code> 和最新 <code>lot</code>。</td>
+</tr>
+<tr>
+<td><code>A.estimate(parts, quantity)</code>、<code>A.quote(key, version, quantity)</code></td>
+<td>前者同步返回离线演示价，后者由服务端重建装配包、查库存并核价。展示报价后检查 <code>ready</code>、<code>missing</code>。</td>
+</tr>
+<tr>
+<td><code>A.order(key, version, quantity, requestId)</code></td>
+<td>按已确认报价提交。每个购买意图使用独立请求标识，重试沿用原值。省略标识时按地块、版本、套数去重。若收到 <code>REQUOTE</code> 需重新核价确认，<code>SHORTAGE</code> 需处理缺货。</td>
+</tr>
+<tr>
+<td><code>A.receipt(order_id, receipt)</code></td>
+<td>用订单号与密钥查状态，服务端不对外提供订单列表。</td>
+</tr>
+</tbody>
+</table></div>
+<p>报价和订单中的 <code>*_cents</code> 均为人民币分。<code>items</code> 每行包含零件、颜色、设计号、元素号、单套数量 <code>qty</code>、总数量 <code>total_qty</code>、单件价 <code>unit_cents</code> 和全单该行小计 <code>subtotal_cents</code>。服务端自行读取房间最新布局，拒绝客户端传价。</p>
+<p>在项目根目录运行 <code>node scripts/test_server.cjs</code>。测试使用临时目录和本机 HTTP，覆盖双客户端联机、房间隔离、并发保存、断线恢复、版本冻结、重复提交、回执、库存不足与局域网地址限制，不会向商家资料目录写入测试单。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">让两台设备一起玩</a><a href="#chapter-2">在主机核价</a><a href="#chapter-3">单品演示估价与库存快照</a><a href="#chapter-4">街区与单品接口回归测试</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

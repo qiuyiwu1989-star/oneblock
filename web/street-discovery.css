@@ -1,0 +1,56 @@
+#smallGuide{position:fixed;transform:translate(-50%,-100%);border-radius:28px;font-size:13px;padding:8px 10px 8px 14px;min-height:37px;gap:4px;white-space:nowrap;box-shadow:0 5px 12px #081f3c40,0 1px 2px #16392a5c;background:#ffedac;color:#173342}
+#smallGuide:after{position:absolute;content:"";bottom:-7px;width:13px;height:8px;left:calc(50% + var(--twig) - 6px);background:#ffedac;clip-path:polygon(0 0,100% 0,50% 100%)}
+#smallGuide b{color:#a04e1e}#smallGuide svg{width:15px}
+#pop.dcDialog{color:#163a44;max-height:92dvh;width:532px}
+#pop.dcDialog.large{width:704px}
+.dcDialog .body{padding-bottom:3px}
+.dcFind{display:flex;align-items:center;gap:9px;color:#336c77;border-radius:16px;background:#f3f7f8;padding:0 16px;border:1px solid #dae7e9}
+.dcFind:focus-within{box-shadow:0 0 0 3px #1f998425;border-color:#179e88}
+#dcQuery{border:none;outline:0;background:none;box-shadow:none;font-size:16px;padding:13px 0;margin:0;flex:1;min-width:0}
+.dcQuick{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 18px}
+.dcQuick button{min-height:30px;font-size:13px;padding:5px 11px;color:#147767;background:#e2f6ee}
+.dcQuick button:nth-child(odd){background:#fff3d8;color:#84441b}
+.dcGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dcCard{display:block;position:relative;background:#16475d;text-align:left;overflow:hidden;color:white;height:152px;border-radius:18px;padding:0}
+.dcCard img{display:block;width:100%;height:100%;object-fit:cover}
+.dcCard span{position:absolute;inset:0;background:linear-gradient(transparent 19%,#042b3ec9 92%);display:flex;flex-direction:column;justify-content:end;padding:16px;font-size:18px;font-weight:800}
+.dcCard small{font-size:13px;color:white;margin-top:3px}
+.dcCard em{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:2px;border-radius:8px;background:#fef7de;color:#1f4f53;font-size:12px;font-style:normal;padding:2px 4px 2px 8px}
+.dcCard em svg{width:14px}
+#pop p.dcHint{font-size:13px;line-height:1.65;margin:14px 0 1px;color:#597178}
+#dcResults{max-height:50dvh;overflow:auto;margin-top:14px}
+.dcHit,.dcStep{display:flex;text-align:left;width:100%;min-height:57px;gap:14px;background:#fff;color:#113741;padding:10px 14px;font-size:15px}
+.dcHit span,.dcStep span{flex:1}
+.dcHit small,.dcStep small{font-size:13px;font-weight:500;display:block;color:#536b75;margin-top:2px}
+.dcHit svg,.dcStep svg{color:#16817b}
+.dcHit[aria-current=true],.dcStep.taken{background:#e7f6f2}
+.dcBanner{background-size:cover;background-position:center;border-radius:17px;padding:20px;color:#fff}
+.dcBanner small{color:#ffe362;font-weight:750}
+.dcSteps{display:grid;gap:5px;margin-top:12px}
+.dcStep b{width:34px;height:34px;border-radius:11px;background:#e9f0f5;display:grid;place-items:center;font-size:13px}
+.dcStep.taken b{background:#fff}
+.dcStep.go{background:#fff6da}.dcStep.go b{background:#ffda52}
+@media(max-width:620px){
+ #smallGuide{font-size:12px;min-height:34px}
+ .dcDialog .foot button{font-size:13px;padding:7px 10px}
+ .dcDialog .foot svg{display:none}
+ .dcGrid{gap:8px}
+ .dcCard{height:160px}
+ .dcCard span{padding:12px 9px;font-size:15px}
+ .dcCard small{font-size:12px;line-height:1.4;min-height:34px}
+ .dcQuick{gap:4px;justify-content:space-between;margin:10px 0}
+ .dcQuick button{font-size:12px;padding:5px}
+ .dcFind{gap:6px;padding:0 10px}
+ #dcQuery::placeholder{font-size:13px}
+ .dcStep{gap:10px;padding:8px}
+ .dcStep small{font-size:12px}
+}
+.dcDialog :is(.dcStep,.dcHit,.dcCard){white-space:normal}.dcDialog .dcCard span{line-height:1.35}
+.quickBuild{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:2px 0 12px}
+.quickBuild button{color:#176158;background:#def4eb;display:grid;grid-template-columns:auto auto;gap:1px 6px;padding:12px 3px;line-height:1.5}
+.quickBuild button:nth-child(2){color:#714414;background:#fff0d8}
+.quickBuild button:nth-child(3){color:#314881;background:#e3eaff}
+.quickBuild small{grid-column:1/-1;font-weight:500;color:inherit}
+.quickBuild svg{width:17px;justify-self:end}
+.quickBuild b{justify-self:start}
+@media(max-width:510px){.quickBuild button{padding:9px 2px;font-size:13px}.quickBuild small{font-size:11px}.quickBuild{gap:5px}}

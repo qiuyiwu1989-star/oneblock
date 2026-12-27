@@ -1,0 +1,629 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;;style-src &#39;unsafe-inline&#39;;script-src &#39;unsafe-inline&#39;;base-uri &#39;none&#39;;form-action &#39;none&#39;;connect-src &#39;none&#39;;img-src data:"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>分袋复核台 · 6BD3DC1CF89C10433BC4</title><link rel="icon" href="data:,"><style>:root{font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#153c42;--ink:#153c42;--dark:#125d56;--mute:#587579;--border:#d6e3e0;--bg:#f5f8f6;--mint:#e5f5ec;--warm:#fff2d3;--orange:#9c471f;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg)}
+button,input,select{background:white;font:inherit;min-height:40px;line-height:1.35;padding:9px 14px;color:var(--ink);border:1px solid var(--border);border-radius:10px;max-width:100%}
+button,select{cursor:pointer;font-weight:620}
+button:hover:not(:disabled){border-color:#74a99d;background:#f0fbf4}
+button:disabled{color:#9eafad;background:#f7f8f7;cursor:default}
+.dark,.dark:hover:not(:disabled){color:white;background:var(--dark);border-color:var(--dark)}
+.dark:hover:not(:disabled){background:#0b4a43}
+.pale{color:var(--orange);background:#fff4da;border-color:#f3deaa}
+input,select{min-width:0}
+:focus-visible{outline:3px solid #f4b127;outline-offset:2px}
+[hidden],#paper,.mobile{display:none}
+h1,h2,h3,p{margin:0}
+h1{font-size:22px;line-height:1.35}
+h2{font-size:20px;line-height:1.35;letter-spacing:.015em}
+h3{font-size:16px;margin:18px 0 12px}
+p{font-size:13px;color:var(--mute);margin:9px 0 14px;line-height:1.7}
+small{display:block;font-size:12px;color:var(--mute);line-height:1.5}
+#app{width:min(1100px,100%);padding:0 24px 20px;margin:auto}
+header,.brand,.row,.between,.bar,.section,.pager,nav,.tile,.sku,.count,.count>div,.task,.task>div{display:flex;align-items:center;gap:10px}
+header,.between,.pager,.count,.task{justify-content:space-between}
+.row{flex-wrap:wrap;gap:8px}
+header{padding:24px 0;flex-wrap:wrap}
+.brand{gap:13px}
+.brand small,.mono,.bag-list b{font-family:ui-monospace,Menlo,Consolas,monospace}
+.mono{font-size:27px;letter-spacing:.05em}
+.status{background:linear-gradient(105deg,#144849,#116454);padding:20px 24px 17px;border-radius:20px;color:white;box-shadow:0 8px 20px #12332c0a}
+.status h2{font-size:24px;margin-top:3px}
+.status small,.status p{color:#c7e5de}
+.status p{margin:10px 0 0;font-size:12px}
+.status .bad{color:#ffe3a0}
+.section{display:grid;grid-template-columns:2.8fr 1fr 1fr 1fr}
+.section strong,.summary strong{font-size:23px;line-height:1.32;display:block;margin-top:2px}
+.bar,.bar i{border-radius:8px;height:6px}
+.bar{background:#ffffff2b;margin-top:15px;overflow:hidden}
+.bar i{background:#fcd580}
+nav{gap:26px;margin:15px 0 21px;border-bottom:1px solid var(--border)}
+nav button{background:none;color:var(--mute);border:0;border-radius:0;border-bottom:3px solid transparent;padding:13px 1px}
+nav .active{border-color:var(--dark);color:var(--dark)}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.card,dialog{background:white;border-radius:18px;padding:22px;border:1px solid var(--border);box-shadow:0 4px 12px #10352f04}
+aside.card{padding:16px}
+aside select{font-size:12px;padding:5px 9px;min-height:34px}
+#jump{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:14px 0}
+#jump input{padding:7px 9px}
+.bag-list{display:grid;gap:6px}
+.bag-list button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:47px;font-size:14px;padding:8px 10px;background:#fafcfa;border-color:#f2f6f4}
+.bag-list .selected{background:var(--mint);border-color:#70a996;color:#0d6351}
+.pill{font-size:11px;background:#eef1f1;color:#5b7475;border-radius:30px;line-height:1.6;padding:2px 8px;white-space:nowrap;font-weight:650}
+.pill.ok{background:#ddf4e8;color:#0f6b50}
+.pill.warn{background:#fff0d2;color:#98461e}
+.foot,footer{display:block;border-top:1px solid var(--border);padding-top:12px;margin-top:17px}
+.pager{margin-top:13px}
+.pager button{padding:5px 11px;font-size:12px;min-height:34px}
+footer{color:var(--mute);font-size:12px;text-align:center}
+.prompt{padding:13px 15px;background:#edf6f1;border-radius:12px;margin:14px 0 17px}
+.prompt b{color:var(--dark);font-size:14px}
+.lesson{background:#fff1d2;color:#704716;margin:12px 0 0;padding:10px 16px;border-radius:12px;font-size:13px}
+.prompt p{margin:2px 0 0}
+#scan{display:grid;grid-template-columns:2fr 1fr auto;align-items:end;gap:8px;margin-bottom:12px}
+#scan label{display:block;min-width:0;font-size:12px;color:var(--mute);font-weight:660}
+#scan input{width:100%;font-size:16px;margin-top:5px}
+#scan button{height:42px;padding:8px 20px}
+.between .pale{font-size:12px;min-height:34px;padding:6px 10px}
+.tally{padding:1px 0;border-bottom:1px solid var(--border)}
+.tally p{margin:6px 0 17px}
+.count,.task,.check-grid,.labels{padding:10px 0;border-top:1px solid #edf1ef}
+.count>div:last-child{display:flex;align-items:center;gap:6px}
+.count>div:last-child b{text-align:center;min-width:40px;font-size:17px}
+.count button{font-size:20px;min-width:40px;padding:5px}
+.sku{min-width:0;gap:9px;text-align:left;line-height:1.35}
+.sku .image{display:grid;place-items:center;height:46px;width:48px;flex:none;border-radius:11px;background:#f3f6f5}
+.sku svg{width:38px;height:36px;display:block;overflow:visible}
+.unknown{font-size:21px;color:#997124;font-weight:800}
+.sku b{font-weight:680;letter-spacing:.02em}
+.sku small{font-size:11px;font-weight:500;line-height:1.42;overflow-wrap:anywhere}
+.accept{padding:15px 0 6px}
+.accept button{width:100%;min-height:44px}
+#search{width:100%}
+.sku-grid{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{position:relative;min-width:0;padding:11px 7px;justify-content:space-between}
+.tile span{position:absolute;top:7px;right:8px;color:#117554;font-size:12px}
+.tile .sku small{font-size:10.5px}
+.labels{font-size:12px;color:var(--mute);margin-top:15px}
+.check-grid{display:grid;grid-template-columns:2fr repeat(4,1fr);text-align:center;align-items:center;font-size:14px}
+.check-grid>*:first-child{text-align:left}
+.good{color:#0a785b}
+.bad{color:#a3481b}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.summary>div{background:var(--warm);padding:12px 14px;border-radius:12px}
+.task>div:first-child{flex-basis:33%}
+.task>div:last-child{min-width:265px;justify-content:end;gap:5px}
+.task>div:last-child button{min-width:103px;font-family:ui-monospace,monospace;padding:7px}
+.help p{font-size:14px;max-width:65ch}
+dialog{color:var(--ink);width:min(400px,calc(100% - 32px));padding:24px}
+dialog::backdrop{background:#112b36a6}
+dialog .row{justify-content:end;margin-top:20px}
+#notice{display:none;position:fixed;z-index:5;bottom:24px;left:50%;transform:translateX(-50%);padding:11px 16px;background:#142f3b;color:white;font-size:14px;border-radius:13px;box-shadow:0 5px 20px #112b362d;max-width:95%;width:max-content;pointer-events:none}
+#notice.on{display:block}
+@media(max-width:920px){
+ .grid{grid-template-columns:212px minmax(0,1fr);gap:12px}
+ .card{padding:16px}
+ .sku-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app{padding:0 12px 15px}
+ aside.card{padding:13px}
+ .bag-list button{font-size:13px;padding:7px}
+}
+@media(max-width:759px){
+ .grid{display:flex;flex-direction:column}
+ .grid>*{width:100%}
+ .brand{gap:8px}
+ header{padding:14px 0}
+ header .row{flex-basis:100%;justify-content:start}
+ .mobile{display:inline-block;margin-right:auto}
+ .status{border-radius:15px;padding:13px 15px}
+ .status h2{font-size:19px}
+ .section{grid-template-columns:1fr 1fr 1.2fr}
+ .section>div:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+ .section strong{font-size:19px}
+ .status p{font-size:11px}
+ nav{margin:6px 0 12px;justify-content:space-between;gap:6px}
+ nav button{font-size:13px}
+ h2{font-size:17px}
+ h1{font-size:20px}
+ aside.card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px}
+ aside h2,aside .foot{display:none}
+ #jump{margin:0}
+ #jump input{font-size:13px}
+ .bag-list{grid-column:1/-1;display:flex;overflow:auto}
+ .bag-list button{display:grid;flex:none;width:auto;justify-content:center;min-height:38px;gap:3px;padding:5px 9px;font-size:12px}
+ .bag-list .pill{font-size:10px}
+ aside .pager{grid-column:1/-1;margin:1px 0}
+ .between{flex-wrap:wrap;gap:5px}
+ .mono{font-size:22px}
+ .row button{font-size:12px;padding:7px 9px}
+ .sku .image{width:38px;height:40px}
+ .sku svg{width:31px;height:32px}
+ .count>div:last-child{gap:3px}
+ .count>div:last-child b{min-width:30px}
+ .count button{min-width:33px}
+ .task{flex-wrap:wrap}
+ .task>div:first-child{flex-basis:auto}
+ .task>div:last-child{min-width:0;flex-basis:100%;gap:6px}
+ .task>div:last-child button{min-width:0;font-size:13px}
+ .summary>div{padding:8px 10px}
+ .summary strong{font-size:19px}
+ .check-grid{grid-template-columns:minmax(109px,2.8fr) repeat(4,1fr);font-size:12px}
+ .check-grid .sku .image{display:none}
+ .check-grid .sku small{font-size:10px}
+ .tile{padding:10px 5px}
+ .tile .sku{gap:5px}
+ .tile .sku b{font-size:12px}
+ .tile .sku small{font-size:10px}
+ .tile span{display:none}
+}
+@media(max-width:440px){
+ #app{padding:0 8px 14px}
+ .card{padding:12px}
+ header .row{justify-content:start}
+ .section>div:first-child{display:block}
+ #scan{grid-template-columns:1.7fr .9fr auto;gap:6px}
+ #scan input{font-size:14px;padding:8px}
+ #scan button{font-size:13px;height:40px;padding:7px 14px}
+ .task>div:last-child{justify-content:start}
+ .status p{font-size:12px}
+}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ body{background:white}
+ #app,#notice,dialog{display:none!important}
+ #paper{display:block}
+ #paper:empty::before{content:'请先完成清点，再从「错袋与补拣」中选择「打印复核单」。'}
+ #paper section{width:184mm;break-after:page;break-inside:avoid}
+ #paper section:last-child{break-after:auto}
+ #paper h2{font-size:17pt;margin:2mm 0}
+ #paper p,#paper footer{font-size:9pt;margin:2mm 0}
+ #paper table{width:100%;border-collapse:collapse;font-size:9pt}
+ #paper td{border:.2mm solid #849595;text-align:center;height:8mm;white-space:nowrap;padding:1mm}
+ #paper thead td{background:#edf6f1;font-weight:750}
+}
+</style></head><body><div id="app"></div><dialog id="confirm"></dialog><div id="notice" role="status"></div><div id="paper"></div><input type="file" accept=".json,application/json" hidden id="file"><noscript>请在允许本机脚本的浏览器里打开复核台。</noscript><script type="application/json" id="plan">{"format":"brick-recount-plan/v1","batch":"6BD3DC1CF89C10433BC4","bags":[{"id":"01-01-002","revision":"a7e9d985","target":[["4211210",2]]},{"id":"01-01-003","revision":"a7e9d985","target":[["301024",2],["300424",2]]},{"id":"01-01-004","revision":"a7e9d985","target":[["301023",1]]},{"id":"02-01-001","revision":"32a4e7fc","target":[["6382507",1]]},{"id":"02-01-002","revision":"32a4e7fc","target":[["300323",1]]},{"id":"02-01-003","revision":"32a4e7fc","target":[["300323",1]]},{"id":"02-01-004","revision":"32a4e7fc","target":[["300324",1]]},{"id":"02-01-005","revision":"32a4e7fc","target":[["302021",1]]}],"catalog":[{"code":"300323","id":"3003","w":2,"l":2,"plates":3,"stud":true,"color":1,"hex":"#0055BF","title":"蓝 砖块 2×2"},{"code":"300324","id":"3003","w":2,"l":2,"plates":3,"stud":true,"color":14,"hex":"#F2CD37","title":"黄 砖块 2×2"},{"code":"300424","id":"3004","w":1,"l":2,"plates":3,"stud":true,"color":14,"hex":"#F2CD37","title":"黄 砖块 1×2"},{"code":"301023","id":"3010","w":1,"l":4,"plates":3,"stud":true,"color":1,"hex":"#0055BF","title":"蓝 砖块 1×4"},{"code":"301024","id":"3010","w":1,"l":4,"plates":3,"stud":true,"color":14,"hex":"#F2CD37","title":"黄 砖块 1×4"},{"code":"302021","id":"3020","w":2,"l":4,"plates":1,"stud":true,"color":4,"hex":"#C91A09","title":"红 薄板 2×4"},{"code":"4211210","id":"3003","w":2,"l":2,"plates":3,"stud":true,"color":70,"hex":"#582A12","title":"红棕 砖块 2×2"},{"code":"6382507","id":"91405","w":16,"l":16,"plates":1,"stud":true,"color":378,"hex":"#A0BCAC","title":"沙绿 薄板 16×16"}],"total":12,"self":1,"practice":true}</script><script>// A separate blind count. No first pick data or credentials enter this model.
+;(function(root){
+'use strict'
+const check=(ok,msg='这份复核记录格式有误，原记录保持不变。')=>{if(!ok)throw Error(msg)}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+const number=n=>Number.isSafeInteger(n)&&n>=0
+const keys=(v,names)=>v&&typeof v==='object'&&same(Object.keys(v).sort(),names.split(' ').sort())
+const code=k=>typeof k==='string'&&(k==='?'||/^[1-9][0-9]{5,6}$/.test(k))
+const total=pairs=>pairs.reduce((n,[,v])=>n+v,0)
+const pairs=m=>Array.from(m).sort(([a],[b])=>a<b?-1:a>b?1:0)
+const LIMIT=250000
+function checkedRows(a){
+ check(Array.isArray(a)&&a.length<=4096)
+ const seen=new Set()
+ for(const r of a){
+   check(Array.isArray(r)&&r.length===2&&code(r[0])&&!seen.has(r[0])&&number(r[1])&&r[1]>0&&r[1]<=9999)
+   seen.add(r[0])
+ }
+ check(total(a)<=9999)
+ return pairs(new Map(a))
+}
+function create(plan){
+ check(plan.format==='brick-recount-plan/v1'&&/^[A-F0-9]{20}$/.test(plan.batch)&&number(plan.total)&&plan.total>0&&plan.total<=LIMIT)
+ const tags=new Set(),catalog=new Map(plan.catalog.map(r=>[r.code,r]))
+ let expected=0
+ const bags=plan.bags.map(b=>{
+   check(/^\d{2}-\d{2}-\d{3,4}$/.test(b.id)&&!tags.has(b.id))
+   tags.add(b.id)
+   const target=checkedRows(b.target)
+   check(target.length&&target.every(([k])=>k!=='?'&&catalog.has(k)))
+   expected+=total(target)
+   return {...b,target}
+ })
+ check(expected===plan.total)
+ let states=bags.map(()=>({n:0,first:null,last:null,draft:[]}))
+ let currentTotal=0,firstTotal=0,lastTotal=0
+ const state=i=>{check(number(i)&&states[i],'请核对袋号。');return states[i]}
+ const working=i=>{const s=state(i);check(s.draft!==null,'已交卷。请先选择重新清点。');return s}
+ function change(i,k,by){
+   const s=working(i),rows=new Map(s.draft)
+   check(code(k),'输入本单元素号，或将无法识别的件登记到待辨认区。')
+   check(Number.isSafeInteger(by)&&by!==0,'每次录入 1 到 9999 件。')
+   const next=(rows.get(k)||0)+by
+   check(next>=0&&next<=9999&&total(s.draft)+by<=9999,'单袋登记须在 0 至 9999 件之间。')
+   check(currentTotal+by<=LIMIT&&firstTotal+(s.n===0?by:0)<=LIMIT,'已达复核台容量，请核对实物数量。')
+   if(next)rows.set(k,next);else rows.delete(k)
+   check(rows.size<=4096,'请核实本袋的元素号。')
+   s.draft=pairs(rows)
+   currentTotal+=by
+   if(!s.n)firstTotal+=by
+ }
+ function commit(i){
+   const s=working(i)
+   const n=lastTotal-total(s.last||[])+total(s.draft)
+   check(n<=LIMIT&&s.n<999999,'登记总数超过本机复核范围。请先核对上一次登记。')
+   lastTotal=n
+   if(!s.n)s.first=s.draft
+   s.last=s.draft;s.draft=null;s.n++
+   return status(i)
+ }
+ function reopen(i){
+   const s=state(i)
+   check(s.draft===null,'请先完成当前清点。')
+   currentTotal-=total(s.last)
+   s.draft=[]
+ }
+ function status(i){
+   const s=state(i)
+   return s.draft!==null?(s.n?'重数中':s.draft.length?'登记中':'未清点'):same(s.last,bags[i].target)?'相符':'有差异'
+ }
+ function detail(i){
+   const s=state(i),target=new Map(bags[i].target),last=new Map(s.last),first=new Map(s.first)
+   check(s.draft===null,'交卷后方可查看本袋差异。')
+   const ids=new Set([...target.keys(),...last.keys(),...first.keys()])
+   return Array.from(ids,key=>{
+     const need=target.get(key)||0,got=last.get(key)||0
+     return {key,need,first:first.get(key)||0,got,diff:got-need}
+   })
+ }
+ function summary(){
+   let counted=0,ok=0,actual=0
+   for(let i=0;i<bags.length;i++){
+     const s=states[i]
+     if(s.draft!==null)continue
+     counted++;actual+=total(s.last)
+     if(status(i)==='相符')ok++
+   }
+   return {actual,ok,counted,bad:counted-ok,pending:bags.length-counted}
+ }
+ // Match within the same element only. Quantities may split between several
+ // bags. A same-colour or same-shape substitution is never inferred.
+ function settle(){
+   check(!summary().pending,'先清点所有袋，再核对错袋与补件。')
+   const by=new Map()
+   for(let i=0;i<bags.length;i++)for(const {key,diff} of detail(i)){
+     if(!diff)continue
+     if(!by.has(key))by.set(key,{surplus:[],missing:[]})
+     by.get(key)[diff>0?'surplus':'missing'].push({i,n:Math.abs(diff)})
+   }
+   let move=0,take=0,remove=0,identify=0
+   const tasks=[]
+   for(const [key,{surplus,missing}] of by){
+     let a=0
+     for(const dest of missing){
+       while(dest.n&&a<surplus.length){
+         const src=surplus[a],n=Math.min(src.n,dest.n)
+         tasks.push({key,what:'挪回',from:src.i,to:dest.i,n})
+         dest.n-=n;src.n-=n;move+=n
+         if(!src.n)a++
+       }
+       if(dest.n){
+         tasks.push({key,what:'补拣',from:null,to:dest.i,n:dest.n})
+         take+=dest.n
+       }
+     }
+     for(const src of surplus.slice(a)){
+       tasks.push({key,what:key==='?'?'辨认':'移出',from:src.i,to:null,n:src.n})
+       if(key==='?')identify+=src.n;else remove+=src.n
+     }
+   }
+   const rank={辨认:0,挪回:1,补拣:2,移出:3}
+   tasks.sort((a,b)=>rank[a.what]-rank[b.what])
+   return {move,take,remove,identify,tasks}
+ }
+ function snapshot(){
+   return JSON.stringify({format:'brick-recount/v1',dry_run:true,batch:plan.batch,
+     counts:states.map((s,i)=>[bags[i].id,s.n,s.first,s.last,s.draft])})
+ }
+ function restore(text){
+   check(typeof text==='string'&&text.length<=32*1024*1024,'只支持 32 MB 内的复核记录。')
+   let v
+   try{v=JSON.parse(text)}catch{throw Error('请选择复核台导出的 JSON 文件。')}
+   check(keys(v,'format dry_run batch counts')&&v.dry_run===true&&v.format==='brick-recount/v1','仅接受本机复核台的记录文件。')
+   check(v.batch===plan.batch,'批次不符。请确认订单、报价和图纸版本。')
+   check(Array.isArray(v.counts)&&v.counts.length===bags.length)
+   let nNow=0,nFirst=0,nLast=0
+   const restored=v.counts.map((row,i)=>{
+     check(Array.isArray(row)&&row.length===5&&row[0]===bags[i].id&&number(row[1])&&row[1]<=999999)
+     const [,n,a,b,d]=row
+     check(n>0||(a===null&&b===null&&d!==null))
+     const first=n?checkedRows(a):null,last=n?checkedRows(b):null,draft=d===null?null:checkedRows(d)
+     if(n===1)check(same(first,last))
+     nNow+=total(draft||last)
+     nFirst+=total(first||draft)
+     nLast+=total(last||[])
+     return {n,first,last,draft}
+   })
+   check(nNow<=LIMIT&&nFirst<=LIMIT&&nLast<=LIMIT)
+   states=restored;firstTotal=nFirst;currentTotal=nNow;lastTotal=nLast
+ }
+ const toCSV=rows=>'\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n'
+ function csv(tasks=false){
+   const m=settle()
+   const head=tasks?['模拟批次','动作','取自','放入','元素号','数量','款式','颜色编号']:
+     ['模拟批次','袋号','图纸版本','元素号','款式','颜色编号','应有','首盘','最近复核','多出或缺少','次数','袋状态']
+   const rows=[head],tag='批次 '+plan.batch
+   const ref=key=>[key==='?'?'待辨认':key,catalog.get(key)?.id||'',catalog.get(key)?.color??'']
+   if(tasks){
+     for(const t of m.tasks)rows.push([tag,t.what,t.from===null?'补拣区':'袋 '+bags[t.from].id,t.to===null?'核实区':'袋 '+bags[t.to].id,ref(t.key)[0],t.n,...ref(t.key).slice(1)])
+   }else{
+     for(const [i,b] of bags.entries())for(const m of detail(i)){
+       rows.push([tag,'袋 '+b.id,'版 '+b.revision,...ref(m.key),m.need,m.first,m.got,m.diff,state(i).n,status(i)])
+     }
+   }
+   return toCSV(rows)
+ }
+ return {bags,catalog,state,change,commit,reopen,status,detail,summary,settle,snapshot,restore,csv}
+}
+const api={create}
+if(typeof module!=='undefined'&&module.exports)module.exports=api
+else root.Recount=api
+})(typeof window==='undefined'?globalThis:window)
+
+// Portable blind count. No storage, account, URL inputs or network activity.
+;(function(){
+'use strict'
+const $=s=>document.querySelector(s)
+const plan=JSON.parse($('#plan').textContent),api=Recount.create(plan)
+const {bags,catalog}=api
+let at=0,view='bag',filter='',query='',shelf=0,offset=0,taskPage=0,dirty=false,toast,revision=0,prompt
+const app=$('#app'),modal=$('#confirm')
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const fmt=n=>n.toLocaleString('zh-CN')
+const num=n=>Number(n)
+const keyOf=k=>k==='?'?'待辨认':k
+const total=rows=>rows.reduce((s,[,n])=>s+n,0)
+const button=(id,text,cls='',off=false,extra='')=>'<button type="button" data-action="'+id+'" class="'+cls+'" '+(off?'disabled':'')+' '+extra+'>'+text+'</button>'
+const here=(s,c)=>s===c?'active':''
+const mark=status=>'<span class="pill '+(status==='相符'?'ok':status==='有差异'?'warn':'')+'">'+status+'</span>'
+const brand='<svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#105e57"/><path d="M6 16 22 8 38 16 22 24Z" fill="#ffe099"/><path d="M7 19 20 26 20 38 7 31Z" fill="#81d3b1"/><path d="M23 26 37 19 37 31 23 38Z" fill="white"/><path d="M16 15 20 18 27 12" fill="none" stroke="#105e57" stroke-linecap="round" stroke-width="2.5"/></svg>'
+function msg(s){
+ $('#notice').textContent=s;$('#notice').classList.add('on')
+ clearTimeout(toast);toast=setTimeout(()=>$('#notice').classList.remove('on'),2800)
+}
+function ask(title,text,action,run){
+ prompt=run
+ modal.innerHTML='<h2>'+e(title)+'</h2><p>'+e(text)+'</p><div class="row">'+button('cancel','返回')+button('confirm',action,'dark')+'</div>'
+ modal.showModal()
+}
+function save(name,content,mime){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([content],{type:mime+';charset=utf-8'}))
+ a.download='分袋复核-'+plan.batch+'-'+name
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function art(p){
+ if(!p)return '<div class="unknown">?</div>'
+ const {hex,w,l,plates,stud}=p
+ const size=(w+l)*10,y=w*5+4,h=plates*4.6,x=w*10+2
+ const point=(u,v)=>[x+10*(u-v),y+5*(u+v-w)]
+ const poly=(pts,c,opacity=1)=>'<polygon points="'+pts.map(a=>a.join(',')).join(' ')+'" fill="'+c+'" fill-opacity="'+opacity+'" stroke="#172e3d" stroke-opacity=".22" stroke-width=".6"/>'
+ const U=point(0,0),R=point(l,0),D=point(l,w),L=point(0,w)
+ const low=p=>[p[0],p[1]+h]
+ const left=[L,D,low(D),low(L)],right=[D,R,low(R),low(D)]
+ let body=poly(left,hex)+poly(left,'#081f31',.14)+poly(right,hex)+poly(right,'#11172a',.29)+poly([U,R,D,L],hex)
+ if(stud)for(let j=0;j<w;j++)for(let i=0;i<l;i++){
+   const [a,b]=point(i+.5,j+.5)
+   body+='<g transform="translate('+a+' '+b+')"><ellipse rx="4" ry="2.1" fill="#071832" opacity=".32"/><ellipse cy="-1.8" rx="4.1" ry="2.1" fill="'+hex+'" stroke="#132133" stroke-width=".5" stroke-opacity=".3"/><ellipse cy="-2.4" rx="2.9" ry="1.1" fill="white" opacity=".23"/></g>'
+ }
+ return '<svg aria-hidden="true" viewBox="0 -1 '+(size+4)+' '+(size/2+h+8)+'">'+body+'</svg>'
+}
+function part(code){
+ const p=catalog.get(code)
+ return '<div class="sku"><div class="image">'+art(p)+'</div><div><b>'+keyOf(code)+'</b><small>'+(p?e(p.title):code==='?'?'隔离后核实元素号':'不在供货清单中')+'</small>'+
+    (p?'<small>款 '+e(p.id)+' · 色 '+p.color+'</small>':'')+'</div></div>'
+}
+function header(s){
+ const pct=100*s.counted/bags.length
+ return '<header><div class="brand">'+brand+'<div><h1>分袋复核台</h1><small>'+(plan.practice?'教学':'模拟')+'批次　'+plan.batch+'</small></div></div>'+
+   '<div class="row">'+button('focus','开始清点','mobile')+button('restore','读入记录')+button('snapshot',dirty?'保存进度 •':'保存进度','dark')+'</div></header>'+
+   '<div class="status"><div class="section"><div><small>独立复核　·　离线模拟</small><h2>已盘 '+s.counted+' / '+bags.length+' 袋</h2></div>'+
+   '<div><small>相符</small><strong>'+s.ok+'</strong></div><div><small>差异</small><strong class="'+(s.bad?'bad':'')+'">'+s.bad+'</strong></div>'+
+   '<div><small>已交卷件数</small><strong>'+fmt(s.actual)+'</strong></div></div><div class="bar"><i style="width:'+pct+'%"></i></div>'+
+   '<p>逐袋清点供货件，自备的 '+fmt(plan.self)+' 件不计。进度不会写回原单或自动保存，请在关闭前下载记录。</p></div>'+
+   (plan.practice&&!s.counted?'<div class="lesson">教学练习　点「读入记录」，选择同目录的「错袋首盘.json」，核对后点「错袋与补拣」。</div>':'')+
+   '<nav>'+button('bag','按袋清点',here(view,'bag'))+button('result','错袋与补拣'+(s.bad?' · '+s.bad:''),here(view,'result'))+
+   button('help','操作说明',here(view,'help'))+'</nav>'
+}
+function paging(key,page,n,size){
+ return n>size?'<div class="pager">'+button(key+':'+(page-1),'上一页','',page===0)+'<small>'+(page+1)+' / '+Math.ceil(n/size)+'</small>'+button(key+':'+(page+1),'下一页','',(page+1)*size>=n)+'</div>':''
+}
+function shown(i){
+ const status=api.status(i)
+ return !filter||filter==='count'&&api.state(i).draft!==null||filter==='bad'&&status==='有差异'
+}
+function queue(){
+ const list=bags.map((_,i)=>i).filter(shown)
+ if(offset*9>=list.length)offset=Math.max(0,Math.ceil(list.length/9)-1)
+ return '<aside class="card"><div class="between"><h2>袋号</h2><select aria-label="筛选袋号" id="filter">'+
+   [['','全部'],['count','待交卷'],['bad','有差异']].map(([v,t])=>'<option value="'+v+'" '+(v===filter?'selected':'')+'>'+t+'</option>').join('')+'</select></div>'+
+   '<form id="jump"><input aria-label="查找袋号" id="bagId" maxlength="10" placeholder="输入完整袋号"><button>查找</button></form>'+
+   '<div class="bag-list">'+list.slice(offset*9,offset*9+9).map(i=>button('open:'+i,'<b>'+bags[i].id+'</b>'+mark(api.status(i)),i===at?'selected':'')).join('')+'</div>'+
+   (list.length?'':'<p>暂无匹配的袋。</p>')+paging('offset',offset,list.length,9)+
+   '<small class="foot">款序 − 套号 − 图册步骤。全由自备件完成的步骤没有供货袋。</small></aside>'
+}
+function listing(){
+ const result=plan.catalog.filter(p=>[p.code,p.title,p.id,'色'+p.color].join(' ').toLowerCase().includes(query.toLowerCase().replace('*','×')))
+ return (result.length?'<div class="sku-grid">'+result.slice(shelf*9,shelf*9+9).map(p=>button('one:'+p.code,part(p.code)+'<span>+1</span>','tile')).join('')+'</div>':'<p>没有找到。额外件可在上方输入其元素号。</p>')+paging('shelf',shelf,result.length,9)
+}
+function draft(s){
+ const rows=s.draft
+ return '<div class="prompt"><b>'+(s.n?'本袋重新计数':'先按实物清点')+'</b><p>将同一元素号的积木放在一起。输入编号并按回车，也可点下方图鉴。交卷前隐藏本袋应有数。</p></div>'+
+   '<form id="scan"><label>元素号<input id="element" autocomplete="off" inputmode="numeric" placeholder="输入 6 或 7 位" maxlength="8"></label>'+
+   '<label>件数<input id="amount" inputmode="numeric" value="1" maxlength="5" autocomplete="off"></label><button class="dark">记入</button></form>'+
+   '<div class="between"><h3>本轮实数 · '+total(rows)+' 件</h3>'+button('one:?','无法辨认 +1','pale')+'</div>'+
+   '<div class="tally">'+(rows.length?rows.map(([key,v])=>'<div class="count">'+part(key)+'<div>'+button('less:'+key,'−','','', 'aria-label="减少 '+keyOf(key)+'"')+'<b>'+v+'</b>'+button('one:'+key,'+','','','aria-label="增加 '+keyOf(key)+'"')+'</div></div>').join(''):'<p>尚未记录。空袋也可交卷，需再次确认。</p>')+'</div>'+
+   '<div class="accept">'+button('commit','本袋交卷，核对应有数','dark')+'</div>'+
+   '<div class="between"><h3>本单图鉴</h3><small>点一款，记一件</small></div>'+
+   '<input id="search" placeholder="查元素号、款式、颜色或 2×4" value="'+e(query)+'" aria-label="筛选图鉴"><div id="listing">'+listing()+'</div>'
+}
+function compared(s){
+ return '<div class="between"><h3>第 '+s.n+' 次 · '+total(s.last)+' 件</h3>'+mark(api.status(at))+'</div>'+
+   '<div class="check-grid labels"><span>元素号</span><span>应有</span><span>首盘</span><span>实数</span><span>差异</span></div>'+
+   api.detail(at).map(t=>'<div class="check-grid">'+part(t.key)+'<b>'+t.need+'</b><b>'+t.first+'</b><b>'+t.got+'</b><b class="'+(t.diff?'bad':'good')+'">'+(t.diff>0?'+'+t.diff:t.diff||'✓')+'</b></div>').join('')+
+   '<p>正数为多出，负数为缺少。先清点每一袋，再到「错袋与补拣」核对整个批次。调整过的袋需要重数。</p>'+
+   '<div class="row">'+button('again','重新清点')+button('next',api.summary().pending?'下一待盘袋':'全单差异','dark')+'</div>'
+}
+function bag(){
+ const s=api.state(at),b=bags[at]
+ const [line,copy,step]=b.id.split('-').map(num)
+ return '<div class="grid">'+queue()+'<main class="card"><div class="between"><div><small>第 '+(at+1)+' 袋　图纸 '+b.revision+'</small><h2 class="mono">'+b.id+'</h2></div>'+
+   '<div class="row">'+button('open:'+(at-1),'上一袋','',at===0)+button('open:'+(at+1),'下一袋','',at===bags.length-1)+'</div></div>'+
+   '<p>第 '+line+' 款，第 '+copy+' 套，图册第 '+step+' 步。</p>'+(s.draft===null?compared(s):draft(s))+'</main></div>'
+}
+function task(t){
+ return '<div class="task">'+part(t.key)+'<b>'+t.what+' '+t.n+' 件</b><div>'+
+   (t.from===null?'补拣区':button('open:'+t.from,bags[t.from].id))+' → '+
+   (t.to===null?'核实区':button('open:'+t.to,bags[t.to].id))+'</div></div>'
+}
+function result(s){
+ if(s.pending)return '<section class="card"><h2>还需清点 '+s.pending+' 袋</h2>'+
+   '<p>还有袋未交卷。此时的缺件可能在另一袋里，请先逐袋清点。中途可保存进度。</p>'+button('next','继续清点','dark')+'</section>'
+ const m=api.settle()
+ if(taskPage*12>=m.tasks.length)taskPage=0
+ return '<section class="card"><small>批次 '+plan.batch+'</small><h2>'+(s.bad?'需再查 '+s.bad+' 袋':'全部袋的登记数与清单相符')+'</h2>'+
+   '<p>应有 '+fmt(plan.total)+' 件，登记 '+fmt(s.actual)+' 件。按袋与元素号逐项比较。仅用于本地复核，不改变原配货进度。</p>'+
+   (s.bad?'<div class="summary">'+[['挪回',m.move],['补拣',m.take],['移出',m.remove],['辨认',m.identify]].map(([t,n])=>'<div><small>'+t+'</small><strong>'+fmt(n)+'</strong></div>').join('')+'</div>'+
+   '<div class="prompt"><b>'+(m.identify?'先辨认待查件，补拣数量暂作参考':'先打印或保存调整清单，再动手')+'</b><p>只按一致的元素号匹配。核对每次挪回涉及的两袋。调整后点袋号，选「重新清点」，每个动过的袋都要重新交卷。</p></div>':'')+
+   '<div class="row">'+button('csv','导出实拣单 CSV','dark')+(s.bad?button('tasks','导出调整清单 CSV'):'')+button('print','打印复核单')+'</div>'+
+   (s.bad?'<h3>调整建议 · '+m.tasks.length+' 项</h3>'+m.tasks.slice(taskPage*12,taskPage*12+12).map(task).join('')+paging('taskPage',taskPage,m.tasks.length,12):'<div class="prompt">已按清单逐袋核对。实物颜色、模具和损伤情况另需人工检查。</div>')+'</section>'
+}
+function help(){
+ return '<section class="card help"><h2>请另一位同伴独立清点</h2>'+
+   '<h3>① 对批次，按袋号清点</h3><p>对照发给你的批次号与实物袋签。袋号 01-02-003 代表第 1 款、第 2 套、图册第 3 步。核对供货件，不含玩家自备件。装袋人员的进度不会显示。</p>'+
+   '<h3>② 只记眼前的数量</h3><p>可扫已核实的 6 或 7 位元素号后按回车。也可点图鉴，或手输数量。图形只示意宽度、长度、叠高与颜色。元素号和色号要与料盒标签核对，无法辨认时先单独放好。</p>'+
+   '<h3>③ 全部交卷，再调袋</h3><p>按袋逐项比较应有与实数。错袋可能让总数看起来正确。先保存调整建议，移回实物后将涉及的每一袋重新清点。若拿到新报价或新版本，请重新导出复核台。</p>'+
+   '<h3>④ 离开前点「保存进度」</h3><p>保留这份网页和下载的 JSON。重开相同批次的网页，点「读入记录」继续。CSV 仅供阅读。复核台不联网、不改订单、不报库存、不驱动设备。提交的数字由操作者负责，无法证明实物已复核。</p>'+button('bag','返回清点','dark')+'</section>'
+}
+function print(){
+ const m=api.settle(),s=api.summary()
+ const rows=[]
+ for(const [i,b] of bags.entries()){
+   for(const t of api.detail(i))rows.push([b.id,keyOf(t.key),catalog.get(t.key)?.title||'另核实',t.need,t.first,t.got,t.diff>0?'+'+t.diff:t.diff])
+ }
+ const pages=[]
+ function group(title,heads,list){
+   for(let i=0;i<list.length;i+=24)pages.push({title,heads,items:list.slice(i,i+24)})
+ }
+ group('先核实再调整',['动作','元素号','件数','取自','放入'],m.tasks.map(t=>[t.what,keyOf(t.key),t.n,t.from===null?'补拣区':bags[t.from].id,t.to===null?'核实区':bags[t.to].id]))
+ if(rows.length<=3000)group('实拣单',['袋号','元素号','示意名称','应有','首盘','实数','偏差'],rows)
+ else if(!pages.length)group('复核汇总',['总袋数','应有','实数','相符袋','差异袋'],[[bags.length,plan.total,s.actual,s.ok,s.bad]])
+ if(pages.length>140)throw Error('差异超过 140 页，请改用 CSV 逐项核对。')
+ $('#paper').innerHTML=pages.map((p,i)=>{
+   const row=a=>'<tr>'+a.map(v=>'<td>'+e(v)+'</td>').join('')+'</tr>'
+   return '<section><small>分袋复核台　·　离线模拟　　　'+plan.batch+'　　　 '+(i+1)+' / '+pages.length+'</small><h2>'+p.title+'</h2>'+
+     '<p>应有 '+plan.total+' 件　登记 '+s.actual+' 件　差异 '+s.bad+' 袋　挪回 '+m.move+' 件　补拣 '+m.take+' 件　移出 '+m.remove+' 件　待辨认 '+m.identify+' 件</p>'+
+     '<table><thead>'+row(p.heads)+'</thead><tbody>'+p.items.map(row).join('')+'</tbody></table>'+
+     '<footer>'+(rows.length>3000?'行数较多，明细见实拣单 CSV。':'')+(m.identify?'先辨认待查件，补拣量暂作参考。':'')+'调整后请重数涉及的袋。　　复核人 ______________　　 日期 ______________</footer></section>'
+ }).join('')
+ window.print()
+}
+function show(scroll=false){
+ const s=api.summary()
+ app.innerHTML=header(s)+(view==='bag'?bag():view==='result'?result(s):help())+
+   '<footer>独立模拟　·　图例仅供比对，请按实物包装核对色号和模具。'+(dirty?'　当前更改尚未导出。':'')+'</footer>'
+ if(scroll)window.scrollTo(0,0)
+}
+function changed(){dirty=true;revision++;$('#paper').replaceChildren()}
+function go(i){
+ if(!bags[i])throw Error('没有该供货袋。')
+ at=i;filter='';offset=Math.floor(i/9);shelf=0;query='';view='bag';show()
+ if(innerWidth<760)$('main').scrollIntoView()
+ else window.scrollTo(0,0)
+}
+function entered(code,n,focus){
+ api.change(at,code,n);changed()
+ const old=$('#listing')?.getBoundingClientRect().top
+ show()
+ if(focus)$('#element').focus()
+ else if(Number.isFinite(old)&&old<innerHeight-80&&old>0)window.scrollBy(0,$('#listing').getBoundingClientRect().top-old)
+ msg(keyOf(code)+'　'+(n>0?'+':'')+n+' 件')
+}
+function handle(id){
+ const [key,val]=id.split(':')
+ if(key==='confirm'){const fn=prompt;prompt=null;modal.close();fn?.();return}
+ if(key==='cancel'){prompt=null;modal.close();return}
+ if(key==='snapshot'){
+   save('进度.json',api.snapshot(),'application/json');dirty=false;show()
+   return msg('已请求保存进度，请确认下载成功后再关闭。')
+ }
+ if(key==='restore')return $('#file').click()
+ if(key==='focus'){
+   view='bag';show()
+   $('main').scrollIntoView()
+   return
+ }
+ if(key==='csv'||key==='tasks'){
+   save(key==='csv'?'实拣单.csv':'调整清单.csv',api.csv(key==='tasks'),'text/csv');return
+ }
+ if(key==='print')return print()
+ if(key==='one'||key==='less')return entered(val,key==='one'?1:-1,false)
+ if(key==='commit'){
+   const n=total(api.state(at).draft),i=at
+   return ask('确认 '+bags[i].id+' 袋',n?'你已登记 '+n+' 件，请确认实物已全部清点。提交后将显示应有数。':'当前登记为零。请确认这只供货袋确实为空或未收到。',n?'交卷核对':'确认为空袋',()=>{
+     api.commit(i);changed();show();msg(api.status(i))
+   })
+ }
+ if(key==='again'){
+   const i=at
+   return ask('重数 '+bags[i].id+' 袋','保留首盘与上次实数。本轮从零登记，交卷后才可重新生成调整建议。','开始重数',()=>{
+     api.reopen(i);changed();go(i)
+   })
+ }
+ if(key==='open')return go(num(val))
+ if(key==='next'){
+   for(let j=1;j<=bags.length;j++){
+     const i=(at+j)%bags.length
+     if(api.state(i).draft!==null)return go(i)
+   }
+   view='result';taskPage=0;show(true);return
+ }
+ if(key==='offset')offset=num(val)
+ if(key==='shelf')shelf=num(val)
+ if(key==='taskPage')taskPage=num(val)
+ if(['bag','result','help'].includes(key)){view=key;taskPage=0}
+ show(['bag','result','help','taskPage'].includes(key))
+}
+function safe(fn){try{fn()}catch(err){msg(err.message)}}
+document.addEventListener('click',event=>{
+ const node=event.target.closest('[data-action]')
+ if(node&&!node.disabled)safe(()=>handle(node.dataset.action))
+})
+app.addEventListener('submit',event=>{
+ event.preventDefault()
+ safe(()=>{
+   if(event.target.id==='jump'){
+     const v=$('#bagId').value.trim(),i=bags.findIndex(b=>b.id===v)
+     if(i<0)throw Error('请核对袋号，格式如 01-01-002。')
+     go(i)
+   }else if(event.target.id==='scan'){
+     const code=$('#element').value.trim(),value=$('#amount').value.trim()
+     if(!/^[1-9]\d{0,3}$/.test(value))throw Error('每次输入 1 至 9999 件。')
+     entered(code,Number(value),true)
+   }
+ })
+})
+app.addEventListener('input',event=>{
+ if(event.target.id==='search'){
+   query=event.target.value.trim();shelf=0
+   $('#listing').innerHTML=listing()
+ }
+})
+app.addEventListener('change',event=>{
+ if(event.target.id==='filter'){filter=event.target.value;offset=0;show()}
+})
+$('#file').addEventListener('change',async event=>{
+ const file=event.target.files[0],before=revision
+ event.target.value=''
+ if(!file)return
+ try{
+   if(file.size>32*1024*1024)throw Error('文件大于 32 MB，无法读入。')
+   const text=await file.text()
+   const tmp=Recount.create(plan)
+   tmp.restore(text)
+   const s=tmp.summary()
+   if(before!==revision||modal.open)throw Error('已有新操作，请重新选择文件。')
+   ask('覆盖本页登记？','同批次记录已交 '+s.counted+' 袋，差异 '+s.bad+' 袋。读入会替换本页记录，未保存的更改将丢失。','读入这份记录',()=>{
+     api.restore(text)
+     revision++;dirty=false;$('#paper').replaceChildren()
+     go(Math.max(0,bags.findIndex((_,i)=>api.state(i).draft!==null)))
+     msg('已读入同批次记录。')
+   })
+ }catch(err){msg(err.message)}
+})
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}})
+show()
+})()
+</script></body></html>

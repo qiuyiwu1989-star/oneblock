@@ -1,0 +1,2529 @@
+[
+  {
+    "id": "3005",
+    "family": "Brick",
+    "name": "Brick 1 x 1",
+    "w": 1,
+    "l": 1,
+    "cad": [
+      8.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 7.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3004",
+    "family": "Brick",
+    "name": "Brick 1 x 2",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3065",
+    "family": "Brick",
+    "name": "Brick 1 x 2 without Centre Stud",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "4216",
+    "family": "Brick",
+    "name": "Brick 1 x 2 with Groove",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": true,
+    "plates": 3,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3622",
+    "family": "Brick",
+    "name": "Brick 1 x 3",
+    "w": 1,
+    "l": 3,
+    "cad": [
+      24.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 23.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "2653",
+    "family": "Brick",
+    "name": "Brick 1 x 4 with Groove",
+    "w": 1,
+    "l": 4,
+    "cad": [
+      32.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": true,
+    "plates": 3,
+    "width": 7.8,
+    "length": 31.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3010",
+    "family": "Brick",
+    "name": "Brick 1 x 4",
+    "w": 1,
+    "l": 4,
+    "cad": [
+      32.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 31.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3066",
+    "family": "Brick",
+    "name": "Brick 1 x 4 without Centre Studs",
+    "w": 1,
+    "l": 4,
+    "cad": [
+      32.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 31.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3009",
+    "family": "Brick",
+    "name": "Brick 1 x 6",
+    "w": 1,
+    "l": 6,
+    "cad": [
+      48.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 47.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3067a",
+    "family": "Brick",
+    "name": "Brick 1 x 6 without Centre Studs",
+    "w": 1,
+    "l": 6,
+    "cad": [
+      48.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 47.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3067b",
+    "family": "Brick",
+    "name": "Brick 1 x 6 without Centre Studs with Internal Ribs",
+    "w": 1,
+    "l": 6,
+    "cad": [
+      48.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 47.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3008",
+    "family": "Brick",
+    "name": "Brick 1 x 8",
+    "w": 1,
+    "l": 8,
+    "cad": [
+      64.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 63.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "925",
+    "family": "Brick",
+    "name": "Brick 1 x 8 without Center Studs",
+    "w": 1,
+    "l": 8,
+    "cad": [
+      64.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 63.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "925a",
+    "family": "Brick",
+    "name": "Brick 1 x 8 without Centre Studs with 2 Internal Ribs",
+    "w": 1,
+    "l": 8,
+    "cad": [
+      64.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 63.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "6111",
+    "family": "Brick",
+    "name": "Brick 1 x 10",
+    "w": 1,
+    "l": 10,
+    "cad": [
+      80.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 79.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "6112",
+    "family": "Brick",
+    "name": "Brick 1 x 12",
+    "w": 1,
+    "l": 12,
+    "cad": [
+      96.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 95.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "4217",
+    "family": "Brick",
+    "name": "Brick 1 x 14 with Groove",
+    "w": 1,
+    "l": 14,
+    "cad": [
+      112.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": true,
+    "plates": 3,
+    "width": 7.8,
+    "length": 111.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "2465",
+    "family": "Brick",
+    "name": "Brick 1 x 16",
+    "w": 1,
+    "l": 16,
+    "cad": [
+      128.0,
+      11.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 7.8,
+    "length": 127.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3003",
+    "family": "Brick",
+    "name": "Brick 2 x 2",
+    "w": 2,
+    "l": 2,
+    "cad": [
+      16.0,
+      11.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 15.8,
+    "length": 15.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3002",
+    "family": "Brick",
+    "name": "Brick 2 x 3",
+    "w": 2,
+    "l": 3,
+    "cad": [
+      24.0,
+      11.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 15.8,
+    "length": 23.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3001",
+    "family": "Brick",
+    "name": "Brick 2 x 4",
+    "w": 2,
+    "l": 4,
+    "cad": [
+      32.0,
+      11.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 15.8,
+    "length": 31.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "图纸参考"
+  },
+  {
+    "id": "2456",
+    "family": "Brick",
+    "name": "Brick 2 x 6",
+    "w": 2,
+    "l": 6,
+    "cad": [
+      48.0,
+      11.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 15.8,
+    "length": 47.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3007",
+    "family": "Brick",
+    "name": "Brick 2 x 8",
+    "w": 2,
+    "l": 8,
+    "cad": [
+      64.0,
+      11.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 15.8,
+    "length": 63.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3006",
+    "family": "Brick",
+    "name": "Brick 2 x 10",
+    "w": 2,
+    "l": 10,
+    "cad": [
+      80.0,
+      11.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 15.8,
+    "length": 79.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "2356",
+    "family": "Brick",
+    "name": "Brick 4 x 6",
+    "w": 4,
+    "l": 6,
+    "cad": [
+      48.0,
+      11.2,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 31.8,
+    "length": 47.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "44042",
+    "family": "Brick",
+    "name": "Brick 4 x 6 with Reinforced Underside",
+    "w": 4,
+    "l": 6,
+    "cad": [
+      48.0,
+      11.2,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 31.8,
+    "length": 47.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "6212",
+    "family": "Brick",
+    "name": "Brick 4 x 10",
+    "w": 4,
+    "l": 10,
+    "cad": [
+      80.0,
+      11.2,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 31.8,
+    "length": 79.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "4202",
+    "family": "Brick",
+    "name": "Brick 4 x 12",
+    "w": 4,
+    "l": 12,
+    "cad": [
+      96.0,
+      11.2,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 31.8,
+    "length": 95.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "60033",
+    "family": "Brick",
+    "name": "Brick 4 x 12 with Reinforced Underside",
+    "w": 4,
+    "l": 12,
+    "cad": [
+      96.0,
+      11.2,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 31.8,
+    "length": 95.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "30400",
+    "family": "Brick",
+    "name": "Brick 4 x 18 with Reinforced Underside",
+    "w": 4,
+    "l": 18,
+    "cad": [
+      144.0,
+      11.2,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 31.8,
+    "length": 143.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "4201",
+    "family": "Brick",
+    "name": "Brick 8 x 8",
+    "w": 8,
+    "l": 8,
+    "cad": [
+      64.0,
+      11.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 63.8,
+    "length": 63.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "43802",
+    "family": "Brick",
+    "name": "Brick 8 x 8 with Reinforced Underside",
+    "w": 8,
+    "l": 8,
+    "cad": [
+      64.0,
+      11.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 63.8,
+    "length": 63.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "4204",
+    "family": "Brick",
+    "name": "Brick 8 x 16",
+    "w": 8,
+    "l": 16,
+    "cad": [
+      128.0,
+      11.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 63.8,
+    "length": 127.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "44041",
+    "family": "Brick",
+    "name": "Brick 8 x 16 with Reinforced Underside",
+    "w": 8,
+    "l": 16,
+    "cad": [
+      128.0,
+      11.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 63.8,
+    "length": 127.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "733",
+    "family": "Brick",
+    "name": "Brick 10 x 10",
+    "w": 10,
+    "l": 10,
+    "cad": [
+      80.0,
+      11.2,
+      80.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 79.8,
+    "length": 79.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "700a",
+    "family": "Brick",
+    "name": "Brick 10 x 20 without Underside Studs",
+    "w": 10,
+    "l": 20,
+    "cad": [
+      160.0,
+      11.2,
+      80.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 79.8,
+    "length": 159.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "700b",
+    "family": "Brick",
+    "name": "Brick 10 x 20 with Underside Studs",
+    "w": 10,
+    "l": 20,
+    "cad": [
+      160.0,
+      11.2,
+      80.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 79.8,
+    "length": 159.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "30072",
+    "family": "Brick",
+    "name": "Brick 12 x 24",
+    "w": 12,
+    "l": 24,
+    "cad": [
+      192.0,
+      11.2,
+      96.0
+    ],
+    "grooved_side": false,
+    "plates": 3,
+    "width": 95.8,
+    "length": 191.8,
+    "body": 9.6,
+    "total": 11.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3245a",
+    "family": "Brick",
+    "name": "Brick 1 x 2 x 2",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      20.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 6,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 19.2,
+    "total": 21.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3245c",
+    "family": "Brick",
+    "name": "Brick 1 x 2 x 2 without Understud",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      20.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 6,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 19.2,
+    "total": 21.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "772",
+    "family": "Brick",
+    "name": "Brick 1 x 2 x 2 without Centre Studs",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      20.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 6,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 19.2,
+    "total": 21.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "39266",
+    "family": "Brick",
+    "name": "Brick 1 x 5 x 2",
+    "w": 1,
+    "l": 5,
+    "cad": [
+      40.0,
+      20.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 6,
+    "width": 7.8,
+    "length": 39.8,
+    "body": 19.2,
+    "total": 21.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "14716",
+    "family": "Brick",
+    "name": "Brick 1 x 1 x 3",
+    "w": 1,
+    "l": 1,
+    "cad": [
+      8.0,
+      30.4,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 9,
+    "width": 7.8,
+    "length": 7.8,
+    "body": 28.8,
+    "total": 30.6,
+    "source": "公式估算"
+  },
+  {
+    "id": "22886",
+    "family": "Brick",
+    "name": "Brick 1 x 2 x 3 without Understud",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      30.4,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 9,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 28.8,
+    "total": 30.6,
+    "source": "公式估算"
+  },
+  {
+    "id": "49311",
+    "family": "Brick",
+    "name": "Brick 1 x 4 x 3",
+    "w": 1,
+    "l": 4,
+    "cad": [
+      32.0,
+      30.4,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 9,
+    "width": 7.8,
+    "length": 31.8,
+    "body": 28.8,
+    "total": 30.6,
+    "source": "公式估算"
+  },
+  {
+    "id": "30145",
+    "family": "Brick",
+    "name": "Brick 2 x 2 x 3",
+    "w": 2,
+    "l": 2,
+    "cad": [
+      16.0,
+      30.4,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 9,
+    "width": 15.8,
+    "length": 15.8,
+    "body": 28.8,
+    "total": 30.6,
+    "source": "公式估算"
+  },
+  {
+    "id": "30144",
+    "family": "Brick",
+    "name": "Brick 2 x 4 x 3",
+    "w": 2,
+    "l": 4,
+    "cad": [
+      32.0,
+      30.4,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 9,
+    "width": 15.8,
+    "length": 31.8,
+    "body": 28.8,
+    "total": 30.6,
+    "source": "公式估算"
+  },
+  {
+    "id": "6213",
+    "family": "Brick",
+    "name": "Brick 2 x 6 x 3",
+    "w": 2,
+    "l": 6,
+    "cad": [
+      48.0,
+      30.4,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 9,
+    "width": 15.8,
+    "length": 47.8,
+    "body": 28.8,
+    "total": 30.6,
+    "source": "公式估算"
+  },
+  {
+    "id": "2453a",
+    "family": "Brick",
+    "name": "Brick 1 x 1 x 5 with Hollow Stud",
+    "w": 1,
+    "l": 1,
+    "cad": [
+      8.0,
+      49.6,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 15,
+    "width": 7.8,
+    "length": 7.8,
+    "body": 48.0,
+    "total": 49.8,
+    "source": "公式估算"
+  },
+  {
+    "id": "2453b",
+    "family": "Brick",
+    "name": "Brick 1 x 1 x 5 with Solid Stud",
+    "w": 1,
+    "l": 1,
+    "cad": [
+      8.0,
+      49.6,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 15,
+    "width": 7.8,
+    "length": 7.8,
+    "body": 48.0,
+    "total": 49.8,
+    "source": "公式估算"
+  },
+  {
+    "id": "2454a",
+    "family": "Brick",
+    "name": "Brick 1 x 2 x 5 with Hollow Studs and Asymmetric Inner Ridges",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      49.6,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 15,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 48.0,
+    "total": 49.8,
+    "source": "公式估算"
+  },
+  {
+    "id": "2454b",
+    "family": "Brick",
+    "name": "Brick 1 x 2 x 5 with Blocked Open Studs and Symmetric Inner Ridges",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      49.6,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 15,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 48.0,
+    "total": 49.8,
+    "source": "公式估算"
+  },
+  {
+    "id": "46212a",
+    "family": "Brick",
+    "name": "Brick 1 x 2 x 5 with Hollow Studs without Inner Ridges",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      49.6,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 15,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 48.0,
+    "total": 49.8,
+    "source": "公式估算"
+  },
+  {
+    "id": "88393",
+    "family": "Brick",
+    "name": "Brick 1 x 2 x 5 with Groove",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      49.6,
+      8.0
+    ],
+    "grooved_side": true,
+    "plates": 15,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 48.0,
+    "total": 49.8,
+    "source": "公式估算"
+  },
+  {
+    "id": "3755a",
+    "family": "Brick",
+    "name": "Brick 1 x 3 x 5 without Inner Ridges",
+    "w": 1,
+    "l": 3,
+    "cad": [
+      24.0,
+      49.6,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 15,
+    "width": 7.8,
+    "length": 23.8,
+    "body": 48.0,
+    "total": 49.8,
+    "source": "公式估算"
+  },
+  {
+    "id": "3755b",
+    "family": "Brick",
+    "name": "Brick 1 x 3 x 5 with Inner Ridges",
+    "w": 1,
+    "l": 3,
+    "cad": [
+      24.0,
+      49.6,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 15,
+    "width": 7.8,
+    "length": 23.8,
+    "body": 48.0,
+    "total": 49.8,
+    "source": "公式估算"
+  },
+  {
+    "id": "3754",
+    "family": "Brick",
+    "name": "Brick 1 x 6 x 5",
+    "w": 1,
+    "l": 6,
+    "cad": [
+      48.0,
+      49.6,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 15,
+    "width": 7.8,
+    "length": 47.8,
+    "body": 48.0,
+    "total": 49.8,
+    "source": "公式估算"
+  },
+  {
+    "id": "6056",
+    "family": "Brick",
+    "name": "Brick 2 x 2 x 6 with Groove",
+    "w": 2,
+    "l": 2,
+    "cad": [
+      16.0,
+      59.2,
+      16.0
+    ],
+    "grooved_side": true,
+    "plates": 18,
+    "width": 15.8,
+    "length": 15.8,
+    "body": 57.6,
+    "total": 59.4,
+    "source": "公式估算"
+  },
+  {
+    "id": "3024",
+    "family": "Plate",
+    "name": "Plate 1 x 1",
+    "w": 1,
+    "l": 1,
+    "cad": [
+      8.0,
+      4.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 7.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3023a",
+    "family": "Plate",
+    "name": "Plate 1 x 2 with Flat Pin",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      4.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3023b",
+    "family": "Plate",
+    "name": "Plate 1 x 2",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      4.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3623",
+    "family": "Plate",
+    "name": "Plate 1 x 3",
+    "w": 1,
+    "l": 3,
+    "cad": [
+      24.0,
+      4.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 23.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3710",
+    "family": "Plate",
+    "name": "Plate 1 x 4",
+    "w": 1,
+    "l": 4,
+    "cad": [
+      32.0,
+      4.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 31.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "78329",
+    "family": "Plate",
+    "name": "Plate 1 x 5",
+    "w": 1,
+    "l": 5,
+    "cad": [
+      40.0,
+      4.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 39.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3666",
+    "family": "Plate",
+    "name": "Plate 1 x 6",
+    "w": 1,
+    "l": 6,
+    "cad": [
+      48.0,
+      4.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 47.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3460",
+    "family": "Plate",
+    "name": "Plate 1 x 8",
+    "w": 1,
+    "l": 8,
+    "cad": [
+      64.0,
+      4.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 63.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "4477",
+    "family": "Plate",
+    "name": "Plate 1 x 10",
+    "w": 1,
+    "l": 10,
+    "cad": [
+      80.0,
+      4.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 79.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "60479",
+    "family": "Plate",
+    "name": "Plate 1 x 12",
+    "w": 1,
+    "l": 12,
+    "cad": [
+      96.0,
+      4.8,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 95.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3022",
+    "family": "Plate",
+    "name": "Plate 2 x 2",
+    "w": 2,
+    "l": 2,
+    "cad": [
+      16.0,
+      4.8,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 15.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3021",
+    "family": "Plate",
+    "name": "Plate 2 x 3",
+    "w": 2,
+    "l": 3,
+    "cad": [
+      24.0,
+      4.8,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 23.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3020",
+    "family": "Plate",
+    "name": "Plate 2 x 4",
+    "w": 2,
+    "l": 4,
+    "cad": [
+      32.0,
+      4.8,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 31.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "图纸参考"
+  },
+  {
+    "id": "3795",
+    "family": "Plate",
+    "name": "Plate 2 x 6",
+    "w": 2,
+    "l": 6,
+    "cad": [
+      48.0,
+      4.8,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 47.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3034",
+    "family": "Plate",
+    "name": "Plate 2 x 8",
+    "w": 2,
+    "l": 8,
+    "cad": [
+      64.0,
+      4.8,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 63.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3832",
+    "family": "Plate",
+    "name": "Plate 2 x 10",
+    "w": 2,
+    "l": 10,
+    "cad": [
+      80.0,
+      4.8,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 79.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "2445",
+    "family": "Plate",
+    "name": "Plate 2 x 12",
+    "w": 2,
+    "l": 12,
+    "cad": [
+      96.0,
+      4.8,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 95.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "91988",
+    "family": "Plate",
+    "name": "Plate 2 x 14",
+    "w": 2,
+    "l": 14,
+    "cad": [
+      112.0,
+      4.8,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 111.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "4282",
+    "family": "Plate",
+    "name": "Plate 2 x 16",
+    "w": 2,
+    "l": 16,
+    "cad": [
+      128.0,
+      4.8,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 127.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "11212",
+    "family": "Plate",
+    "name": "Plate 3 x 3",
+    "w": 3,
+    "l": 3,
+    "cad": [
+      24.0,
+      4.8,
+      24.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 23.8,
+    "length": 23.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3031",
+    "family": "Plate",
+    "name": "Plate 4 x 4",
+    "w": 4,
+    "l": 4,
+    "cad": [
+      32.0,
+      4.8,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 31.8,
+    "length": 31.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3032",
+    "family": "Plate",
+    "name": "Plate 4 x 6",
+    "w": 4,
+    "l": 6,
+    "cad": [
+      48.0,
+      4.8,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 31.8,
+    "length": 47.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3035",
+    "family": "Plate",
+    "name": "Plate 4 x 8",
+    "w": 4,
+    "l": 8,
+    "cad": [
+      64.0,
+      4.8,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 31.8,
+    "length": 63.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3030",
+    "family": "Plate",
+    "name": "Plate 4 x 10",
+    "w": 4,
+    "l": 10,
+    "cad": [
+      80.0,
+      4.8,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 31.8,
+    "length": 79.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3029",
+    "family": "Plate",
+    "name": "Plate 4 x 12",
+    "w": 4,
+    "l": 12,
+    "cad": [
+      96.0,
+      4.8,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 31.8,
+    "length": 95.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3958",
+    "family": "Plate",
+    "name": "Plate 6 x 6",
+    "w": 6,
+    "l": 6,
+    "cad": [
+      48.0,
+      4.8,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 47.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3036",
+    "family": "Plate",
+    "name": "Plate 6 x 8",
+    "w": 6,
+    "l": 8,
+    "cad": [
+      64.0,
+      4.8,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 63.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3033",
+    "family": "Plate",
+    "name": "Plate 6 x 10",
+    "w": 6,
+    "l": 10,
+    "cad": [
+      80.0,
+      4.8,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 79.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3028",
+    "family": "Plate",
+    "name": "Plate 6 x 12",
+    "w": 6,
+    "l": 12,
+    "cad": [
+      96.0,
+      4.8,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 95.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3456",
+    "family": "Plate",
+    "name": "Plate 6 x 14",
+    "w": 6,
+    "l": 14,
+    "cad": [
+      112.0,
+      4.8,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 111.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3027",
+    "family": "Plate",
+    "name": "Plate 6 x 16",
+    "w": 6,
+    "l": 16,
+    "cad": [
+      128.0,
+      4.8,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 127.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "3026",
+    "family": "Plate",
+    "name": "Plate 6 x 24",
+    "w": 6,
+    "l": 24,
+    "cad": [
+      192.0,
+      4.8,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 191.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "41539",
+    "family": "Plate",
+    "name": "Plate 8 x 8",
+    "w": 8,
+    "l": 8,
+    "cad": [
+      64.0,
+      4.8,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 63.8,
+    "length": 63.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "728",
+    "family": "Plate",
+    "name": "Plate 8 x 11",
+    "w": 8,
+    "l": 11,
+    "cad": [
+      88.0,
+      4.8,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 63.8,
+    "length": 87.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "92438",
+    "family": "Plate",
+    "name": "Plate 8 x 16",
+    "w": 8,
+    "l": 16,
+    "cad": [
+      128.0,
+      4.8,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 63.8,
+    "length": 127.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "91405",
+    "family": "Plate",
+    "name": "Plate 16 x 16 with Underside Ribs",
+    "w": 16,
+    "l": 16,
+    "cad": [
+      128.0,
+      4.8,
+      128.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 127.8,
+    "length": 127.8,
+    "body": 3.2,
+    "total": 5.0,
+    "source": "公式估算"
+  },
+  {
+    "id": "86996",
+    "family": "Plate",
+    "name": "Plate 1 x 1 x 0.667",
+    "w": 1,
+    "l": 1,
+    "cad": [
+      8.0,
+      8.0,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 2,
+    "width": 7.8,
+    "length": 7.8,
+    "body": 6.4,
+    "total": 8.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "3070a",
+    "family": "Tile",
+    "name": "Tile 1 x 1 without Groove",
+    "w": 1,
+    "l": 1,
+    "cad": [
+      8.0,
+      3.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 7.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "3070b",
+    "family": "Tile",
+    "name": "Tile 1 x 1 with Groove",
+    "w": 1,
+    "l": 1,
+    "cad": [
+      8.0,
+      3.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 7.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "3069a",
+    "family": "Tile",
+    "name": "Tile 1 x 2 without Groove",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      3.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "3069b",
+    "family": "Tile",
+    "name": "Tile 1 x 2 with Groove",
+    "w": 1,
+    "l": 2,
+    "cad": [
+      16.0,
+      3.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 15.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "63864",
+    "family": "Tile",
+    "name": "Tile 1 x 3",
+    "w": 1,
+    "l": 3,
+    "cad": [
+      24.0,
+      3.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 23.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "2431",
+    "family": "Tile",
+    "name": "Tile 1 x 4 with Groove",
+    "w": 1,
+    "l": 4,
+    "cad": [
+      32.0,
+      3.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 31.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "6636",
+    "family": "Tile",
+    "name": "Tile 1 x 6",
+    "w": 1,
+    "l": 6,
+    "cad": [
+      48.0,
+      3.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 47.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "4162",
+    "family": "Tile",
+    "name": "Tile 1 x 8",
+    "w": 1,
+    "l": 8,
+    "cad": [
+      64.0,
+      3.2,
+      8.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 7.8,
+    "length": 63.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "3068a",
+    "family": "Tile",
+    "name": "Tile 2 x 2 without Groove",
+    "w": 2,
+    "l": 2,
+    "cad": [
+      16.0,
+      3.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 15.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "3068b",
+    "family": "Tile",
+    "name": "Tile 2 x 2 with Groove",
+    "w": 2,
+    "l": 2,
+    "cad": [
+      16.0,
+      3.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 15.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "26603",
+    "family": "Tile",
+    "name": "Tile 2 x 3",
+    "w": 2,
+    "l": 3,
+    "cad": [
+      24.0,
+      3.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 23.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "87079",
+    "family": "Tile",
+    "name": "Tile 2 x 4",
+    "w": 2,
+    "l": 4,
+    "cad": [
+      32.0,
+      3.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 31.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "69729",
+    "family": "Tile",
+    "name": "Tile 2 x 6",
+    "w": 2,
+    "l": 6,
+    "cad": [
+      48.0,
+      3.2,
+      16.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 15.8,
+    "length": 47.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "6934",
+    "family": "Tile",
+    "name": "Tile 3 x 6",
+    "w": 3,
+    "l": 6,
+    "cad": [
+      48.0,
+      3.2,
+      24.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 23.8,
+    "length": 47.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "1751",
+    "family": "Tile",
+    "name": "Tile 4 x 4",
+    "w": 4,
+    "l": 4,
+    "cad": [
+      32.0,
+      3.2,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 31.8,
+    "length": 31.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "8165",
+    "family": "Tile",
+    "name": "Tile 4 x 8",
+    "w": 4,
+    "l": 8,
+    "cad": [
+      64.0,
+      3.2,
+      32.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 31.8,
+    "length": 63.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "10202",
+    "family": "Tile",
+    "name": "Tile 6 x 6 with Groove and Underside Studs",
+    "w": 6,
+    "l": 6,
+    "cad": [
+      48.0,
+      3.2,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 47.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "6881a",
+    "family": "Tile",
+    "name": "Tile 6 x 6 without Underside Details",
+    "w": 6,
+    "l": 6,
+    "cad": [
+      48.0,
+      3.2,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 47.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "6881b",
+    "family": "Tile",
+    "name": "Tile 6 x 6 with Underside Details",
+    "w": 6,
+    "l": 6,
+    "cad": [
+      48.0,
+      3.2,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 47.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "6320",
+    "family": "Tile",
+    "name": "Tile 6 x 8",
+    "w": 6,
+    "l": 8,
+    "cad": [
+      64.0,
+      3.2,
+      48.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 47.8,
+    "length": 63.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "48288",
+    "family": "Tile",
+    "name": "Tile 8 x 16",
+    "w": 8,
+    "l": 16,
+    "cad": [
+      128.0,
+      3.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 63.8,
+    "length": 127.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "90498",
+    "family": "Tile",
+    "name": "Tile 8 x 16 Type 2",
+    "w": 8,
+    "l": 16,
+    "cad": [
+      128.0,
+      3.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": 1,
+    "width": 63.8,
+    "length": 127.8,
+    "body": 3.2,
+    "total": 3.2,
+    "source": "公式估算"
+  },
+  {
+    "id": "819",
+    "family": "Baseplate",
+    "name": "Baseplate 8 x 12",
+    "w": 8,
+    "l": 12,
+    "cad": [
+      96.0,
+      3.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "3865",
+    "family": "Baseplate",
+    "name": "Baseplate 8 x 16",
+    "w": 8,
+    "l": 16,
+    "cad": [
+      128.0,
+      3.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "u568",
+    "family": "Baseplate",
+    "name": "Baseplate 8 x 22",
+    "w": 8,
+    "l": 22,
+    "cad": [
+      176.0,
+      3.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "3497",
+    "family": "Baseplate",
+    "name": "Baseplate 8 x 24",
+    "w": 8,
+    "l": 24,
+    "cad": [
+      192.0,
+      3.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "4187",
+    "family": "Baseplate",
+    "name": "Baseplate 8 x 32",
+    "w": 8,
+    "l": 32,
+    "cad": [
+      256.0,
+      3.2,
+      64.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "397",
+    "family": "Baseplate",
+    "name": "Baseplate 10 x 16",
+    "w": 10,
+    "l": 16,
+    "cad": [
+      128.0,
+      3.2,
+      80.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "u1454",
+    "family": "Baseplate",
+    "name": "Baseplate 14 x 20",
+    "w": 14,
+    "l": 20,
+    "cad": [
+      160.0,
+      3.2,
+      112.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "3867",
+    "family": "Baseplate",
+    "name": "Baseplate 16 x 16",
+    "w": 16,
+    "l": 16,
+    "cad": [
+      128.0,
+      3.2,
+      128.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "6850",
+    "family": "Baseplate",
+    "name": "Baseplate 16 x 18",
+    "w": 16,
+    "l": 18,
+    "cad": [
+      144.0,
+      3.2,
+      128.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "210",
+    "family": "Baseplate",
+    "name": "Baseplate 16 x 22",
+    "w": 16,
+    "l": 22,
+    "cad": [
+      176.0,
+      3.2,
+      128.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "3334",
+    "family": "Baseplate",
+    "name": "Baseplate 16 x 24",
+    "w": 16,
+    "l": 24,
+    "cad": [
+      192.0,
+      3.2,
+      128.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "u1193",
+    "family": "Baseplate",
+    "name": "Baseplate 24 x 24",
+    "w": 24,
+    "l": 24,
+    "cad": [
+      192.0,
+      3.2,
+      192.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "3645",
+    "family": "Baseplate",
+    "name": "Baseplate 24 x 40",
+    "w": 24,
+    "l": 40,
+    "cad": [
+      320.0,
+      3.2,
+      192.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "3811",
+    "family": "Baseplate",
+    "name": "Baseplate 32 x 32",
+    "w": 32,
+    "l": 32,
+    "cad": [
+      256.0,
+      3.2,
+      256.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "4186",
+    "family": "Baseplate",
+    "name": "Baseplate 48 x 48",
+    "w": 48,
+    "l": 48,
+    "cad": [
+      384.0,
+      3.2,
+      384.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  },
+  {
+    "id": "782",
+    "family": "Baseplate",
+    "name": "Baseplate 50 x 50",
+    "w": 50,
+    "l": 50,
+    "cad": [
+      400.0,
+      3.2,
+      400.0
+    ],
+    "grooved_side": false,
+    "plates": null,
+    "width": null,
+    "length": null,
+    "body": null,
+    "total": null,
+    "source": "仅 CAD"
+  }
+]

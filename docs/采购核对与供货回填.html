@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>采购核对与供货回填 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/采购核对与供货回填.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>采购核对与供货回填</h1>
+<p><strong>一份清单有三个不同的数字。</strong> 图纸写明搭建总用量，扣除已确认自备件后得到供货量，接着按本单的库存快照计算还差几件。导出前先选对范围。所有价格和可用量都要向实际供应方确认。这里不会登录商店、上传清单、预留、收款或发货。</p>
+<h2 id="chapter-1">用花灯核对一份真实设计</h2>
+<p><a href="../docs/纸质样板/技术来源说明.html">桃桃的朱砂红花灯</a>采用图纸版本 <code>7a0637c7</code>，40 种元素、99 件。下列五份文件表达相同用量，<strong>只需备一次</strong>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../docs/纸质样板/花灯逐项询价.csv">花灯逐项询价.csv</a></td>
+<td>用于逐项询价。含颜色、设计号、证据链接和模具提示，单价与可用数留空。</td>
+</tr>
+<tr>
+<td><a href="../docs/纸质样板/花灯个人用量.csv">花灯个人用量.csv</a></td>
+<td>个人拼搭，按美国站公开上传模板编排，只含元素号和件数。</td>
+</tr>
+<tr>
+<td><a href="../docs/纸质样板/花灯个人用量.json">花灯个人用量.json</a></td>
+<td>同一批个人用量的 JSON 表达。</td>
+</tr>
+<tr>
+<td><a href="../docs/纸质样板/花灯Rebrickable款色.csv">花灯 Rebrickable 款色.csv</a></td>
+<td>按澳大利亚 Bricks Warehouse 的款式配色模板编排。40 行，99 件。</td>
+</tr>
+<tr>
+<td><a href="../docs/纸质样板/花灯BW元素号.csv">花灯 BW 元素号.csv</a></td>
+<td>同一接收方的另一种模板。保留 40 个具体候选元素号，99 件。</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中 11 种、30 件在本地证据表中有官方图示。绿色 2 × 2 薄板 <code>302228</code> 有文字与图示，可查 <a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt20437cbdbeb79220/5ebab39d2a79326d92da13ff/element-survey.pdf?locale=en-us#page=1">LEGO Education 零件表第 1 页</a>。其余 29 种、69 件只有社区收录。深红 2 × 8 砖共两块，社区款式 <code>3007</code>、Rebrickable 色号 <code>320</code>，当前锁定候选元素号 <code>6089263</code> 对应设计号 <code>93888</code>，需优先核对实物与底部结构，不能自行用其他 2 × 8 砖替换。<a href="../data/colors/evidence.csv">本地配色证据行</a></p>
+<h2 id="chapter-2">玩家怎样选清单</h2>
+<ol>
+<li>在<a href="../street.html">街区</a>打开「材料篮」，选作品和套数。如果用家里的散件，切到「只补缺件」→「我的零件」→「应用抵扣」。</li>
+<li>点「采购核对」。默认导出全部供货量，同一元素号跨款合并。只有库存表或商家报价出现明确短缺时，才能改看「仅库存缺口」。商家报价有缺料时，买家也可从「核对报价」→「缺料询价表」打开差额清单。</li>
+<li>逐行检查元素号、设计号及配色。搜索或筛选仅用于查看。下载包含当前用量范围里的全部行。点击官方图示链接可另开来源页，核对编号与外观。社区记录和历史图示都不能说明本地区现在有货。</li>
+<li>给供应方询价时选「供货询价 CSV」。个人自行拼搭时可展开「个人拼搭 · Pick a Brick 清单」，核对用途和数量后选择 CSV 或 JSON。玩家下载的文件不含原订单号、图纸、私密回执、报价或街区邀请。</li>
+<li>若接收方采用 Bricks Warehouse 模板，在「采购 CSV · Rebrickable 编号或元素号」里选一份下载。请勿把两份叠加。点「读回核对 CSV」可在本机将文件与当前用量范围逐行核对。增删行、更改编号、重复行、公式或用量不符会被拦截。读回不会修改自备件、库存或报价。</li>
+</ol>
+<p><img src="%E9%87%87%E8%B4%AD%E6%A0%B8%E5%AF%B9.jpg" alt="手机端的 290 件咖啡店，核对 60 种供货元素和证据" loading="lazy" /></p>
+<p>举例来说，搭两套晨光咖啡要 580 件，家里已备一整套，供货量应为 290 件。如果其中四块白色砖在商家填报里只有一块可用，缺口表只列缺少的三块，供货表仍列四块。若只拿到演示估价，系统无法判断库存缺口。</p>
+<h2 id="chapter-3">商家怎样回填供货价格</h2>
+<p>请先分清用途。街区第一次估价使用<a href="../docs/材料准确性与出库门槛.html#%E6%8A%8A%E8%87%AA%E5%B7%B1%E7%9A%84%E5%BA%93%E5%AD%98%E7%94%A8%E4%BA%8E%E4%BC%B0%E4%BB%B7">主机库存快照</a>，<code>unit_price</code> 是人民币<strong>元</strong>。下面的询价回复用于某笔合单、某轮报价，<code>unit_cents</code> 是整数<strong>分</strong>。例如同一件 0.65 元的积木，主机库存填 <code>0.65</code>，询价回复填 <code>65</code>。导入询价回复不会更改其他订单或更新主机库存。</p>
+<p>在<a href="../docs/本机配货台.html">本机配货台</a>选择一份合单，打开「出具报价」或「重新核价」→「供应商询价表 · 下载与回填」。沙箱可以独立测试。此处不提供个人商店上传模板。</p>
+<ol>
+<li>下载本轮「询价 CSV」，保留题头和原始行。供货方应核对每个具体元素号，包括实物颜色与模具。文件用 <code>batch-</code> 加短批次标识绑定本轮，不提供买家个人资料、原估价、库位或私密回执。</li>
+<li>供应方只填写 <code>unit_cents</code> 和 <code>available</code>。例如单件人民币 0.65 元、可用 12 件，就填 65 和 12。两列都须为非负整数，最多 9 位。零库存时填 0 件。单价不明时请保持草稿，勿填 0 代替未知价。表格软件应以文本方式打开编号列，另存为 UTF-8 逗号分隔 CSV。</li>
+<li>点「读取回复」。允许调整行顺序，所有其他列必须与本轮原表相同。重复、错号、缺行、额外列、金额公式、不同订单和上一版批次都会被拒绝。个人用量表不能回填到商家端。</li>
+<li>页面会先给出匹配种数、变动种数、缺料数和积木费。点「替换草稿中的单价和数量」才会更新编辑框。文件内容只在本机解析。填写本轮说明，核实依据和有效期，再进入<a href="../docs/人工核价往返.html">人工核价往返</a>。仍有缺料的报价只能退回，不能同意。</li>
+</ol>
+<p><img src="%E4%BE%9B%E8%B4%A7%E5%9B%9E%E5%A1%AB.jpg" alt="供货表已匹配 60 种元素，等待人工确认是否替换草稿" loading="lazy" /></p>
+<h3>字段与证据</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>CSV 字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request_ref</code></td>
+<td>玩家为 <code>personal</code>，商家为本轮批次。仅用于避免混表，不能授权操作。</td>
+</tr>
+<tr>
+<td><code>element_id</code>、<code>quantity</code></td>
+<td>锁定的 LEGO 候选元素号与本次询价用量。</td>
+</tr>
+<tr>
+<td><code>unit_cents</code>、<code>available</code></td>
+<td>留给供应方填写的人民币分/件和可用件数。不会写回库存总表。</td>
+</tr>
+<tr>
+<td><code>design_id</code>、<code>shape</code></td>
+<td>设计号和基本款式，尺寸按凸点表示。</td>
+</tr>
+<tr>
+<td><code>rb_part</code>、<code>rb_color_id</code>、<code>rb_color_name</code></td>
+<td>Rebrickable 的款号、颜色号及英文色名。</td>
+</tr>
+<tr>
+<td><code>evidence</code>、<code>evidence_url</code></td>
+<td><code>official_text_image</code> 表示有官方图文标注，<code>official_image</code> 表示说明书配图，<code>community</code> 表示本库只有社区记录。</td>
+</tr>
+<tr>
+<td><code>check_mold</code></td>
+<td>设计号和社区款号的数字部分不同会写 <code>YES</code>。空值依然需要实物确认。</td>
+</tr>
+</tbody>
+</table></div>
+<p>当前搭建器开放 38 个款式、22 种色板，共 787 组可用配色、1,154 个候选元素编号。其中 79 个已收录官方抽核来源，9 个为图文，70 个为图示。原始核对表另有一个编号不属于当前开放范围。以每组首选元素号统计，18 组需重点复核设计号。导出过程复查锁定的图纸、数量、款色、设计号、元素号和自备分摊，任何一项对不上就停止，保留原图纸。详见<a href="../docs/配色证据.html">项目证据表</a>、<a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/colors/official_checks.csv">官方抽核索引</a>和<a href="../data/colors/sources.json">目录来源快照</a>。</p>
+<h2 id="chapter-4">官方模板和适用范围</h2>
+<h3>Bricks Warehouse 的两种采购 CSV</h3>
+<p>2026 年 12 月 27 日北京时间 07 时 42 分，查阅了澳大利亚接收方的<a href="https://www.brickswarehouse.com.au/Buying-Guides/buying-lego-parts-for-mocs">清单导入说明</a>，并直接读取了两份公开 CSV。页面规定单个文件上限为 1,000 行、2 MB，数量为正整数。接收方可在导入预览中显示可用数、成色与缺口。请自行确认服务地区、实际商品匹配、品相、剩余需求和配送条件。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>接收方模板</th>
+<th>字段</th>
+<th>原始示例文件 SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.brickswarehouse.com.au/downloads/Bricks%20Warehouse%20Rebrickable%20MOC.csv">Rebrickable 款式配色 CSV</a></td>
+<td><code>Part,Color,Quantity</code></td>
+<td><code>591ff81d0d69963dc5496d0c19cc048c7c13d5a2d16c8b51bff2ec7b4ecd2776</code></td>
+</tr>
+<tr>
+<td><a href="https://www.brickswarehouse.com.au/downloads/Bricks%20Warehouse%20Parts%20List.csv">元素号 CSV</a></td>
+<td><code>Element,Quantity</code></td>
+<td><code>42748ea2771a614520e8306e873cdc41790e1047763ef55b9ec772fd6b0a1a3a</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>两份导出均为不带 BOM 的 UTF-8 文本，用逗号分隔、CRLF 换行。模板原例为 10 块红色 2×4 砖。本机从元素号 <code>300121</code> 及其对应款色 <code>3001</code>、<code>4</code> 重建两份模板，原始字节一致。材料篮会先校验原图纸和每个锁定元素号，再取「全部供货」或「仅库存缺口」范围，每种只计一次，已抵扣的自备件无需再减。</p>
+<ul>
+<li>款式配色表读取 Rebrickable 的 <code>rb_part</code> 和数字色号。LDraw 编号 <code>3023b</code> 在本项目映射至 <code>3023</code>，而 <code>3068b</code> 保留字母。色号 <code>0</code> 是黑色。相同款色汇总为一行，合并数量会提示。表内没有模具号或候选元素号，同一款色下的多个候选不能从此表还原。</li>
+<li>元素号表沿用锁定的具体候选编号。需要区分候选模具时，优先用这份表，再配合询价清单核对实物。该表的表头和 LEGO 美国站个人清单不同，不能混用。</li>
+<li>本次验证的是 <strong>Bricks Warehouse 作为文件接收方</strong>公布的格式。Rebrickable 帮助页当时未能读取，未验证向 Rebrickable 自站导回。没有上传任何清单或试下单，也没有验证商家是否接受某个具体元素、是否有货或能否寄到当地。</li>
+</ul>
+<h3>LEGO 美国站个人清单</h3>
+<p>核对时间为 2026 年 12 月 27 日北京时间 05 时 19 分前后。对照对象是 <a href="https://www.lego.com/en-us/pick-and-build/pick-a-brick">LEGO 美国站 Pick a Brick</a> 公开页面的 Upload List。网页列明上传文件不超过 5 MB、每份最多 200 种。单一元素采用 999 件的个人用量上限，见<a href="https://www.lego.com/en-us/service/help-topics/article/buying-individual-lego-pieces">官方散件帮助</a>和<a href="https://www.lego.com/en-us/service/help-topics/article/what-s-a-large-order-of-lego-pieces-and-how-can-i-place-one?age-gate=grown_up">大额数量说明</a>。超出时仍可导出逐项询价表。美国商店面向个人消费，商业或转售供货请向具备相应资质并能核实货源的供应商询价。<a href="https://www.lego.com/en-us/page/terms-and-conditions?opt-out-modal=show">美国站条款</a></p>
+<p>网页模板为页面内嵌的数据下载链接。直接读取 <code>list-template.csv</code> 和 <code>list-template.json</code> 的公开内容，对照两行样例重新编码并逐字节比对。CSV 使用 <code>elementId,quantity</code> 和 CRLF 换行。JSON 使用数组，元素号为字符串、数量为整数。两份模板的 SHA-256 如下。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>模板</th>
+<th>核对摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSV</td>
+<td><code>e182619ac6cd97fab5d4cb17d5ed691e186f51d7c1f1fe7a87285dc8615ffbe9</code></td>
+</tr>
+<tr>
+<td>JSON</td>
+<td><code>cf2666ae4b2230b9fb4d1fa192e14562a77dcd0a362e3ed6f93689d0717ba39a</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>这里只验证了官方模板和本机导出的结构，未上传文件、查询实际余量或下单。请在所在地区逐项确认模板、配送政策、现货、币种、价格与可替代性。</p>
+<p>暂不导出 BrickLink Wanted List。该格式要求独立的商品号和平台颜色编号，不能把当前的 Rebrickable、LDraw 编号或 LEGO 元素号直接当作 <code>ITEMID</code> 与 <code>COLOR</code>。在建立逐项可复核的跨平台映射前，保留原元素号最便于追查。<a href="https://www.bricklink.com/help.asp?helpID=2567">必填字段</a> <a href="https://www.bricklink.com/help.asp?helpID=207">官方 XML 示例</a></p>
+<h2 id="chapter-5">复测</h2>
+<pre><code class="language-sh">node scripts/test_market_supply.cjs
+node scripts/test_rebrickable.cjs
+node scripts/test_rebrickable.cjs --browser
+node scripts/test_market_offers.cjs
+node scripts/test_market.cjs
+node scripts/test_fulfillment.cjs
+</code></pre>
+<p>如已将官方美国站公开页面另存为 HTML，可在首条命令末尾附上文件路径，额外比对两份内嵌模板。测试默认不访问网络或个人目录。另用 375 × 812 和 1260 × 876 两种视口在隔离服务中验证采购核对、个人导出、供货表回填、缺件退回、重新核价、同意模拟拣件以及报价记录比对。</p>
+<p>有两份 Bricks Warehouse 原始模板时，可用 <code>node scripts/test_rebrickable.cjs '款色模板.csv' '元素模板.csv'</code> 顺序传入本地文件，额外逐字节核验。基础测试独立解析全部 787 种配对以及 1,154 个候选号，验证花灯清单、同款多候选汇总、库存缺口、自备抵扣和错表拒绝。浏览器测试需要已有 Playwright 和 Chromium，在本地文件和临时回环服务中验证两种下载、读回、320 至 1320 像素布局和一块缺货底板。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">用花灯核对一份真实设计</a><a href="#chapter-2">玩家怎样选清单</a><a href="#chapter-3">商家怎样回填供货价格</a><a href="#chapter-4">官方模板和适用范围</a><a href="#chapter-5">复测</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

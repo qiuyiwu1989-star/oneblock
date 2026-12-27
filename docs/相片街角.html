@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>从一张照片，搭回街角那家店 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/相片街角.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>从一张照片，搭回街角那家店</h1>
+<p>打开<a href="../street.html?play=facade">相片街角</a>，或在街上按 <strong>Q → 造物 → 相片街角</strong>。可以直接用虚构的糕点屋和书屋，也可以选择自己的建筑正面照。照片留在当前网页，切换到「改搭」后可向小砌提要求。</p>
+<p><img src="%E7%9B%B8%E7%89%87%E8%A1%97%E8%A7%92%C2%B7%E6%B5%B7%E7%9B%90%E7%B3%95%E7%82%B9%E6%88%BF.jpg" alt="把两层的糕点屋搭成 544 件的模型，红白雨篷和深绿窗框是立面的识别点" loading="lazy" /></p>
+<h2 id="chapter-1">给这家店换一位主人</h2>
+<ol>
+<li><strong>先看形。</strong> 保留默认糕点屋，转到背面，再点「拆层」。数字样品共 544 件、74 步。回到正面，数一数上层的三扇窗。点「墙面」再点照片，可以重新挑一种砖色。</li>
+<li><strong>锁住认得出的地方。</strong> 进入「改搭」，锁住「门窗布局」。输入「想开一家旅行书店，蓝色屋顶，门口要一张长椅」，点「试试这版」。名称可直接在场景左上角改。看初版对照改稿，不喜欢可撤销。</li>
+<li><strong>看加了哪些砖。</strong> 在「用料」检查旧件复用、新增用料和估价。演示单价只用来比较设计。要看具体朝向和装配顺序，点「3D 跟拼」。需要实体前可以在「桌面试摆」放到自己的桌面照片上。</li>
+<li><strong>给它找两位邻居。</strong> 点「长成新街」，中间是这间店，两侧沿用它的墙色与门窗节奏。可以先核对三栋的材料或再改。选「建成新街」后才进入新的坐标，保留原来那条街。邀请朋友来寻信，或者给这条新街做一个<a href="../docs/拼砖传送门.html">实体门牌</a>。</li>
+</ol>
+<p><img src="%E7%9B%B8%E7%89%87%E8%A1%97%E8%A7%92%C2%B7%E6%95%B4%E6%9D%A1%E8%A1%97.jpg" alt="三件街景与新的街区名字" loading="lazy" /></p>
+<p>想自己决定旁边摆什么，可以先「收藏」，到作品架打开它，选择「围绕它造街」。在<a href="../docs/小砌造城.html">小砌造城</a>的八块地中，这一栋会先锁住。指定想要的邻居、给朋友留几块地、设件数和演示金额上限，再看是否能做得更紧凑。</p>
+<h2 id="chapter-2">用自己的照片</h2>
+<ul>
+<li>选一张有权使用的 JPEG、PNG 或 WebP 图片，20 MB 以内。建筑占画面主体，尽量少树荫、玻璃反射和路边车辆。先裁掉无关门牌号与人脸。</li>
+<li>拖动四个黄点，按左上、右上、右下、左下框住同一栋店的正面。点「按框重读」。青色框标出推测的门窗位置。重新读图会改变草案，先收藏希望保留的版本。</li>
+<li>看楼层数、每层窗数、门位和墙色，错误直接手动改。窗框被树遮挡、两栋店并排、强透视或大面积玻璃时，程序容易数错。</li>
+<li>原图和取色点留在页面内。收藏和共建同步名称及图纸，选择本机模型改稿时会把短句和设计参数交给本机服务。关闭或「清除照片与本次草图」前先留好版本。已经收藏的图纸另存于作品架。</li>
+</ul>
+<p><img src="%E7%9B%B8%E7%89%87%E8%A1%97%E8%A7%92%C2%B7%E4%B9%A6%E5%B1%8B.jpg" alt="书屋示例，砖色和楼层采用另一组结构" loading="lazy" /></p>
+<h2 id="chapter-3">还原范围</h2>
+<p><a href="../web/street-facade-core.js">立面读取器</a>从四边形内采样，利用水平和垂直的颜色变化估计楼层与开口。成品使用固定的 16 × 16 底板、有 1 至 3 层，窗列可选 2 至 4 扇。墙面尽量连贯，统一窗套、檐口、雨篷和门前招牌形成识别点。背面、进深与内装由<a href="../web/street-facade-bricks.js">拼搭规则</a>补全，不能用作原建筑的尺寸复原。两张内置参考照片由 AI 生成，用于演练。</p>
+<p><strong>先做哪一种照片转换？</strong> 做走在街上的自己用<a href="../street.html?play=person">人仔</a>，正侧轮廓明确的物体试<a href="../docs/双影造物台.html">双影造物台</a>，想挂在店门上试<a href="../docs/照片小店.html">照片招牌</a>，人像浮雕和带底座的人仔用<a href="../library.html#studio">照片工坊</a>。更多可见<a href="../docs/方仔作者与论文索引.html">照片建模资料与方法比较</a>。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">给这家店换一位主人</a><a href="#chapter-2">用自己的照片</a><a href="#chapter-3">还原范围</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

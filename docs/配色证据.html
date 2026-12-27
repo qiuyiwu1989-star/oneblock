@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>如何把零件和颜色换成可询价的元素编号 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/配色证据.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>如何把零件和颜色换成可询价的元素编号</h1>
+<p>红色 2×4 砖的社区零件号为 <code>3001</code>，Rebrickable 颜色号为 <code>4</code>。查表后得到 LEGO 设计号 <code>3001</code>、元素编号 <code>300121</code>。采购清单填写元素编号和数量。颜色号属于各自平台，不能把 <code>4</code> 当作 LEGO 颜色号拼接到 <code>3001</code> 后面。屏幕色值仅供预览，实物检色还需要标准样件和受控照明。</p>
+<h2 id="chapter-1">可以直接核对的实例</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>形状</th>
+<th>Rebrickable 零件号</th>
+<th>Rebrickable 颜色号</th>
+<th>LEGO 设计号</th>
+<th>LEGO 元素编号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>红色 2×4 砖</td>
+<td>3001</td>
+<td>4</td>
+<td>3001</td>
+<td>300121</td>
+</tr>
+<tr>
+<td>绿色 2×4 板</td>
+<td>3020</td>
+<td>2</td>
+<td>3020</td>
+<td>302028</td>
+</tr>
+<tr>
+<td>白色 1×2 板</td>
+<td>3023</td>
+<td>15</td>
+<td>3023</td>
+<td>302301</td>
+</tr>
+<tr>
+<td>黄色 1×2 光面砖</td>
+<td>3069b</td>
+<td>14</td>
+<td>3069</td>
+<td>306924</td>
+</tr>
+</tbody>
+</table></div>
+<p>这四种形状、颜色与元素编号均见 <a href="https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt20437cbdbeb79220/5ebab39d2a79326d92da13ff/element-survey.pdf?locale=en-us#page=1">LEGO Education 零件表第 1 页</a>。零件变体和设计号取自 <a href="https://cdn.rebrickable.com/media/downloads/elements.csv.gz">Rebrickable 的元素表</a>。<a href="https://www.lego.com/cdn/product-assets/product.bi.core.pdf/4653006.pdf#page=15">LEGO 5932 说明书第 15 页</a>还可核对 2×4 砖的白、红、黄、蓝、黑、绿等颜色。</p>
+<h2 id="chapter-2">数据覆盖与证据</h2>
+<p>2026 年 12 月 26 日整理的配色索引包含 105 个 Rebrickable 零件号、105 种颜色、2,776 个零件与颜色组合、3,989 个候选元素编号。统计包含辅助比对的变体，搭建器只开放与尺寸表单独核对过的一部分款式。</p>
+<ul>
+<li><a href="../data/colors/elements.json">配色索引</a> 用 <code>parts[part_num][color_id]</code> 返回按优先级排列的元素编号数组。用 <code>designs[element_id]</code> 取该件设计号。用 <code>colors[color_id]</code> 取英文名、十六进制色值及透明标记。所有编号在 JSON 中用字符串表示。</li>
+<li><a href="../data/colors/evidence.csv">逐项核对表</a> 每行一个候选编号。<code>set_count</code> 按同一零件号和颜色号的非备件记录去重统计套装，<code>example_set</code> 提供较新的套装样例。不同模具可能共享同一个社区零件号，这个计数只证明款式和颜色有记录。7 个仅有元素表记录的配色保留在表中，<code>rank</code> 为空，未进入索引。</li>
+<li><a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/colors/official_checks.csv">官方抽核清单</a> 记录 80 个编号及所在页。9 个有图文标注，71 个核对了图示和编号。其他候选取自社区资料。示例可查 <a href="https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6662388.pdf#page=38">绿色 8×8 板 4161677</a> 和 <a href="https://www.lego.com/cdn/product-assets/product.bi.core.pdf/6049043.pdf#page=52">浅蓝灰 16×16 板 4620130</a>。</li>
+<li><a href="../data/colors/origin_check.csv">松林小屋 40 项核对表</a> 固定原点模组版本 <code>6f1172c5</code>，共 123 件。每一行均可打开 LEGO 说明书对应页核对编号、形状和大致颜色。其中 2 行另有官方文字说明，其余 38 行依据图示。图示难以区分底部结构与相近色，精确色号、设计号依据社区资料，交付前还需核对实物。数量按本模组计算，所引说明书仅用于核实单件。</li>
+<li><a href="../data/colors/sources.json">来源和缺口</a> 记录六份 Rebrickable CSV 的链接、压缩文件时间和 SHA-256。未找到同号或缺少完整证据的条目单列，可据此补查。筛选排除了空设计号、未知色、备件、无套装记录的组合以及 2026 年以后的套装。</li>
+</ul>
+<p>排序优先采用官方抽核结果，其次考虑设计号与社区零件号数字部分是否一致，再采用套装目录图片文件名中出现的元素编号作为排序参考，最后按编号升序。仅匹配文件名，不下载或复用图片。首位候选供询价，不能据此断言当前有货、模具相同或可以自动替换。</p>
+<h2 id="chapter-3">模具差异与拣选</h2>
+<ul>
+<li>举例来说，LDraw <code>3023b</code> 对应此库的 Rebrickable <code>3023</code>。旧版 <code>3023a</code> 底部结构不同，不并入。</li>
+<li>LDraw <code>3755a</code>、<code>3755b</code> 分别描述无内筋和有内筋版本，Rebrickable 的 <code>3755a</code> 描述带侧支撑的版本。仅凭相同后缀无法保证结构一致。</li>
+<li>Rebrickable 会把多个设计号放入同一零件号。比如 <code>2456</code> 的红棕色候选 <code>4216615</code> 对应设计号 <code>44237</code>。订单需锁定具体元素编号，再检查设计号、底部结构与样件。仓库缺货时保留缺口，任何替代方案都要重新验证。</li>
+<li>套装收录情况不能表明目标地区当前可售。提交前请在实际供货渠道核对编号、余量、到货时间与报价。这里未登录供应商、下单或预留库存。</li>
+</ul>
+<h2 id="chapter-4">复核与更新</h2>
+<p>在项目根目录运行以下命令。第一条仅核对本地数据。第二条从 Rebrickable 的公开下载地址刷新压缩包，在临时目录生成新版本以便比较。确认差异后可去掉 <code>--output</code> 参数重新生成，再运行项目的数据打包脚本同步网页与 SQLite。</p>
+<pre><code class="language-sh">python3 scripts/colors/verify.py
+python3 scripts/colors/build.py --download --output .cache/colors-review
+</code></pre>
+<p>构建使用 Python 3.9 及以上版本的标准库，联网更新另需 <code>curl</code>。缓存默认写入 <code>.cache/rebrickable</code>。保留与来源清单一致的缓存并指定 <code>--until 2026</code> 可复现本次结果。动态下载地址随时间更新。</p>
+<p>配色、元素号和套装记录来源为 <a href="https://rebrickable.com/downloads/">Rebrickable</a>。本次能读取公开 CSV，未能读取其完整<a href="https://rebrickable.com/terms/">使用条款</a>。请保留来源署名，商用发布或对外分发前复核当时的授权范围。以上链接只供核验事实，不代表 LEGO 或 Rebrickable 认可本项目。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">可以直接核对的实例</a><a href="#chapter-2">数据覆盖与证据</a><a href="#chapter-3">模具差异与拣选</a><a href="#chapter-4">复核与更新</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

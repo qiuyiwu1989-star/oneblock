@@ -1,0 +1,209 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>为什么还会回到这条街？ · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/游戏玩法研究.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>为什么还会回到这条街？</h1>
+<p>积木工厂 · 玩法研究　/　2026 年 12 月 27 日　/　产品与设计讨论稿</p>
+<p><strong>建议先做一条能被朋友接着改的街。</strong> 第一次来，我给咖啡馆挑了一盆黄花。朋友路过，拍走了我开放分享的花盆图纸，在他的书店种出红色版本。第二天我回来，能看见这盆花去了哪里，也能去他店里坐坐。两人都喜欢这一幕，才考虑把它做成桌上的一盒积木。</p>
+<p>这段故事是下一版提案。现有原型已经能送花、改店、进屋、合影和提交待核价申请。拍物件得图纸、访客限位试摆、跨店署名和实际生产仍待开发。</p>
+<h2 id="chapter-1">先看四个决定</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>设计问题</th>
+<th>建议先试</th>
+<th>判断有没有用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>为什么愿意动手</td>
+<td>给一座好看的半成品和一件有用的小事，允许完全自由搭</td>
+<td>第一次保存后，还会不会主动再改一处</td>
+</tr>
+<tr>
+<td>为什么愿意回来</td>
+<td>让作品改变邻居的行为，回来先给玩家看上次之后发生了什么</td>
+<td>一周内另一天回到同一件作品并再次使用或修改</td>
+</tr>
+<tr>
+<td>为什么愿意带朋友</td>
+<td>给访客一个能独立完成的小贡献，主人决定是否留下</td>
+<td>同一对朋友是否在另一天再次共同完成一件事</td>
+</tr>
+<tr>
+<td>为什么愿意买</td>
+<td>做完、用过、合影后，可查看这一版能拿到手的内容</td>
+<td>看完含配送的全价仍提交核价，后续另看实付、交付和复搭</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这份研究怎么读。</strong> 选取与造物、串门、分享、实物交付直接相关的案例。销量衡量购买，下载衡量触达，日活衡量使用，订单渠道占比衡量购物路径。它们不能互相换算。官方和主创资料用来还原玩法，论文帮助解释动机。每一项落地建议都需要用我们的玩家再验证。没有使用第一条街的真实用户行为数据。</p>
+<p>一个有用的检查方法是问玩家「这是谁的主意？」「哪一步让你觉得自己做得好？」「你想拿给谁看？」它们分别对应自主感、胜任感和联结感。Ryan 等人的四项研究把这些体验与游玩乐趣、继续游玩的意愿联系起来。三个问题是我们建议的访谈提纲，未经量表验证。<a href="https://selfdeterminationtheory.org/wp-content/uploads/2020/10/2006_RyanRigbyPrzybylski_MandE.pdf">研究原文</a></p>
+<h2 id="chapter-2">十个案例，四个关键问题</h2>
+<h3>01 · Tiny Glade｜刚落下第一笔，就想试第二笔</h3>
+<p><strong>观察。</strong> 给建筑画一条穿过墙的路，门随之出现。抬高房屋，梁柱跟着补上。游戏没有经营指标和战斗目标。2024 年 10 月主创向 GameDiscoverCo 展示的 Steam 后台显示，发售未满一个月售出约 61.6 万份。团队说，有的工具试过六七个完整原型。发售前已有约 138 万份愿望单，传播积累也很重要。<a href="https://store.steampowered.com/app/2198150/Tiny_Glade/">游戏说明</a> · <a href="https://newsletter.gamediscover.co/p/how-tiny-glade-built-its-way-to-600k">主创访谈与后台数据</a></p>
+<p><strong>判断。</strong> 玩家只需说清想要什么，就能很快看到好结果。工具还会给出一点意外回报，于是「如果再挪一点呢」本身就能推动下一步。这个案例支持研究第一分钟的手感，销量无法告诉我们一个月后有多少人回来。</p>
+<p><strong>给第一条街。</strong> 拖宽咖啡窗，过梁和窗台自动适配。预览原版和两种拼法，玩家能锁住招牌和亲手选的颜色。候选件缺货、开口过宽或支撑不足时说明原因，保留之前的版本。先看玩家看到第一个好结果后，会不会自发再试一次。</p>
+<h3>02 · Minecraft 与 Noxcrew｜给一个有用的目标，留几种解法</h3>
+<p><strong>观察。</strong> Minecraft 生存模式的首夜给出清晰处境，玩家可以用方块把自己围起来，也可以探索别的办法。到 2023 年 10 月，官方宣布累计销量突破 3 亿份。创作团队 Noxcrew 在《City Living》把装修、重建、跑腿工作散布在城里，找不到灵感的人可读街边委托牌，另一些人直接去探索。<a href="https://www.minecraft.net/en-us/article/how-survive-your-first-night-minecraft">首夜指南</a> · <a href="https://www.minecraft.net/en-us/article/minecraft-live-2023--the-recap-">销量里程碑</a> · <a href="https://noxcrew.com/creations/cityliving">地图作者的玩法介绍</a></p>
+<p><strong>判断。</strong> 同一件东西可以解决问题、表达个人风格、继续供朋友使用。352 名大学生参加的随机实验中，自由玩 Minecraft 的组在随后的创造力测试上优于被要求「发挥创意」的组。这项实验只测短期表现，不能用来断言教程无用，或儿童会长期留存。<a href="https://www.tandfonline.com/doi/abs/10.1080/10400419.2019.1594524">Blanco-Herrera 等，2019</a></p>
+<p><strong>给第一条街。</strong> 把「按八次盖完房」旁边加上一张可跳过的委托牌。「今晚有两个客人想并排看星星。」放长凳、拼双人椅、做窗边吧台都可以。检查两个人能否到达、坐下、看见天空。店主收工后仍能改。地图作者可以发布带委托的街角，允许用户把局部带回旧街。Bedrock 的 Add-Ons 已能往已有世界里加内容。<a href="https://www.minecraft.net/en-us/article/introducing-add-ons">官方说明</a></p>
+<h3>03 · LEGO Worlds 与 LEGO Fortnite｜让新手与老手在同一栋房子上合作</h3>
+<p><strong>观察。</strong> LEGO Worlds 的开发者回忆，他们让整座预制屋能落在地形上，之后仍能逐砖修改。LEGO Fortnite 首发同时支持蓝图和自建，可给最多七位朋友持续编辑世界的钥匙。后来的 Brick Life 让玩家送快递、做餐饮工作、买家具和布置住处。2025 年 3 月乐高披露整个 LEGO Fortnite 自上线以来吸引超过 8,700 万玩家。<a href="https://www.lego.com/cdn/cs/set/assets/blt719f137e0ec2b131/bits_n_bricks_s04e44_feature_and_transcript.pdf#page=15">Worlds 主创访谈</a> · <a href="https://www.fortnite.com/news/welcome-to-lego-fortnite">首发规则</a> · <a href="https://www.fortnite.com/news/lego-fortnite-brick-life-build-your-life-in-the-big-city?lang=en-US">Brick Life</a> · <a href="https://www.lego.com/en-us/aboutus/news/2025/march/lego-group-delivers-record-results-in-2024">乐高披露</a></p>
+<p><strong>判断。</strong> 第一次摆下一栋完整的屋子就可以开始生活。喜欢搭建的人仍有改进空间，喜欢社交的人能用别人的作品。免费入口、已有玩家群和品牌影响都可能贡献规模，公开数字不支持把成绩单独归给 Brick Life。</p>
+<p><strong>给第一条街。</strong> 一份作品支持整栋放入、局部替换和逐砖编辑。照片可以先生成轮廓或角色配色，玩家选出最像自己的招牌、窗格或衣服，再亲手改一处。机器合砖时保留这些选中的细节。每次都能退回上一个版本，避免生成一次就失去修改权。</p>
+<h3>04 · 集合啦！动物森友会｜让玩家记住和谁一起看过什么</h3>
+<p><strong>观察。</strong> 《快乐家乐园》让玩家听取住客的度假愿望，自己选址、布置、拍照并展示。普通梦境拜访则允许放心参观，不会保存访客对原岛的改动。任天堂截至 2026 年 9 月末的 Switch 榜记录本体累计售出 5,063 万份，不能把这些销量归因于后来推出的付费扩展。<a href="https://www.nintendo.co.jp/ir/en/finance/software/switch.html">任天堂游戏数据</a> · <a href="https://animalcrossing.nintendo.com/new-horizons/happy-home-paradise/">住客委托</a> · <a href="https://animalcrossing.nintendo.com/new-horizons/share/">参观规则</a></p>
+<p><strong>判断。</strong> 在 Tong 等的 119 份问卷中，约一半受访者最难忘的片段来自特别社交活动，例如一起许愿。研究还访谈了其中 25 人，被追问大头菜交易的玩家没有与交易陌生人继续往来。另一项质性研究中，有玩家在日常浇水采果变成负担时失去兴趣。疫情时期、自选且偏爱社交的样本无法代表全部玩家。<a href="https://clab.iat.sfu.ca/pubs/Tong-AnimalCrossing-CHIPLAY2021.pdf#page=12">社交研究 §4.2.2</a> · <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.800683/full">日常疲劳访谈</a></p>
+<p><strong>给第一条街。</strong> 两人落座后，咖啡窗外出现一班驶过云层的夜车，生成能再次打开的纪念照。错过当晚也能重看，不扣奖励。下次见面，带对方找到照片里那一扇窗。拿同等奖励的普通合影做比较，观察这两个人是否还想再来。</p>
+<h3>05 · Pokémon Pokopia｜别人的作品可以成为我下一次创作的起点</h3>
+<p><strong>观察。</strong> 玩家造出合适的栖息地，会吸引不同的伙伴，伙伴又能帮忙造东西。参观朋友的小镇时，解锁相应功能后，可以拍下喜欢的物件，回去备齐材料，用游戏内的 3D 打印机制作。另有可持续共建的云岛和只读虚拟版本。任天堂披露，2026 年 3 月发售后前四天全球售出超过 220 万份。<a href="https://press.pokemon.com/en-AU/Create-Your-Own-Pokemon-Paradise-with-Pokemon-Pokopia-Available-Now">官方玩法</a> · <a href="https://www.nintendo.com/us/whatsnew/heres-how-multiplayer-works-in-pokemon-pokopia/">多人和复制规则</a> · <a href="https://www.nintendo.co.jp/corporate/release/en/2026/260312.html">销售公告</a></p>
+<p><strong>判断。</strong> 这里有两件事互相推动。一是布置改变谁会来，二是来访者会带着一个新想法回家。游戏内打印不涉及现实生产。首发销量还受到知名角色和发行渠道影响，不能据此估算复访率。</p>
+<p><strong>给第一条街。</strong> 优先做「拍下图纸」。访客对准已授权的花盆，取回作者、版本、零件和拼法，回到书局再改色。原作留在原处，原作者可选择接收「你的花在书局开了」的回访邀请。游戏内拍摄可以直接读取模组，现实照片则要另做三维重建、补全和人工校对。两者可以共用最后的拼装检查。</p>
+<h3>06 · 光·遇｜欣赏、相遇和合作分三步发生</h3>
+<p><strong>观察。</strong> 2024 年的家园更新允许优先浏览朋友的巢，也能看到其他玩家的设计。预览时双方看不到彼此的人物。2026 年开发商披露累计下载超过 3 亿次。下载可能重复，无法由此推算活跃人数。<a href="https://thatgamecompany.helpshift.com/hc/en/17-sky-children-of-the-light/faq/1323-patch-notes---may-23-2024---0-25-5-264243-android-huawei-ios-pc-playstation-switch/">家园更新</a> · <a href="https://thatgamecompany.com/thatgamecompany-launches-thatgamepublisher-a-new-publishing-label-dedicated-to-emotionally-ambitious-games/">公司公告</a></p>
+<p><strong>判断。</strong> Kim 等人把 1,056 名成年活跃玩家的问卷与之前六个月的行为匹配。结伴更多与互惠更多有关，互惠本身对紧密关系支持的预测不显著。也可能是本就喜欢交往的玩家更常结伴。频繁互送小礼物不足以判断关系是否变深。<a href="https://dmitriwilliams.com/wp-content/uploads/2022/04/Group-Play-and-Reciprocity-CHB-2022.pdf">研究设计和结果</a></p>
+<p><strong>给第一条街。</strong> 陌生访客看发布快照，朋友可获一次摆件提议权，长期搭档才能改约定地块。主人可接受、另存或忽略。线上共同点灯和异步回赠都保留。参观、提议和改建均不自动获得提交订单的权限。现有局域网邀请权限宽，测试前先分权。</p>
+<h3>07 · 蛋仔派对｜创作者的第一批玩家从哪里来</h3>
+<p><strong>观察。</strong> 网易 2023 年 ESG 报告披露，报告期内玩家创作地图数与月活用户数分别突破一亿。工坊提供生成建筑等辅助工具，也有创作者激励与成长路径。累计地图和单月活跃是两个分母不同的指标。<a href="https://ir.netease.com/system/files-encrypted/nasdaq_kms/assets/2024/04/25/8-28-34/NetEase%202023%20ESG%20report.pdf#page=22">网易报告第 22 页</a></p>
+<p><strong>判断。</strong> 先有朋友能一起玩的内容，玩家进入编辑器后才知道要给谁做什么。生成工具能增加供给，却没法保证每个作者有人看。地图很多也不能推出人人创作、作品质量高。</p>
+<p><strong>给第一条街。</strong> 发布时请作者补一句「这家店可以做什么」。新作先送到愿意试玩的几位街坊面前。读者可以指出入口找不到、椅子被挡住、或实拼第几步不清楚。按作者统计首件作品七天内被他人实际使用的比例，另看有没有一批作者一直零反馈。</p>
+<h3>08 · Roblox｜让好作品第二次被找到</h3>
+<p><strong>观察。</strong> Roblox 2025 财年平均日活为 1.27 亿，日均独立付费用户约 180 万，用户月均探索超过 24 个不同体验。2026 年平台宣布推荐观察期从七天扩大到二十八天，分别看首日、第 2 至 7 天、第 8 至 28 天。推荐文档把主动与朋友共玩的天数单列出来。<a href="https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/rblx-20251231.htm">2025 年报</a> · <a href="https://about.roblox.com/newsroom/2026/06/optimizing-discovery-great-games-reach-millions-players-roblox">推荐调整</a> · <a href="https://create.roblox.com/docs/discovery">指标定义</a></p>
+<p><strong>判断。</strong> 漂亮封面能赢来第一次点击。朋友有新贡献、原来的成果还在，才给了回去的具体理由。平台自述实验方向，未给我们可直接迁移的效果量。整个平台的付费用户也包括大量与实物无关的消费。</p>
+<p><strong>给第一条街。</strong> 首页先给「继续上次的作品」「朋友改了哪一处」「去试一件新作」三个去处。小社区先人工轮展，区分朋友邀请、自然路过和推荐流量。把试玩后使用、隔日再来和成功复搭单列，避免只按浏览量、售价或成交额选出好作品。</p>
+<h3>09 · The Sandbox｜同一张地图可以有很多种逛法</h3>
+<p><strong>观察。</strong> 第四季安排十周、一百多个体验，每天有新体验开放，以中心区、跨场景任务和赛季进度引导玩家。部分区域和额外奖励与通行证有关。<a href="https://docs.sandbox.game/en/players/seasons-and-events/alpha-season-4">官方赛季规则</a></p>
+<p><strong>判断。</strong> 这是组织内容的参考案例。公开规则能说明路线如何串联，无法证明土地交易、代币奖励或稀缺性带来长期留存。还需区分为奖励来的玩家与愿意回来探望邻居的人。</p>
+<p><strong>给第一条街。</strong> 用一张「初夏开店地图」连五家店。玩家任选入口、顺序和完成时间，缺席不会失去地块。保留稳定门牌、作者、改编来源与版本记录。第一轮暂缓土地交易和代币系统，先验证没有额外奖品时，人愿不愿意串第二家店。</p>
+<h3>10 · 模拟人生 4｜空间可以小到一间房</h3>
+<p><strong>观察。</strong> 模拟工坊允许玩家分别分享家庭、地段和房间。放入一间房时，玩家处于自己打开的地段里。官方说明了这些内容的浏览、保存和放置流程。<a href="https://help.ea.com/en/articles/the-sims/the-sims-4/gallery/">EA 模拟工坊说明</a></p>
+<p><strong>判断。</strong> 小单位能降低采用别人作品的代价。一个人已经花几小时建好家，喜欢别人家的厨房，通常仍希望留下自己原来的房子。这个案例说明产品支持怎样的复用，未披露房间相对整屋的采用率。</p>
+<p><strong>给第一条街。</strong> 首批分享单位用一盆花、一扇窗、一段座位和整栋店四档。先让用户把部件放进现有场景试用。显示占地、接口方向、挡不挡路、缺少哪些件、是否允许改编。再比较整栋收藏和局部实际放入的差异。</p>
+<h2 id="chapter-3">从想收藏，到真的拿回家</h2>
+<h3>创作的价值，谁最看得见</h3>
+<p>Norton 等人让 118 名大学生和研究生参与积木实验。亲手拼完并保留成果的那组，对自己拼的模型出价显著高于同伴的模型。拿预拼成品、拼完再拆两组没有出现同样的显著差异。实验测的是小模型情境中的估值，不能据此预测家庭订单或认定手工越多越好。<a href="https://www.hbs.edu/ris/Publication%20Files/norton%20mochon%20ariely_6f7b1134-06ef-4940-a2a5-ba1b3be7e47e.pdf#page=6">2012 年论文，实验二</a></p>
+<p>这给照片生成引擎留下一个关键设计选择。先自动解决轮廓、结构和重复墙面，最后请玩家挑一个有记忆的细节，比如咖啡馆的条纹遮阳篷。保留「直接采用」的自由，让用户试过后告诉我们，哪一个版本更像他的作品。</p>
+<h3>看清两个成功案例的分母</h3>
+<p><strong>游戏内能卖东西。</strong> Roblox 披露，Twin Atlas 三款体验在 2024 年第四季度至 2025 年第一季度，约九成订单经游戏内渠道完成，其中约一半来自回头客。这是工作室已有订单的渠道构成。没有曝光人数、未购买人数或我们的成本数据，不能拿九成当转化率。<a href="https://about.roblox.com/newsroom/2025/05/roblox-launches-shopify-integration-amp-licensing-program">官方公告与脚注 3</a></p>
+<p><strong>收货以后还能继续玩。</strong> LEGO Build Together 的设计会给各人分配步骤，并提示把完成的小结构递给另一位参与者。我们可以先让两人在线上各摆一盆花，收到盒子后各拼自己的颜色，最后把花交给对方扣到窗前。独自购买也应有完整顺序。<a href="https://www.lego.com/en-us/aboutus/news/2021/december/build-together">乐高设计说明</a></p>
+<h3>两条值得避开的弯路</h3>
+<p><strong>LEGO Universe。</strong> 乐高 2011 年报记录，免费区域反馈好、玩家多，转为付费订阅的人数仍然不够。我们的街区也可能出现「愿意逛、愿意改、暂时不想买」。免费游玩本身要有完整结局，付费意愿要在标明总价后单独验证。<a href="https://www.lego.com/cdn/cs/aboutus/assets/bltfc5240b2ffa6738f/Annual_Report_2011_ENG.pdf#page=10">乐高年报第 10 页</a></p>
+<p><strong>LEGO Design byME。</strong> 乐高曾允许用户设计、定制包装并订购含说明书的积木。虽然数字设计工具每年吸引数百万人，服务仍未达到其质量要求，2012 年停止实体订购。项目团队回忆，早期仅按高度排步，后来还要检查每块砖能否从预定方向装入。资料没有把停运归结为单一成本因素。<a href="https://www.lego.com/zh-hk/history/articles/j-lego-ideas">官方历史</a> · <a href="https://www.lego.com/cdn/cs/set/assets/bltf643219fa5bd3d27/bits_n_bricks_s05e47_feature_and_transcript.pdf#page=19">团队复盘</a></p>
+<h3>三种产品，各自要拿到什么证据</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th>玩家带走什么</th>
+<th>推进的依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数字分享</td>
+<td>获授权的图纸、变体和可再次进入的场景</td>
+<td>新玩家成功放入自己的街并实际使用，原作者署名保留</td>
+</tr>
+<tr>
+<td>私人纪念</td>
+<td>自己这一个版本，选择小组件或整栋</td>
+<td>实物预览清楚，限已试拼结构与可供应配色，确认真实总价，陌生试拼者只看图册能拼完</td>
+</tr>
+<tr>
+<td>公开发行</td>
+<td>多位用户想要的同款套装</td>
+<td>另做授权、结构、说明、选品与批量需求验证。先核算实际成本，再决定最低批量</td>
+</tr>
+</tbody>
+</table></div>
+<p>LEGO Ideas 的一万支持让方案进入评审。BrickLink Designer Program 是另一个项目，要求至少三千份预购才算众筹成功。两者不能拼成一条通用发行规则。我们的私人定制也无需照搬这个数量。<a href="https://www.lego.com/en-us/service/help-topics/article/what-happens-to-my-product-idea-after-i-reach-10-000-supporters">Ideas 评审</a> · <a href="https://www.lego.com/en-us/service/help-topics/article/bricklink-designer-program-payment-methods">BrickLink 预购条件</a></p>
+<h2 id="chapter-4">实测 · 门前两盆花</h2>
+<p>现有咖啡馆已经有左右两块花位，每盆花由六件组成。游戏任务优先放右侧，再看左侧。这次将两处位置独立枚举，各选空、黄、红、白，加上原版与分区合砖版，得到 32 个不同版本。可以把这看成两位朋友各做一个小决定的试验台。</p>
+<p>&lt;!-- FLOWER_LAB --&gt;</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>店面</th>
+<th>空位</th>
+<th>右黄</th>
+<th>右黄、左红</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原版</td>
+<td>290 件 · 41 步 · ¥190.22</td>
+<td>296 件 · 44 步 · ¥194.22</td>
+<td>302 件 · 44 步 · ¥197.56</td>
+</tr>
+<tr>
+<td>分区合砖</td>
+<td>246 件 · 38 步 · ¥165.11</td>
+<td>252 件 · 40 步 · ¥168.89</td>
+<td>258 件 · 40 步 · ¥172.22</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>发现一。</strong> 同一底图，改花色有明显的个人选择，件数和本次演示价可以不变。原版两盆都白用 62 种零件配色，右黄左红用 64 种。真实采购时，即使总件数相同，拣选种类、库存和单价也可能不同。</p>
+<p><strong>发现二。</strong> 原版加第一盆多 3 步，再加第二盆总步数不变。两盆的零件都分散在第 4、9、10、11 步。现有图册按层组织，玩家收到时未必能认出自己贡献的六件。建议试做按人分的两小袋与独立小图，再测试最后扣合时是否挡住屋檐。原图的 44 步不能当作新图册的验收结果。</p>
+<p><strong>发现三。</strong> 两盆花时分区合砖版比原版少 44 件、4 步，按相同演示费率少 ¥25.34。分区合砖会变更立面配色，应让玩家看前后对比并确认。程序提示原版有两处需优先试拼，分区合砖版为零。这个计数只反映支撑检查规则，实际强度、装配顺序和运输仍需实测。</p>
+<p><strong>口径。</strong> 本机重跑现有模型、清单、排步和演示计价，验证全部 32 版的基础连接检查、有元素号的清单、数量合计与每个零件被步骤覆盖一次。未连真实库存、未下单、未做实物试拼。演示总价按每件 ¥0.50、每步 ¥0.20，另加印刷、包装、配送和平台共 ¥18，合计除以 0.9 后四舍五入到分。该公式没有验证商业可行性。</p>
+<p>可在项目根目录用 <code>node scripts/study_florist.cjs</code> 复算。<a href="../docs/门前两盆花.csv">32 版原始表</a> · <a href="../docs/积木组合算法实验.html">模型实验</a> · <a href="../docs/街区联机与接单.html">报价和联机范围</a></p>
+<h2 id="chapter-5">第一条街的第一周</h2>
+<p><strong>建议首测找本来就会一起玩的朋友，也留出独自创作的入口。</strong> 用三家店、一段可回放的夜景、一种真实能拆下来的小作品就能看出核心玩法是否成立。以下时长是设计目标。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>玩家看到的事</th>
+<th>留下来的变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前 30 秒</td>
+<td>照片人仔或默认人仔推开咖啡馆的门，遇到一句请求。「有人今晚第一次来，请给他留一个一眼认得出的门口。」</td>
+<td>玩家选一个喜欢的外立面，或跳过委托</td>
+</tr>
+<tr>
+<td>1 至 3 分钟</td>
+<td>走去花店挑花。点选现成款、改颜色或逐砖重做。把花摆在咖啡门口，再从街对面认一次</td>
+<td>保存个人版本，夜里的来客停在花旁</td>
+</tr>
+<tr>
+<td>3 至 8 分钟</td>
+<td>可邀请朋友来添另一盆。朋友先看预览，只能提议改变一个空位，主人确认</td>
+<td>并肩完成的两盆花，双方选署名方式，照片只保留获同意的内容</td>
+</tr>
+<tr>
+<td>第二次来</td>
+<td>先显示离开后发生的一个变化。有人带着花盆图纸回书店改成另一色，也可能是店主换了花的位置</td>
+<td>可前往对应门牌，看到原版与改版，另存喜欢的组合</td>
+</tr>
+<tr>
+<td>周末</td>
+<td>三家店连成看花、选书、等夜车的散步路线。任何一家都可以独立完成</td>
+<td>免费保存街景和纪念照。用实体视图选择想带走的范围</td>
+</tr>
+<tr>
+<td>收货后</td>
+<td>分袋拼好门口小场景，拍下实景，扫码回到下单那一版</td>
+<td>原订单说明可查，新的改建另存。下一次可以只改窗台</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三个约束。</strong> 没有朋友到场时，单人仍能完成两处，系统来客明确标识。照片生成只作为起点，个人手记始终留在本机。数字窗外的巨型行星、灯效和超现实室内不进实体清单，门口花盆才是这次试算的实物范围。</p>
+<h2 id="chapter-6">如何判断想法错了</h2>
+<p>第一轮先观察 6 对熟人和 6 位独立玩家。让他们在没有口头教学的情况下完成一次创作，说出哪一处属于自己，隔天能否找到它。这个样本用于找操作障碍，无法用来判断转化率显著提升。之后用实际基线和最小有意义差异估算试验人数，每次只变一个因素。</p>
+<h3>第一优先 · 共同留下东西，会比一起看更让人想回来吗？</h3>
+<p>首次到齐的朋友对进入试验，同一条街固定在同一组。两组都有第一盆、同一段星夜、相同合影和可选择的署名。甲组第二盆由系统自动摆好，朋友一起观看。乙组由朋友选花色，主人确认。结束后两组都可进入同一套自由共建，保留相同的后续提醒。避免一人同时跨组。</p>
+<p><strong>主要指标。</strong> 分母是随机分组的全部首次到齐好友对，包括中途退出者。分子是接下来的七天里，在另一个自然日再次各做至少一处改动且共同保存同一作品的好友对。按街区处理同组相关性。另看两人原先的熟悉程度、首次完工率、撤回率和误改。若只多了照片和点赞，复建没有改善，暂缓增加社交奖励。</p>
+<h3>第二优先 · 自动生成应该帮到哪一步？</h3>
+<p>同一照片初稿，一组默认直接采用，另一组默认进入最后一处细节选择，两组均允许跳过或继续编辑。看全部已分组新玩家中，首次进入十分钟内成功保存、随后七天再次主动改作的人占多少。若多一步只增加退出，就把细节改回可选建议。另记玩家能否从三张相似图里认出自己的成品。</p>
+<h3>第三优先 · 在哪里提到实物最合适？</h3>
+<p>先让两组都能随时看价。对照组保留当前完工后打开估价的路径，试验组先展示作品被使用和合影，再给同样显眼的核价入口。两组用同一清单、同一总价、相同提醒次数。以随机分配的全部可参与街区为分母，七天内至少提交一次有效核价申请的街区为分子，另看退出、撤销与复访。若核价点击升高但确认申请减少，不能宣布成功。</p>
+<p><strong>交付要另验。</strong> 真实接入后分别统计全价确认、付款、足件发出、陌生人凭图复搭、补件及售后。若第一位试拼者无法把花扣上去，先修接口与图册。原型目前只能验证程序试算和待核价流程。</p>
+<h3>先存哪些数据</h3>
+<p>仅在独立测试环境并向参与者说明后，记录匿名测试编号、街区、组别、日期、事件类型、模组版号及父版本、被采纳的贡献者和报价状态。核价去重按申请号。保留分组时点，未完成者留在分母。无需上传照片、手记正文、邀请口令或收货信息。当前报告未增加线上追踪。</p>
+<p><strong>建议排期。</strong> 先完成单个位置的授权、预览、撤回和署名，再试两人接力与授权图纸改编，最后接试拼、分袋和核价。暂缓扩图、代币和全量交易市场。若玩家一周后能带着朋友找到那盆花，并继续改它，这条街才有值得扩大的理由。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">先看四个决定</a><a href="#chapter-2">十个案例，四个关键问题</a><a href="#chapter-3">从想收藏，到真的拿回家</a><a href="#chapter-4">实测 · 门前两盆花</a><a href="#chapter-5">第一条街的第一周</a><a href="#chapter-6">如何判断想法错了</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

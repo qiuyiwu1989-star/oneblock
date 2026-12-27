@@ -1,0 +1,62 @@
+#studioRoom .jnAction {
+ position:absolute;
+ top:calc(var(--p) + 86px);
+ right:var(--p);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ min-height:42px;
+ min-width:122px;
+ border:1px solid #fce8ba90;
+ color:#fff6da;
+ background:#235148f5;
+ padding:9px 15px;
+ border-radius:24px;
+ box-shadow:0 3px 0 #17273630,0 6px 12px #1e2d4326;
+ font-size:14px;
+ letter-spacing:.03em
+}
+#studioRoom .jnAction[data-style="barge"]{background:#183652f5}
+#studioRoom .jnAction[data-style="silk"]{background:#812d40f7}
+#studioRoom .jnAction:is(:hover,:focus-visible){border-color:#fff8df;filter:brightness(1.21)}
+#studioRoom .jnAction.isBreathing {background:#ffdb94;color:#4d2712}
+#studioRoom .jnAction svg{width:20px;height:20px;flex:none;color:#ffdb91}
+#studioRoom .jnAction.isBreathing svg{color:currentColor}
+.planning #studioRoom .jnAction,.atWindow #studioRoom .jnAction:not([data-style="barge"]){display:none}
+@media(max-width:800px),(pointer:coarse){
+ #studioRoom .jnAction{top:76px;min-width:104px;min-height:39px;padding:7px 11px;gap:6px;font-size:13px}
+ #studioRoom .jnAction svg{width:17px;height:17px}
+}
+@media(max-width:550px){
+ #saveLight:not([hidden])~.jnAction{top:127px}
+}
+@media(max-height:510px){
+ #studioRoom .jnAction{top:68px;min-height:35px}
+}
+#studioRoom .jnToast {
+ position:absolute;
+ top:calc(var(--p) + 136px);
+ right:var(--p);
+ max-width:224px;
+ padding:8px 13px;
+ font-size:13px;
+ font-weight:550;
+ line-height:1.5;
+ text-wrap:balance;
+ border-radius:14px;
+ color:#fff5d7;
+ background:#172a37df;
+ border:1px solid #ffdfa93d;
+ box-shadow:0 4px 9px #0f1f3b19;
+ pointer-events:none
+}
+.planning #studioRoom .jnToast,.atWindow #studioRoom .jnToast:has(+.jnAction:not([data-style="barge"])){display:none}
+@media(max-width:800px),(pointer:coarse){
+ #studioRoom .jnToast{top:123px;max-width:min(174px,45vw);font-size:12px;padding:7px 10px}
+}
+@media(max-width:550px){
+ #studioRoom #saveLight:not([hidden])~.jnAction{top:127px}
+ #studioRoom #saveLight:not([hidden])~.jnToast{top:172px}
+}
+@media(max-height:510px){#studioRoom .jnToast{top:108px}}

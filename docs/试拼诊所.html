@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>试拼诊所 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/试拼诊所.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>试拼诊所</h1>
+<p><a href="../street.html?play=clinic">打开对照试验</a>，或从造物手册的实物页进入。自己的作品在「作品架 → 试拼检查」逐件查看。诊所只读取所选版本，实物试拼记录另存在浏览器。</p>
+<h2 id="chapter-1">先试一面墙</h2>
+<ol>
+<li>原版有 13 件。拖动模型转到正面，橙色是本项关注的积木。选中黄板可以看到只有一个扣点，另一侧伸出三格。</li>
+<li>切到「通缝」。两列积木间连续四层砖对齐，红色平面标出缝的位置。</li>
+<li>点「看加固版」。一层隔一层改用横砖跨缝，黄板下方多了第二个支点。16 件新版有 5 件扣住了至少两件下层积木，本次规则未再命中。两种版本都能单独打开 3D 跟拼，对照实际摆法。</li>
+</ol>
+<p><img src="%E8%AF%95%E6%8B%BC%E8%AF%8A%E6%89%80.jpg" alt="通缝位置与试拼建议" loading="lazy" /></p>
+<h2 id="chapter-2">查自己的作品</h2>
+<ul>
+<li><strong>检查</strong>。在下拉框里按检查项切换。试拼表、图纸和分步拼搭共享步骤。面向正门，左后角为 A1，井号为原图纸从 1 开始的件序。整栋视图保留建筑轮廓，透视会淡化背景，定位把镜头对准问题处。红点投影在对应的扣点位置，可能穿过遮挡显示。</li>
+<li><strong>抽件</strong>。直接点可见积木，或按失联件数查找。假设删掉这一件，红色积木是其余无法再通过扣合路径连到底板的部分。点「模拟移除」隐藏目标，虚线保留原位置。若正上方有遮挡，就不能直接向上拿。其他件仍保持连接，也不能据此推断结构不会倾斜或断开。</li>
+<li><strong>分层</strong>。选择任一有零件起始的板层。切面若穿过整件，橙色高亮这些构件，并停止抬取。否则检查上部脱离下层后分成几组，能查看接口凸点、原色、俯视和合拢效果。抬取高度只作示意。组数较多时颜色会轮用，请看实际计数。</li>
+<li><strong>实拼记录</strong>。在具体检查项下展开记录，按实物观察选择结果并填写说明，点「保存本机记录」生效。无疑点时可写一条整体记录。更改作品生成新版本后，先前记录不会自动套用。若要清除，选择「未记录」并清空说明后保存。演示墙不保存实测数据。</li>
+<li><strong>导出</strong>。点「导出试拼表」获取可离线打开和打印的 HTML。展开「检查依据与报告下载」可取 JSON，包括每件位置、扣点、跨件连接、逐项依据、分层和已经保存的记录。JSON 中 <code>test_notes.finding</code> 为从 1 起算的检查项序号，0 表示整体记录。完整报告包含图纸位置和本人手记，分享前请检查内容。数据不上传街区服务。</li>
+</ul>
+<h3>晨光咖啡的复核实例</h3>
+<p>原版 <code>15b3c852</code> 有 290 件，81 件跨层搭接。第 14 步的 6 块遮阳板每件有 4 格扣在 8 格底面中的一侧，另一侧伸出 2 格。界面合成一项提醒，可点 #117 至 #122 分开查。选择第 25 板层，切面高度为 76.8 mm，上部共 108 件，数字连接形成 1 组，接口有 44 个扣点，分布范围为 12 × 9 格。实际能否整层抬取还要试拼。</p>
+<p><img src="%E8%AF%95%E6%8B%BC%E5%88%86%E5%B1%82.jpg" alt="分界扣点及上部积木" loading="lazy" /></p>
+<h2 id="chapter-3">检查算法与边界</h2>
+<p>算法只覆盖当前 16 × 16 地块上沿竖直方向扣合的矩形件。底板计作第一板层，Y 为 0。未建模夹紧力、塑料弹性、实际质量、应力、摩擦、斜向装入路径和长期变形。以下都是本项目筛查规则，未作官方强度认证。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>本项目怎样计算</th>
+<th>减少误报的做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨层搭接</td>
+<td>逐格核对下方是否正好接触有凸点的顶面，按下层零件去重。两件及以上计一次跨接。</td>
+<td>不把光面板、侧面接触或隔空相邻算成扣合。</td>
+</tr>
+<tr>
+<td>悬臂与支撑</td>
+<td>计算本件底面矩形中心到所有支撑格四角形成的凸包的有向距离。外偏至少半格，或中心在边界且一侧伸出至少两格时提示。</td>
+<td>支撑不到一半但两端同有连接的桥面，默认只记为观察。单独的 1×1 装饰不因只有一扣而报警。</td>
+</tr>
+<tr>
+<td>细连接</td>
+<td>对双向扣合图找出一条边断开就会失联的支路。单点连接从 3 件、6 格板体积起提示，双点连接从 6 件、18 格板体积起提示。体积仅为占格数乘板层数。</td>
+<td>连续多道细连接保留靠底板的一处。体积仅用于筛查规模，不估算重量。</td>
+</tr>
+<tr>
+<td>抽件</td>
+<td>从底板出发做一次深度优先遍历，用最早可回到的祖先编号找割点，保留每个割点对应的失联分组。</td>
+<td>路径可以先上行再回到底板，避免漏掉横梁对两根立柱的连接。</td>
+</tr>
+<tr>
+<td>通缝</td>
+<td>依次扫描 X、Z 两个方向的相邻格，连续对缝至少 9 板高且两侧均有至少 3 道构件才纳入。</td>
+<td>缝顶或相邻一格已经有跨接就跳过。刻意可拆的构件仍需设计者判断。</td>
+</tr>
+<tr>
+<td>抬层</td>
+<td>从高到低逐层合并实际连通的积木，候选面再单独遍历。</td>
+<td>不允许切面穿过完整积木。不能借助即将移走的下部底座把两柱算成一组。</td>
+</tr>
+</tbody>
+</table></div>
+<p>「优先」用于显著偏心或带动较大上部的单点连接，「复核」用于通缝、可能偏转的支点与边界悬臂，「观察」包括两端有支点的桥跨和小装饰。这些类别只决定检查顺序。</p>
+<h2 id="chapter-4">复核脚本</h2>
+<pre><code class="language-sh">node scripts/test_clinic.cjs
+</code></pre>
+<p><a href="../web/street-clinic-core.js">算法文件</a>按高度生成接触图。<a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/test_clinic.cjs">独立测试</a>从两两矩形重叠重新生成接触图，逐件删除并遍历所有剩余节点，也对每个候选切面重新计算连通组。29 份模型共核对 2,372 次移除和 393 个切面，另查 2,500 件的容量边界。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">先试一面墙</a><a href="#chapter-2">查自己的作品</a><a href="#chapter-3">检查算法与边界</a><a href="#chapter-4">复核脚本</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

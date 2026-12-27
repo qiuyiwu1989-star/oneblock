@@ -1,0 +1,208 @@
+#pop.rlDialog{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;padding:0;margin:0;border:0;border-radius:0;overflow:hidden;background:#b9e0e5;color:#173a45}
+#pop.rlDialog>.head{display:none}
+#pop.rlDialog>.body{height:100%;padding:0;max-height:none;overflow:hidden}
+.rlRoot{position:relative;isolation:isolate;width:100%;height:100%;line-height:1.48;--r:clamp(17px,2vw,38px);--rlInk:#123842;--rlWhite:#fffdf2;--rlDark:#103540f2;--rlShadow:0 5px 22px #0d273532,0 2px 4px #0a223316;color:var(--rlInk)}
+#rlStage,#rlStage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#rlStage canvas:active{cursor:grabbing}
+.rlRoot button{padding:10px 15px;border-radius:14px;gap:7px;background:#eaf1ec;color:var(--rlInk);font-size:14px;line-height:1.3;box-shadow:none;font-weight:690}
+.rlRoot button.rlIcon{padding:0;width:43px;height:43px;min-height:43px;flex:none}
+.rlRoot p,.rlRoot small{font-size:13px;color:#52676a;margin:0;line-height:1.55}
+.rlRoot small{font-size:12px;font-weight:520}
+.rlRoot h2{font-size:24px;margin:3px 0}
+.rlRoot h3{font-size:17px}
+.rlRoot h4{font-size:14px;margin:14px 0 8px}
+.rlTop,.rlTop>div,.rlLaunch,.rlIntro,.rlBar,.rlSide,.rlDriver,.rlClockHead,.rlPrice,.rlPaper>div,#rlSheet header,#rlSheet header b,.rlOptions,.rlInspect{display:flex;align-items:center;gap:9px}
+.rlTop,.rlIntro,.rlBar,.rlClockHead,.rlPrice,.rlPaper>div,#rlSheet header{justify-content:space-between}
+.rlTop,#rlStation,#rlBottom,#rlCorner,#rlNotice,#rlClock,#rlSheet{position:absolute}
+.rlTop{left:var(--r);right:var(--r);top:calc(var(--r) + env(safe-area-inset-top));align-items:start;pointer-events:none}
+.rlTop>div{pointer-events:auto}
+.rlTitle,.rlTools button,#rlBottom,#rlStation,#rlSheet,#rlClock,#rlNotice,#rlCorner button{backdrop-filter:blur(15px);box-shadow:var(--rlShadow)}
+.rlRoot .rlTitle{background:var(--rlDark);color:white;gap:12px;padding:7px 20px 7px 7px;border-radius:19px}
+.rlTitle b{display:block;font-size:16px}
+.rlTitle small{color:#b7e6dc;display:block;font-size:12px}
+.rlTitle .rlIcon{background:#ffffff1c;color:white}
+.rlTools button{background:#fffef4f5;min-height:43px}
+.rlRoot button.rlYellow,.rlTools button.rlCrew{background:#ffda61;color:#503415;box-shadow:inset 0 -3px #dc902931}
+.rlTools button.rlCrew{box-shadow:var(--rlShadow)}
+#rlStation{top:calc(var(--r) + 74px + env(safe-area-inset-top));left:var(--r);background:#fff9e9f2;padding:11px 22px 12px 17px;border-radius:16px;border-left:6px solid #b44e36;max-width:50vw}
+#rlStation small{display:flex;gap:5px;align-items:center;color:#99513a;font-weight:650}
+#rlStation svg{width:15px;height:15px}
+#rlStation b{display:block;font-size:clamp(19px,1.8vw,32px);letter-spacing:-.035em}
+#rlTimer{font-size:12px;font-weight:650;color:#31685e}
+#rlNotice{left:50%;transform:translateX(-50%);padding:11px 18px;top:calc(var(--r) + 119px + env(safe-area-inset-top));background:#133946ee;color:#fff9ec;border-radius:14px;font-size:13px;max-width:min(550px,85vw);text-align:center;pointer-events:none;z-index:6;width:max-content}
+#rlClock{width:min(360px,34vw);top:calc(var(--r) + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:11px 20px 15px;background:var(--rlDark);color:white;font-size:13px;border-radius:18px}
+#rlClock small{color:#ede8d8}
+#rlScore{font-weight:720;color:#ffdb77}
+.rlTrack{margin-top:11px;height:6px;border-radius:9px;background:#ffffff46;position:relative}
+.rlTrack i{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border:3px solid #15404c;border-radius:50%;background:#ffedcd;z-index:1}
+.rlTrack i.now{background:#ffcb4d;box-shadow:0 0 0 4px #ffdc5680}
+.rlTrack i.done{background:#6ffee6}
+#rlNow{position:absolute;inset:0 auto 0 0;background:#ffce59;text-decoration:none;border-radius:9px}
+#rlBottom{width:min(788px,calc(100% - var(--r) * 2));left:50%;transform:translateX(-50%);bottom:calc(var(--r) + env(safe-area-inset-bottom));padding:20px 23px 15px;background:var(--rlDark);border:1px solid #fff3;border-radius:25px;color:white}
+.rlIntro{gap:14px;padding:0 0 16px;border-bottom:1px solid #ffffff2e}
+.rlLead small{color:#ffda61;font-size:13px;font-weight:690;letter-spacing:.08em}
+.rlLead h2{font-size:clamp(19px,1.67vw,26px);line-height:1.3}
+.rlLead p{color:#cde4e4;font-size:12px;margin-top:6px}
+.rlLaunch button{font-size:15px;padding:13px 19px;min-height:48px;background:var(--rlWhite)}
+.rlBar{padding-top:12px}
+.rlRoot .rlChoice{min-height:40px;padding:0 3px;background:transparent;justify-content:flex-start;text-align:left;color:white;gap:12px}
+.rlChoice small,.rlChoice b{display:block}
+.rlChoice small{color:#9bd1c8;font-size:11px}
+.rlChoice b{font-size:14px;margin-top:3px}
+.rlSide button{min-height:37px;padding:8px 12px;border-radius:11px;color:white;gap:5px;background:#ffffff17;font-size:13px}
+.rlSide svg{width:17px;height:17px}
+.rlRoot.rlAboard #rlBottom{width:auto;padding:8px;border-radius:21px}
+.rlDriver{gap:7px}
+.rlRoot .rlVote{display:grid;grid-template-columns:auto 1fr;column-gap:9px;row-gap:1px;text-align:left;padding:9px 16px;border-radius:14px;color:#f7fbf3;min-width:127px;background:#fff1}
+.rlVote svg{grid-row:1/3;color:#a3dace;width:22px;height:22px}
+.rlVote small{color:#b8d8db}
+#rlRing{background:#fff5d2;min-width:187px;display:flex;flex-direction:column;gap:0;padding:9px 20px;border-radius:14px}
+#rlRing b{display:flex;align-items:center;font-size:18px;gap:8px}
+#rlRing.rlGo{background:#ffcf3c;box-shadow:0 0 0 5px #ffdd7873;animation:rlBlink .42s infinite alternate}
+@keyframes rlBlink{to{background:#ffea75}}
+#rlCorner{left:var(--r);bottom:calc(var(--r) + env(safe-area-inset-bottom))}
+#rlCorner .rlExit{color:#1a454b;background:#fffef0f5}
+#rlSheet{top:calc(var(--r) + env(safe-area-inset-top) + 61px);right:var(--r);bottom:calc(var(--r) + env(safe-area-inset-bottom));width:min(398px,40vw);margin:auto 0;background:#fffdf5fc;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;height:fit-content;max-height:calc(100% - var(--r)*2 - 64px - env(safe-area-inset-top) - env(safe-area-inset-bottom));z-index:3;box-shadow:0 10px 44px #112d4540}
+#rlSheet header{flex:none;padding:15px 19px 12px;border-bottom:1px solid #dde9df}
+#rlSheet header b{font-size:17px}
+#rlSheet .rlIcon{width:32px;height:32px;min-height:32px}
+.rlScroll{padding:17px 19px 19px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.rlScroll h3{font-size:17px;line-height:1.5}
+.rlScroll .rlInfo{margin:10px 0 14px;font-size:13px;color:#546661}
+.rlOpen :is(#rlBottom,#rlClock,#rlCorner,#rlStation){visibility:hidden}
+.rlOpen #rlStage{right:min(420px,43vw);width:auto}
+.rlOpen #rlStage canvas{width:100%}
+.rlOpen .rlTools{visibility:hidden}
+#rlSheet button{font-size:13px;min-height:37px;padding:8px 10px;line-height:1.25;min-width:0}
+#rlSheet button.rlOn{background:var(--rlInk);color:white}
+#rlSheet button.rlOn small{color:#b5ded4}
+#rlSheet .rlFull{min-height:42px;width:100%;margin-top:11px;font-size:14px}
+.rlScroll .rlRoutes,.rlScroll .rlCarGrid,.rlColors,.rlCars,.rlStamps{display:grid;gap:6px}
+.rlScroll .rlRoutes{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rlSheet .rlRoutes button{font-size:16px;min-height:60px;justify-content:flex-start;text-align:left;padding:10px 15px;gap:11px}
+.rlRoutes span,.rlCars small,.rlMember span{display:block;min-width:0}
+.rlRoutes small,.rlMember small,.rlMember b{display:block;max-width:100%;text-overflow:ellipsis;overflow:hidden}
+.rlCars{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));margin-bottom:10px}
+#rlSheet .rlCars button{display:block;padding:7px 3px}
+.rlCars small{margin-bottom:2px;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.rlCarGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#rlSheet .rlCarGrid button{padding:8px 2px;font-size:12px}
+.rlColors,.rlStamps{grid-template-columns:repeat(6,minmax(0,1fr))}
+#rlSheet .rlColors button{flex-direction:column;padding:5px 1px;gap:2px}
+.rlColors i,.rlMember i{display:block;border-radius:50%;width:21px;height:21px;box-shadow:inset -1px -3px 0 #0002,inset 1px 2px 0 #fff4;flex:none}
+.rlOptions{gap:5px;margin-top:13px}
+#rlSheet .rlOptions button{flex:1;padding:7px 2px;gap:2px;font-size:12px}
+.rlOptions svg{width:15px;height:15px}
+.rlInspect{background:#f0f2e9;border-radius:14px;margin-top:12px;padding:7px}
+.rlInspect img{width:32%;height:105px;object-fit:contain}
+.rlInspect p{font-size:12px}
+#rlSheet .rlInspect button.rlLink{padding:5px 0;min-height:28px;background:transparent;color:#187468}
+.rlPrice{margin-bottom:9px}
+.rlPrice>b{color:#ab521d;font-size:15px}
+.rlStamps{padding:10px 0}
+.rlStamps div{display:flex;flex-direction:column;gap:5px;align-items:center;color:#819497;padding:10px 2px;background:#e9eee9;border-radius:14px}
+.rlStamps .has{background:#ffda73;color:#714a1b}
+.rlStamps .has small{color:inherit}
+#rlSheet .rlMember{display:flex;justify-content:flex-start;gap:11px;text-align:left;width:100%;padding:9px 5px;border-radius:0;border-bottom:1px solid #dbe1d9;background:none}
+#rlSheet .rlMember img{width:69px;height:59px;object-fit:contain}
+.rlMember span{flex:1}
+.rlMember b{font-size:14px;line-height:1.55}
+.rlMember svg{height:16px;width:16px;color:#427e72}
+.rlMember b.rlPoints{color:#df9821;font-size:15px}
+.rlPaper{position:relative;display:flex;flex-direction:column;padding:16px;text-align:center;border-radius:13px;background:#f7ebd1;color:#233e47;border-top:7px solid #146d60;overflow:hidden}
+.rlPaper h2{font-size:29px}
+.rlPaper img{width:100%;height:clamp(120px,21vh,240px);object-fit:contain;margin:11px 0}
+.rlPaper code{margin-top:14px;padding-top:10px;border-top:1.6px dashed #8e978e;color:#617976;font-size:13px}
+.rlPaper>div b{color:#c57823}
+#rlLink{width:100%;padding:8px;font-size:12px;user-select:all;margin-top:9px}
+.rlOpen:before{content:"";position:absolute;right:0;width:min(436px,44vw);inset-block:0;background:#e8e4d4}
+@media(max-width:1030px){
+ #rlClock{top:calc(var(--r) + 76px + env(safe-area-inset-top));right:var(--r);left:auto;transform:none;width:290px}
+ .rlTools button{padding:9px 11px}
+ #rlCorner{bottom:calc(var(--r) + 95px + env(safe-area-inset-bottom))}
+ #rlSheet{width:min(372px,45vw)}
+ .rlOpen #rlStage{right:min(414px,49vw)}
+ .rlOpen:before{width:min(426px,50vw)}
+ #rlStation{top:calc(var(--r) + 74px + env(safe-area-inset-top))}
+}
+@media(max-width:740px) and (orientation:portrait){
+ .rlRoot{--r:12px}
+ .rlRoot .rlTitle{gap:6px;padding:4px 10px 4px 4px;border-radius:14px}
+ .rlTitle b{font-size:13px}
+ .rlTitle small{font-size:10px}
+ .rlRoot .rlTitle button.rlIcon,.rlTools button.rlIcon,.rlRoot .rlTools button{min-height:35px;height:35px;width:35px;padding:5px;border-radius:12px;gap:0}
+ .rlTools{gap:5px}
+ .rlTools span{display:none}
+ #rlStation{top:calc(70px + env(safe-area-inset-top));left:12px;padding:7px 12px;border-radius:12px;border-left-width:4px}
+ #rlStation b{font-size:17px}
+ #rlStation small,#rlTimer{font-size:10px}
+ #rlBottom{padding:13px;border-radius:20px;max-width:480px}
+ .rlIntro{display:block;padding-bottom:10px}
+ .rlLead h2{font-size:19px}
+ .rlLead p{font-size:12px}
+ .rlLead small{display:none}
+ .rlLaunch{margin-top:11px}
+ .rlLaunch button{flex:1;min-height:40px;padding:9px 7px;font-size:14px}
+ .rlBar{padding-top:9px;gap:3px}
+ .rlChoice small{display:none}
+ .rlChoice b{font-size:12px;max-width:118px;text-overflow:ellipsis;overflow:hidden}
+ .rlRoot .rlChoice{gap:1px}
+ .rlChoice svg{display:none}
+ .rlSide{gap:6px}
+ .rlSide button{padding:7px;min-height:33px;font-size:12px;gap:0}
+ .rlSide svg{display:none}
+ #rlClock{top:calc(69px + env(safe-area-inset-top));width:45vw;padding:8px 12px 13px;border-radius:14px}
+ .rlClockHead{font-size:11px;white-space:nowrap;gap:4px}
+ .rlClockHead small{display:none}
+ #rlNotice{top:calc(151px + env(safe-area-inset-top));font-size:12px;padding:7px 12px}
+ .rlRoot.rlAboard #rlBottom{max-width:440px;width:calc(100% - 18px);padding:6px}
+ .rlRoot .rlVote{display:flex;flex-direction:column;flex:1;min-width:0;gap:1px;padding:8px 4px;font-size:13px}
+ .rlVote small{font-size:11px}
+ .rlVote svg{display:none}
+ #rlRing{min-width:120px;padding:6px;gap:2px}
+ #rlRing b{font-size:16px}
+ #rlRing small{font-size:11px}
+ #rlCorner{bottom:calc(88px + env(safe-area-inset-bottom))}
+ #rlCorner .rlExit{font-size:12px;padding:7px 11px;min-height:34px;gap:4px}
+ #rlCorner svg{width:16px;height:16px}
+ .rlOpen #rlStage{inset:0 0 53%;width:auto;height:auto}
+ .rlOpen:before{inset:auto 0 0 0;width:100%;height:54%}
+ #rlSheet{top:auto;right:0;left:0;width:100%;margin:0;bottom:0;border-radius:21px 21px 0 0;height:55%;max-height:none}
+ #rlSheet header{padding:9px 15px}
+ #rlSheet header b{font-size:16px}
+ .rlScroll{padding:12px var(--r) calc(18px + env(safe-area-inset-bottom))}
+}
+@media(max-width:365px) and (orientation:portrait){
+ .rlRoot{--r:9px}
+ .rlRoot .rlTitle{padding-right:7px}
+ .rlTitle b{font-size:12px}
+ .rlSide{gap:3px}
+ .rlSide button{font-size:11px;padding:6px 5px}
+ .rlChoice b{max-width:90px;font-size:11px}
+ .rlLead h2{font-size:18px}
+ #rlSheet .rlCarGrid button{font-size:11px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .rlRoot{--r:9px}
+ .rlRoot .rlTitle,.rlRoot .rlTools button,.rlRoot .rlIcon{min-height:32px;height:32px;padding:3px 9px;border-radius:10px;font-size:12px}
+ .rlRoot .rlTitle{padding-left:0}
+ .rlRoot .rlTitle small,.rlLead small,.rlLead p,.rlSide svg,.rlChoice small,.rlTitle .rlIcon+div small{display:none}
+ .rlRoot .rlTitle b{font-size:13px}
+ #rlStation{top:50px;padding:5px 10px;border-radius:10px}
+ #rlStation b{font-size:15px}
+ #rlStation small,#rlTimer{font-size:10px}
+ #rlBottom{padding:9px 15px;border-radius:15px;max-width:710px}
+ .rlLead h2{font-size:16px}
+ .rlIntro{padding-bottom:6px}
+ .rlLaunch button,.rlSide button,.rlRoot .rlChoice{font-size:12px;min-height:30px;padding:6px 10px;border-radius:10px}
+ .rlBar{padding-top:4px}
+ .rlChoice b{font-size:12px;margin:0}
+ #rlClock{top:49px;width:212px;padding:5px 11px 11px;font-size:11px}
+ #rlNotice{top:83px;font-size:11px}
+ #rlCorner{bottom:91px}
+ .rlRoot .rlVote,#rlRing{padding:5px 10px;font-size:12px}
+ #rlSheet{right:5px;top:5px;bottom:5px;width:min(335px,47vw);max-height:calc(100% - 10px);border-radius:14px}
+ #rlSheet header{padding:6px 11px}
+ #rlSheet header b{font-size:14px}
+ #rlSheet .rlScroll{padding:9px 11px 12px}
+}

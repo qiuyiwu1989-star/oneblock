@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>积木工厂 · 造物世界</title><link rel="stylesheet" href="web/main.css">
+<link rel="stylesheet" href="web/studio.css"></head>
+<body>
+<header>
+ <a class="brand" href="开始游玩.html" target="_blank" rel="noopener" title="打开游玩图鉴" style="text-decoration:none"><span id="logo"></span>积木工厂</a>
+ <nav><a class="dl street-link" href="street.html" target="_blank" rel="noopener"><i data-i="map"></i>第一条街</a><button data-tab="world"><i data-i="earth"></i>造物世界</button><button data-tab="studio"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6.5h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>照片工坊</button><button data-tab="library"><i data-i="boxes"></i>零件库</button><button data-tab="guide"><i data-i="book-open"></i>拼搭说明</button></nav>
+ <div class="actions"><button title="本地作品集" class="icon" id="shelf"><i data-i="library-big"></i></button><button class="icon" title="导入或保存模组" id="files"><i data-i="save"></i></button><button class="primary" id="order"><i data-i="shopping-bag"></i>备料清单<span id="amount"></span></button></div>
+</header>
+<main id="desk">
+ <section id="viewport">
+  <div id="scene"></div>
+  <div class="where"><button id="map"><i data-i="map"></i><span id="coord"></span><i data-i="chevron-down"></i></button>
+   <h1 id="name"></h1>
+   <div id="counts"></div>
+  </div>
+  <div id="explore"><button class="float" id="overview"><i data-i="earth"></i>世界全景</button><button class="float" id="random"><i data-i="dice-5"></i>探索下一座</button></div>
+  <div class="zoom float">
+   <button title="放大" id="plus"><i data-i="plus"></i></button><button title="缩小" id="minus"><i data-i="minus"></i></button><button title="俯视" id="top"><i data-i="grid-2x2"></i></button><button title="重置视角" id="reset"><i data-i="maximize-2"></i></button>
+  </div>
+  <div class="dock"><div id="tips"></div><div class="tools float" id="tools"></div></div>
+ </section>
+ <aside class="panel" id="side"></aside>
+</main>
+<section id="studio" hidden></section><section id="library" hidden></section>
+<dialog id="popup"></dialog>
+<div id="message" role="status"></div>
+<input id="fileInput" type="file" accept=".json" hidden>
+<script src="vendor/three.min.js"></script><script src="vendor/icons.js"></script><script src="web/library.js"></script>
+<script src="web/model.js"></script><script src="web/street-ldraw.js"></script><script src="web/scene.js"></script><script src="web/print.js"></script><script src="web/stock.js"></script><script src="vendor/jsfeat.min.js"></script><script src="vendor/frontalface.js"></script><script src="web/photo-engine.js"></script><script src="web/photo-input.js"></script><script src="web/studio.js"></script><script src="web/quote.js"></script><script src="web/gallery.js"></script><script src="web/app.js"></script>
+</body></html>

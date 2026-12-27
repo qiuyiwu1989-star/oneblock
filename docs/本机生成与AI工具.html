@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>让小砌参与设计 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/本机生成与AI工具.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>让小砌参与设计</h1>
+<p><strong>先选图纸，再让模型讲理由。</strong> 试试这样一个设计委托。</p>
+<blockquote>
+<p>来旅行的人在远方想念家人，想请你挑一款能把思念寄回去的店。</p>
+</blockquote>
+<p>在主机上打开<a href="../street.html?kit=1">模块工坊</a>，点「小砌帮我改」。锁住花窗画室，选「拆旧复用」，最多补 200 件。写入这句话，再点「AI 选款」。这次小砌从 8 份候选中选了爱心来信。它给房子添了一个从很远就能看见的红心屋顶。换成「松绿邮局」也能表达同一份心意，只需要再找 72 件。</p>
+<p><img src="%E5%B0%8F%E7%A0%8C%E9%80%89%E6%AC%BE%C2%B7%E7%88%B1%E5%BF%83%E6%9D%A5%E4%BF%A1.jpg" alt="锁住二层，选款模型推荐红心屋顶，图纸独立算出复用 32 件，补 80 件" loading="lazy" /></p>
+<p>这一次的推荐共 437 件、60 步。换屋顶要装 112 件，原设计可复用 32 件，所以补 80 件。切换「保留旧模块」或更改上限，候选会变化。模型给出的文字和顺序可能不同。数量以选中图纸的复算为准。</p>
+<h2 id="chapter-1">两种可用方式</h2>
+<p><strong>直接双击网页。</strong> <a href="../street.html?play=city">小砌造城</a>里填「在海边办生日会，摩天轮旁边有书店和花店，留两块空地」，做快速搭配。试着锁住屋子，压到 2,000 件，再看哪些街坊能留下。浏览器里的规则、生成器、约束搜索与模块评分不依赖语言模型。工坊用「试搭」可直接理解明确的改建词句。</p>
+<p><strong>请本机语言模型构思。</strong> 当前安装脚本面向 Apple 芯片 Mac，需要可运行的 Node.js 18 或更高版本。在项目目录双击「安装本机AI.command」，首次从 <a href="https://modelscope.cn/models/Qwen/Qwen3-4B-GGUF">Qwen3-4B-GGUF</a> 和 <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13723">llama.cpp b13723</a> 下载约 2.5 GB 的模型和推理程序。文件在项目内的隐藏目录 <code>.cache/atelier</code>，下载脚本会核对预置摘要，普通压缩包不带模型或二进制程序。</p>
+<p>双击「启动共建.command」，在<strong>主机本机</strong>打开 <a href="http://127.0.0.1:8787/street.html?play=city">127.0.0.1 上的小砌造城</a>。首次请求需要加载模型。共建朋友可使用快速设计，模型工具限主机回环地址。离线网页、普通静态网页服务和从局域网地址进入的页面没有主机模型按钮。保持启动窗口运行。不要同时开两份推理，服务空闲约三分钟会卸载模型。</p>
+<h2 id="chapter-2">哪一步由谁决定</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家进入</th>
+<th>可请小砌做的事</th>
+<th>游戏仍需核对的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../docs/小砌造城.html">小砌造城</a></td>
+<td>提议街名、建筑用途、开场和三封信</td>
+<td>已锁地块、指定位置、空地、数量与金额上限</td>
+</tr>
+<tr>
+<td><a href="../docs/小砌与AI共创.html">模块工坊</a></td>
+<td>读到通过筛选的模块名、描述和补件量，推荐其中一项并简述理由</td>
+<td>限定范围、冲突、跨接、旧件复用和确认采用</td>
+</tr>
+<tr>
+<td><a href="../docs/相片街角.html">相片街角</a></td>
+<td>根据改稿请求提议参数</td>
+<td>浏览器处理照片，用明确指令与锁定项修正提议</td>
+</tr>
+<tr>
+<td><a href="../street.html?play=wish">伙伴造街</a></td>
+<td>同时构思家、动物伙伴、花和小故事</td>
+<td>玩家保留项、结构、套装材料</td>
+</tr>
+<tr>
+<td><a href="../docs/积木家设计.html">我的积木家</a></td>
+<td>选择房型和两层活动</td>
+<td>房型、配色、内装与图纸的对应</td>
+</tr>
+<tr>
+<td><a href="../docs/海边游乐园.html">海边游乐园</a></td>
+<td>设计涂装、开场和烟花</td>
+<td>游乐设施与纪念品分别计件，虚拟动作不计入</td>
+</tr>
+<tr>
+<td><a href="../street.html?play=story">故事街</a></td>
+<td>把回忆写成三间店和三封信</td>
+<td>街区地址、店铺类型、装配图纸与确认开街</td>
+</tr>
+<tr>
+<td><a href="../street.html?play=curate">主题策展</a></td>
+<td>选择三个展品，写主题和展签</td>
+<td>展品去重、指定模块、预算和实际补件</td>
+</tr>
+<tr>
+<td><a href="../street.html?play=buddy">伙伴工坊</a></td>
+<td>起名字，选毛色和服饰</td>
+<td>角色用已登记的可搭结构生成</td>
+</tr>
+<tr>
+<td><a href="../street.html?play=garden">街角花圃</a></td>
+<td>配一粒花种</td>
+<td>花型、颜色与各个生长阶段的实体图纸</td>
+</tr>
+<tr>
+<td><a href="../street.html?play=outing">相约散步</a></td>
+<td>给街坊写一次两站行程</td>
+<td>可执行的活动、玩家的禁选与实际完成情况</td>
+</tr>
+</tbody>
+</table></div>
+<h3>一次推荐怎样进入游戏</h3>
+<p><a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/street-server.cjs">街区服务</a>检查来源与会话。<a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/street-llm.cjs">本机推理程序</a>只接受已登记的动作，按每一项的字段表限制回复。模块工坊先在浏览器中筛选，再给模型至多 16 份简短说明。它只能返回候选序号和一句理由。<a href="../web/street-kit-advisor.js">选择器</a>校验序号，界面保留至多三项供对照。改了文字、锁定、上限或离开面板，旧回复失效。模型启动失败或结果不符合要求时，使用本地试搭结果或提示重新设计。</p>
+<p>每次改建都可以回看原作。图纸生成器掌握具体积木和位置，材料篮计算价格，玩家决定是否放上街或提交核价。模型工具没有付款、下单、执行脚本或控制机器人的动作。输入里不要填姓名地址、密钥或收款资料。公开街名、图纸和故事时，受邀朋友会看到这些内容。</p>
+<h2 id="chapter-3">复查一台主机</h2>
+<pre><code class="language-sh">node scripts/setup-local-writer.cjs --check
+node scripts/check-local-ai.cjs
+node scripts/check-local-ai.cjs reviewKit facade city
+</code></pre>
+<p>第一条只检查模型文件与运行环境。第二条在当前机器运行全部 11 项真实推理，第三条用于单独复查这三项。<a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/scripts/check-local-ai.cjs">测试脚本</a>使用自带示例，直接调用本机推理和图纸编译器，没有连接用户街区。生成拼搭物时重新校验位置和用料，散步只测任务参数。某次通过不能保证每次文案都合意，更不能证明实物已经合格。没有安装模型时运行<a href="../docs/回归测试.html">普通回归</a>即可。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">两种可用方式</a><a href="#chapter-2">哪一步由谁决定</a><a href="#chapter-3">复查一台主机</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

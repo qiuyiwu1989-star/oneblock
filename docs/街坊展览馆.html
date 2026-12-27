@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>街坊展览馆 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/街坊展览馆.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>街坊展览馆</h1>
+<p>打开「造物手册 → 街坊展览馆」，带着自己的积木人走进穹顶展馆。也可以在街区网址加 <code>?play=expo</code> 直接入馆。若有邀请链接，参数要放在 <code>#street=</code> 前面。</p>
+<h2 id="chapter-1">怎么逛</h2>
+<ul>
+<li>点地面走路，点展台走近，拖动展品转动它。电脑用 WASD 行走、左右方向键切换展品、E 看图纸、空格投票、Esc 回街区。手机可以拖动摇杆。</li>
+<li>每个展厅放三件作品。底部左右箭头会带你逛到下一间。同一厅中的街坊可以互相看见，最多同时显示五位其他访客。大家点同一个展位时，人仔会在附近错开站位。</li>
+<li>点「我要参展」，从街上的建筑或本机作品架挑选图纸，写一句展签，确认后公开。今日灵感只供参考。最多同时展出三份，街区共有二十四个玩家展位。相同零件换顺序、改名或旋转正方形零件都不会重复占位。</li>
+<li>每件作品每天可以投一票，自己的作品也可以投。同票时，先达到该票数的展品当选。至少有一票才有明星作品。亮金色展签和立体星星标记今天的明星。</li>
+<li>每日零点换展，联机看主机日期，本机看设备日期。前一天的明星以「昨日明星」身份留展一天，旧票留在昨天。昨日展品不参加当天投票。若馆藏作品再次参选，票数从零开始。</li>
+<li>点「看图纸」即可收入作品架、打开 3D 跟拼、下载图纸、寄给朋友或加入材料篮。回街区后从作品架选空地复刻。加入材料篮不会下单。</li>
+</ul>
+<h2 id="chapter-2">三份原创馆藏</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align:right">件数，含底板</th>
+<th style="text-align:right">拼装步数</th>
+<th style="text-align:right">零件与颜色组合</th>
+<th>版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>云朵旅行家</td>
+<td style="text-align:right">59</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">21</td>
+<td>26dc7547</td>
+</tr>
+<tr>
+<td>星海剧院</td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">22</td>
+<td>8768a042</td>
+</tr>
+<tr>
+<td>樱花茶亭</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">20</td>
+<td>0b10b401</td>
+</tr>
+</tbody>
+</table></div>
+<p>剧院后墙每一皮交替横铺与纵铺，用长砖连起三个体块。茶亭用三条跨梁板托住屋顶。三款馆藏均能生成分步和零件清单，当前几何检查没有弱悬挑提醒。实际稳定性仍需打样验证。</p>
+<h2 id="chapter-3">留意公开范围</h2>
+<ul>
+<li>本机试展只保存在当前浏览器和这条街的存档中，只统计你自己投的票。联机展厅每个街区单独记录。换街、换邀请码或离线都不会混用。</li>
+<li>联机送展会在本街公开昵称、展签与积木图纸，其他访客可以保存和转送。请只展出有权分享的作品。建筑后续改动不影响送展时的版本，撤展也不会删除别人已保存的副本。撤下的图纸当天不能重投。</li>
+<li>展馆借用街坊邮局的本机邮号凭据。服务端按街区、日期、作品与邮号记票。刷新、断线重连、在同一浏览器打开多个标签页都不会重复投票。换浏览器、换设备或清除站点数据可能产生新邮号。适用于可信局域网的朋友聚会，不适合有奖金的公开评选。</li>
+<li>服务端只在内存同步访客人仔和站位，展览数据保存在共建数据目录下的 <code>exhibitions/&lt;roomId&gt;.json</code>。每日首次访问更新展品和上一天的留展记录。</li>
+</ul>
+<h2 id="chapter-4">回归</h2>
+<p>运行 <code>node --test scripts/test_expo.cjs</code>，使用随机回环端口和临时存档。覆盖积木几何、展品版本、同构图纸去重、撤展、同名玩家、并发投票、平票、跨天换展、跨街区、掉线重启和非法输入。前端以 <code>web/street-expo-core.js</code>、<code>web/street-expo-scene.js</code>、<code>web/street-expo.js</code> 的顺序加载。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">怎么逛</a><a href="#chapter-2">三份原创馆藏</a><a href="#chapter-3">留意公开范围</a><a href="#chapter-4">回归</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

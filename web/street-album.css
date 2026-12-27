@@ -1,0 +1,59 @@
+/* A portable street postcard. Nothing outside the dialog inherits its style. */
+#albumDesk{font-size:14px;line-height:1.45;color:var(--ink);--albumInk:#165661}
+#pop:has(#albumDesk) .foot .primary{background:#116774}
+.albumTop,.albumLot,.albumStory,.albumStory label,.albumMode{display:flex;align-items:center}
+.albumTop{justify-content:space-between;gap:15px;margin:3px 0 11px}
+.albumTop h3{margin-top:2px;font-size:20px;color:var(--albumInk)}
+.albumTop>span{text-align:right;flex:none}
+.albumTop small,.albumLot small{display:block}
+.albumPaper{background:linear-gradient(180deg,var(--albumSky),#e8f5ef 78%,#c1e5db);border-radius:16px;overflow:hidden;position:relative}
+.albumPaper:after{content:"";position:absolute;bottom:0;left:0;right:0;height:5px;background:repeating-linear-gradient(126deg,#d94831 0 11px,#fff8ec 11px 20px,#24858b 20px 31px,#fff8ec 31px 40px);pointer-events:none}
+#albumStage{height:clamp(182px,31dvh,274px);display:grid;place-items:center;overflow:hidden;touch-action:none}
+#albumStage canvas{position:absolute;inset:0;display:block;cursor:grab;touch-action:none}
+#albumStage canvas:active{cursor:grabbing}
+#albumStage img{height:180px}
+#albumDesk .albumMode{position:absolute;top:10px;right:10px;min-height:34px;background:#103849ec;color:#f4fff9;gap:6px;border-radius:12px;padding:7px 12px;font-size:13px}
+#albumDesk button svg{width:17px;height:17px}
+.albumLot{margin-top:11px;gap:10px}
+.albumLot button{padding:9px;min-width:37px}
+#albumInfo{min-width:0;flex:1}
+#albumInfo strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:15px}
+#albumInfo small{margin-top:3px}
+#albumDesk .albumKeep{background:#dff3ef;padding-inline:14px;font-size:13px;color:#17574f}
+#albumDesk .albumTip{font-size:12px;margin:8px 0 10px}
+#albumDesk .albumPrivate{border:1px solid #f2e6cf;padding:10px 13px;font-size:12px;border-radius:14px;color:#795928;background:#fffaef}
+.albumStory{flex-wrap:wrap;gap:12px;background:#eef7f5;border-radius:15px;padding:12px 14px;margin:9px 0;justify-content:space-between;align-items:flex-start}
+.albumStory label,.albumStory summary,.albumName{font-size:13px;font-weight:700;color:var(--albumInk);cursor:pointer}
+.albumStory input{accent-color:var(--albumInk);width:17px;height:17px;margin:0 6px 0 0}
+.albumStory details{flex:1;min-width:136px}
+.albumStory details[open]{flex-basis:100%}
+.albumStory summary{text-align:right;list-style-position:inside}
+.albumStory details[open] summary{text-align:left}
+.albumStory p{margin:7px 0 0;color:#305760}
+.albumName input{display:block;margin:6px 0 14px;font-size:16px;font-weight:500}
+@media(max-width:600px){
+ .albumTop h3{font-size:16px}
+ .albumTop b{font-size:12px}
+ .albumLot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+ #albumDesk .albumKeep{grid-column:1/-1;min-height:36px}
+ #albumInfo{text-align:center}
+ #albumInfo strong{font-size:14px}
+ #albumInfo small{font-size:11px}
+ .albumTop small,.albumStory label,.albumStory summary{font-size:12px}
+ .albumStory{padding:10px;gap:8px}
+ .albumStory details{min-width:120px}
+ #albumDesk .albumTip,#albumDesk .albumPrivate{font-size:11px}
+ #albumDesk .albumMode{font-size:11px;min-height:30px;padding:5px 8px;right:7px;top:7px}
+ #pop:has(#albumDesk) .foot button{font-size:13px;padding:9px 7px;gap:4px}
+}
+@media(max-width:410px){
+ #pop:has(#albumDesk) .foot svg{display:none}
+}
+.albumMarker{position:absolute;z-index:1;background:#fbd350;border:2px solid #fff;color:#103849;box-shadow:0 3px 6px #20393c38;transform:translate(-50%,-100%);min-width:23px;text-align:center;border-radius:9px;font:bold 13px/19px system-ui;pointer-events:none}
+.albumMarker::after{content:"";display:block;position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:white}
+#albumDesk .albumMode{z-index:2}
+.albumTop>div{min-width:0;overflow-wrap:anywhere}
+.albumStory p{overflow-wrap:anywhere}
+@media(max-width:410px) and (max-height:740px){
+ #albumStage{height:158px}
+}

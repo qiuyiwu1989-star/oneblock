@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>扫码共建 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/扫码共建.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>扫码共建</h1>
+<p>请在可信局域网里启动共建版，主机保持在线。朋友用手机连接同一网络，打开相机扫码，选择用浏览器打开邀请。无需把链接发到公共网站。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>从哪里点邀请</th>
+<th>朋友进入的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>街上</td>
+<td>当前街区</td>
+</tr>
+<tr>
+<td>屋内</td>
+<td>当前街区的这间屋子</td>
+</tr>
+<tr>
+<td>双人同搭台</td>
+<td>指定同搭台，能和你一起修改设计</td>
+</tr>
+<tr>
+<td>微缩探险</td>
+<td>指定地块上的最新作品</td>
+</tr>
+<tr>
+<td>合力拼搭</td>
+<td>本次拼搭桌与当前进度</td>
+</tr>
+<tr>
+<td>接力高塔</td>
+<td>指定塔号，包括已经封顶的作品</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>拿到链接或邀请卡的人可以进入整个共建世界，改建地块并提交待核价申请。</strong> 只给信任的朋友。保存的图片包含完整邀请权限，请勿公开发布或放进公共相册。邀请卡不会自动发送。</p>
+<h2 id="chapter-1">怎么用</h2>
+<ul>
+<li>点小码或「放大」即可看大图。扫码不易识别时，放大并留出白边，或点「另存邀请卡」得到 1080 × 1350 的 PNG。另存只是本地下载，主机仍要运行。</li>
+<li>本机文件适合离线练习。<code>localhost</code>、<code>127.0.0.1</code> 等回环地址不会显示二维码。要让另一台设备加入，请先在主机使用局域网启动方式。地址变化后请重新打开邀请。</li>
+<li>如果能识别二维码却打不开，请确认两台设备都可以访问同一局域网，主机没有休眠或退出服务。可以让朋友用浏览器打开复制的邀请链接。</li>
+<li>二维码渲染所需代码随项目提供。生成过程中不会把链接交给在线制码服务，也不要求相机权限。局域网使用独立主机服务，本机文件中的作品不会自动成为联机存档。</li>
+</ul>
+<h2 id="chapter-2">接入和验证</h2>
+<p>页面加载 <code>vendor/qrcodegen.js</code>、<code>web/street-invite.js</code> 和 <code>web/street-invite.css</code>。已有只读邀请框后，调用 <code>StreetInvite.attach(input, {scene, notice})</code>。场景名和补充说明会放在大图与邀请卡上。组件保留原有复制操作，缺少制码库时会显示提示。当前识别项目既有的 <code>/street.html</code> 邀请格式、局域网私有 IPv4 或链路本地地址。多余参数、外站和无效邀请不生成二维码。二维码保留原链接的查询项和片段，使用五格白边。</p>
+<p>生成库来自 <a href="https://www.nayuki.io/page/qr-code-generator-library">Project Nayuki 的 QR Code generator library</a>。官方 <a href="https://www.nayuki.io/res/qr-code-generator-library/qrcodegen.js">JavaScript 文件</a> 原样保存在 <code>vendor/qrcodegen.js</code>，许可证随源文件及 <code>vendor/qrcodegen.LICENSE.txt</code> 提供。该文件的 SHA-256 为 <code>2511bc17f40a3c41d4a0578995db956b38997334d3d20113a5d4dc5c49c69480</code>。</p>
+<p>运行 <code>node --test scripts/test_invite.cjs</code> 检查六种专用测试链接、回环地址、非法参数和缺库时的行为。配备 Swift 的 Mac 可运行 <code>INVITE_MAC_DECODE=1 node --test scripts/test_invite.cjs</code>，由 Core Image 在本机解码，并逐字比较所有链接。另用隔离服务和测试用假邀请检查了六个入口，包含手机宽度 320 和 390 像素。小码截图、放大截图和下载的 PNG 共 18 张均能在本机还原对应链接，未实际用另一部手机连接主机。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">怎么用</a><a href="#chapter-2">接入和验证</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

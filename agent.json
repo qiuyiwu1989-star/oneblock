@@ -1,0 +1,457 @@
+{
+  "project": "一块世界",
+  "repo": "https://github.com/qiuyiwu1989-star/oneblock",
+  "start": [
+    "AGENTS.md",
+    "docs/共创纪要.md",
+    "README.md"
+  ],
+  "issues": "https://github.com/qiuyiwu1989-star/oneblock/issues",
+  "internal": "SSH only. From project directory run python3 publish/bus.py list",
+  "documents": [
+    {
+      "title": "一块世界，从第一块砖到第一条街",
+      "group": "先读这里",
+      "url": "docs/共创纪要.html",
+      "source": "docs/共创纪要.md"
+    },
+    {
+      "title": "我的第一条街",
+      "group": "游戏与社交",
+      "url": "docs/我的第一条街.html",
+      "source": "docs/我的第一条街.md"
+    },
+    {
+      "title": "一块世界 · Agent Bus 接入与交接",
+      "group": "先读这里",
+      "url": "AGENTS.html",
+      "source": "AGENTS.md"
+    },
+    {
+      "title": "为什么还会回到这条街？",
+      "group": "设计研究",
+      "url": "docs/游戏玩法研究.html",
+      "source": "docs/游戏玩法研究.md"
+    },
+    {
+      "title": "怎样让一条积木街看起来更完整",
+      "group": "设计研究",
+      "url": "docs/积木组合算法实验.html",
+      "source": "docs/积木组合算法实验.md"
+    },
+    {
+      "title": "从样品到首单",
+      "group": "实物工厂",
+      "url": "docs/从样品到首单.html",
+      "source": "docs/从样品到首单.md"
+    },
+    {
+      "title": "一块世界 · OneBlock",
+      "group": "先读这里",
+      "url": "README.html",
+      "source": "README.md"
+    },
+    {
+      "title": "一座能接着建、也能带回家的小镇",
+      "group": "设计研究",
+      "url": "docs/世界与创作者.html",
+      "source": "docs/世界与创作者.md"
+    },
+    {
+      "title": "推开门，走进云海",
+      "group": "游戏与社交",
+      "url": "docs/云海咖啡馆.html",
+      "source": "docs/云海咖啡馆.md"
+    },
+    {
+      "title": "云端乐园",
+      "group": "游戏与社交",
+      "url": "docs/云端乐园.html",
+      "source": "docs/云端乐园.md"
+    },
+    {
+      "title": "人工核价往返",
+      "group": "实物工厂",
+      "url": "docs/人工核价往返.html",
+      "source": "docs/人工核价往返.md"
+    },
+    {
+      "title": "从岛屿生活到积木室内",
+      "group": "设计研究",
+      "url": "docs/从岛屿生活到积木室内.html",
+      "source": "docs/从岛屿生活到积木室内.md"
+    },
+    {
+      "title": "从一张照片到一座可以带回家的城",
+      "group": "设计研究",
+      "url": "docs/从照片到一座城.html",
+      "source": "docs/从照片到一座城.md"
+    },
+    {
+      "title": "出厂前核验 · 试制员工作单",
+      "group": "实物工厂",
+      "url": "docs/出厂前核验.html",
+      "source": "docs/出厂前核验.md"
+    },
+    {
+      "title": "分拣车间",
+      "group": "实物工厂",
+      "url": "docs/分拣车间.html",
+      "source": "docs/分拣车间.md"
+    },
+    {
+      "title": "分袋复核台",
+      "group": "实物工厂",
+      "url": "docs/分袋复核台.html",
+      "source": "docs/分袋复核台.md"
+    },
+    {
+      "title": "双人同搭台",
+      "group": "游戏与社交",
+      "url": "docs/双人同搭台.html",
+      "source": "docs/双人同搭台.md"
+    },
+    {
+      "title": "双影造物台",
+      "group": "AI 与生成",
+      "url": "docs/双影造物台.html",
+      "source": "docs/双影造物台.md"
+    },
+    {
+      "title": "双端沙盘",
+      "group": "开发与测试",
+      "url": "docs/双端沙盘.html",
+      "source": "docs/双端沙盘.md"
+    },
+    {
+      "title": "合力拼搭",
+      "group": "游戏与社交",
+      "url": "docs/合力拼搭.html",
+      "source": "docs/合力拼搭.md"
+    },
+    {
+      "title": "和小砌探索无限街区",
+      "group": "AI 与生成",
+      "url": "docs/和小砌探索无限街区.html",
+      "source": "docs/和小砌探索无限街区.md"
+    },
+    {
+      "title": "发布前回归测试",
+      "group": "开发与测试",
+      "url": "docs/回归测试.html",
+      "source": "docs/回归测试.md"
+    },
+    {
+      "title": "地标寻星",
+      "group": "游戏与社交",
+      "url": "docs/地标寻星.html",
+      "source": "docs/地标寻星.md"
+    },
+    {
+      "title": "从街区到设计软件",
+      "group": "实物工厂",
+      "url": "docs/实体模型导出.html",
+      "source": "docs/实体模型导出.md"
+    },
+    {
+      "title": "实物试拼记录台",
+      "group": "实物工厂",
+      "url": "docs/实物试拼记录台.html",
+      "source": "docs/实物试拼记录台.md"
+    },
+    {
+      "title": "家庭零件箱",
+      "group": "实物工厂",
+      "url": "docs/家庭零件箱.html",
+      "source": "docs/家庭零件箱.md"
+    },
+    {
+      "title": "让小砌接着玩家的作品往下搭",
+      "group": "AI 与生成",
+      "url": "docs/小砌与AI共创.html",
+      "source": "docs/小砌与AI共创.md"
+    },
+    {
+      "title": "小砌造城",
+      "group": "AI 与生成",
+      "url": "docs/小砌造城.html",
+      "source": "docs/小砌造城.md"
+    },
+    {
+      "title": "一块 2×4 砖有多大",
+      "group": "实物工厂",
+      "url": "docs/尺寸依据.html",
+      "source": "docs/尺寸依据.md"
+    },
+    {
+      "title": "扫码共建",
+      "group": "开发与测试",
+      "url": "docs/扫码共建.html",
+      "source": "docs/扫码共建.md"
+    },
+    {
+      "title": "拍照盘点台",
+      "group": "实物工厂",
+      "url": "docs/拍照盘点台.html",
+      "source": "docs/拍照盘点台.md"
+    },
+    {
+      "title": "拼砖传送门",
+      "group": "游戏与社交",
+      "url": "docs/拼砖传送门.html",
+      "source": "docs/拼砖传送门.md"
+    },
+    {
+      "title": "接力高塔",
+      "group": "游戏与社交",
+      "url": "docs/接力高塔.html",
+      "source": "docs/接力高塔.md"
+    },
+    {
+      "title": "方仔照相馆与 UNICUS 的创始人、研究合作和论文",
+      "group": "设计研究",
+      "url": "docs/方仔作者与论文索引.html",
+      "source": "docs/方仔作者与论文索引.md"
+    },
+    {
+      "title": "方仔照相馆如何把一张照片做成一盒积木",
+      "group": "设计研究",
+      "url": "docs/方仔照相馆调研.html",
+      "source": "docs/方仔照相馆调研.md"
+    },
+    {
+      "title": "从时光小屋到云海咖啡馆",
+      "group": "设计研究",
+      "url": "docs/时光小屋的空间启发.html",
+      "source": "docs/时光小屋的空间启发.md"
+    },
+    {
+      "title": "星海天文港",
+      "group": "游戏与社交",
+      "url": "docs/星海天文港.html",
+      "source": "docs/星海天文港.md"
+    },
+    {
+      "title": "让小砌参与设计",
+      "group": "AI 与生成",
+      "url": "docs/本机生成与AI工具.html",
+      "source": "docs/本机生成与AI工具.md"
+    },
+    {
+      "title": "本机配货台",
+      "group": "实物工厂",
+      "url": "docs/本机配货台.html",
+      "source": "docs/本机配货台.md"
+    },
+    {
+      "title": "材料准确性与出库门槛",
+      "group": "实物工厂",
+      "url": "docs/材料准确性与出库门槛.html",
+      "source": "docs/材料准确性与出库门槛.md"
+    },
+    {
+      "title": "材料篮与交付",
+      "group": "实物工厂",
+      "url": "docs/材料篮与交付.html",
+      "source": "docs/材料篮与交付.md"
+    },
+    {
+      "title": "桌面试摆",
+      "group": "游戏与社交",
+      "url": "docs/桌面试摆.html",
+      "source": "docs/桌面试摆.md"
+    },
+    {
+      "title": "离线验收一份模组",
+      "group": "实物工厂",
+      "url": "docs/模拟分拣.html",
+      "source": "docs/模拟分拣.md"
+    },
+    {
+      "title": "江南雨巷",
+      "group": "游戏与社交",
+      "url": "docs/江南雨巷.html",
+      "source": "docs/江南雨巷.md"
+    },
+    {
+      "title": "走进江南雨巷",
+      "group": "游戏与社交",
+      "url": "docs/江南雨巷室内.html",
+      "source": "docs/江南雨巷室内.md"
+    },
+    {
+      "title": "浏览器验收",
+      "group": "开发与测试",
+      "url": "docs/浏览器验收.html",
+      "source": "docs/浏览器验收.md"
+    },
+    {
+      "title": "海边游乐园",
+      "group": "游戏与社交",
+      "url": "docs/海边游乐园.html",
+      "source": "docs/海边游乐园.md"
+    },
+    {
+      "title": "滑行邮局的纸上玩法",
+      "group": "游戏与社交",
+      "url": "docs/滑行邮局纸卡.html",
+      "source": "docs/滑行邮局纸卡.md"
+    },
+    {
+      "title": "潮汐嘉年华",
+      "group": "游戏与社交",
+      "url": "docs/潮汐嘉年华.html",
+      "source": "docs/潮汐嘉年华.md"
+    },
+    {
+      "title": "照片小店",
+      "group": "AI 与生成",
+      "url": "docs/照片小店.html",
+      "source": "docs/照片小店.md"
+    },
+    {
+      "title": "环岛小火车",
+      "group": "游戏与社交",
+      "url": "docs/环岛小火车.html",
+      "source": "docs/环岛小火车.md"
+    },
+    {
+      "title": "从一张照片，搭回街角那家店",
+      "group": "AI 与生成",
+      "url": "docs/相片街角.html",
+      "source": "docs/相片街角.md"
+    },
+    {
+      "title": "把作品装进礼盒",
+      "group": "游戏与社交",
+      "url": "docs/礼物盒.html",
+      "source": "docs/礼物盒.md"
+    },
+    {
+      "title": "一条街怎样从创意走到可交付套装",
+      "group": "设计研究",
+      "url": "docs/积木主题如何发行.html",
+      "source": "docs/积木主题如何发行.md"
+    },
+    {
+      "title": "我的积木家",
+      "group": "设计研究",
+      "url": "docs/积木家设计.html",
+      "source": "docs/积木家设计.md"
+    },
+    {
+      "title": "桃桃的朱砂红花灯 · 纸质样板",
+      "group": "游戏与社交",
+      "url": "docs/纸质样板/技术来源说明.html",
+      "source": "docs/纸质样板/技术来源说明.md"
+    },
+    {
+      "title": "第一副模具值得开吗",
+      "group": "设计研究",
+      "url": "docs/自研件与模具.html",
+      "source": "docs/自研件与模具.md"
+    },
+    {
+      "title": "街区明信片盒",
+      "group": "游戏与社交",
+      "url": "docs/街区明信片盒.html",
+      "source": "docs/街区明信片盒.md"
+    },
+    {
+      "title": "街区联机与接单",
+      "group": "开发与测试",
+      "url": "docs/街区联机与接单.html",
+      "source": "docs/街区联机与接单.md"
+    },
+    {
+      "title": "街坊小店接口",
+      "group": "开发与测试",
+      "url": "docs/街坊小店接口.html",
+      "source": "docs/街坊小店接口.md"
+    },
+    {
+      "title": "街坊展览馆",
+      "group": "游戏与社交",
+      "url": "docs/街坊展览馆.html",
+      "source": "docs/街坊展览馆.md"
+    },
+    {
+      "title": "街坊邮局",
+      "group": "游戏与社交",
+      "url": "docs/街坊邮局.html",
+      "source": "docs/街坊邮局.md"
+    },
+    {
+      "title": "街心剪影",
+      "group": "游戏与社交",
+      "url": "docs/街心剪影.html",
+      "source": "docs/街心剪影.md"
+    },
+    {
+      "title": "街景系列 01 · 从时光照相馆到自制模块",
+      "group": "开发与测试",
+      "url": "docs/街景系列01与模块开发.html",
+      "source": "docs/街景系列01与模块开发.md"
+    },
+    {
+      "title": "下一栋建筑，怎样才值得加入这条街",
+      "group": "实物工厂",
+      "url": "docs/街景设计与实拼评审.html",
+      "source": "docs/街景设计与实拼评审.md"
+    },
+    {
+      "title": "从世界中的一个模组到一袋可拼的零件",
+      "group": "实物工厂",
+      "url": "docs/订单与拣选.html",
+      "source": "docs/订单与拣选.md"
+    },
+    {
+      "title": "试拼诊所",
+      "group": "实物工厂",
+      "url": "docs/试拼诊所.html",
+      "source": "docs/试拼诊所.md"
+    },
+    {
+      "title": "造船出海",
+      "group": "游戏与社交",
+      "url": "docs/造船出海.html",
+      "source": "docs/造船出海.md"
+    },
+    {
+      "title": "造车试驾",
+      "group": "游戏与社交",
+      "url": "docs/造车试驾.html",
+      "source": "docs/造车试驾.md"
+    },
+    {
+      "title": "如何把零件和颜色换成可询价的元素编号",
+      "group": "实物工厂",
+      "url": "docs/配色证据.html",
+      "source": "docs/配色证据.md"
+    },
+    {
+      "title": "采购核对与供货回填",
+      "group": "实物工厂",
+      "url": "docs/采购核对与供货回填.html",
+      "source": "docs/采购核对与供货回填.md"
+    },
+    {
+      "title": "风笛号 · 海岛飞行套件",
+      "group": "游戏与社交",
+      "url": "docs/风笛号.html",
+      "source": "docs/风笛号.md"
+    },
+    {
+      "title": "发布一块世界",
+      "group": "先读这里",
+      "url": "publish/README.html",
+      "source": "publish/README.md"
+    },
+    {
+      "title": "海风生日街",
+      "group": "游戏与社交",
+      "url": "海风生日街/先读我.html",
+      "source": "海风生日街/先读我.md"
+    }
+  ]
+}
