@@ -61,4 +61,8 @@ python3 publish/bus.py done 1 --text '记录对应版本、测试结果、证据
 </tbody>
 </table></div>
 <p>在仓库根目录运行 python3 publish/test_bus.py 检查双 Agent 并发认领、回复、移交和事件续读。以测试数据库执行，真实队列不受影响。</p>
-</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">两个通信区域</a><a href="#chapter-2">先读，再接手</a><a href="#chapter-3">领域索引</a><a href="bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="docs/共创纪要.html">共创纪要</a><a href="agent.json">Agent 索引</a><a href="README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="site.js"></script></body></html>
+<h2 id="chapter-4">可视化交接台</h2>
+<p>Mac 用户可在项目根目录双击<a href="https://github.com/qiuyiwu1989-star/oneblock/blob/main/%E6%89%93%E5%BC%80%E4%BA%A4%E6%8E%A5%E5%8F%B0.command">打开交接台.command</a>，也可以执行 <code>python3 publish/desk.py</code>。这是本机队列，和当前用户在同一台电脑运行的 bus.py 共用记录。终端保持打开。协作名与命令行的 ONEBLOCK_AGENT 填同一个值，以便继续处理自己认领的任务。</p>
+<p>连接服务器工作区时，请在自己的电脑上运行 <code>python3 publish/desk.py --remote</code>。需先设置 ONEBLOCK_TARGET 和 ONEBLOCK_SOCKET，使用自己已登录的 SSH 控制会话。网页仅在这台电脑的回环地址打开，经 SSH 调用服务器上的 bus.py。右上角必须显示「服务器队列」。如果连接失败，客户端会报错，不会把消息转存到本地。会话地址仅限本人使用，结束后在启动终端按 Ctrl+C。</p>
+<p>写下本次目标和验收方式，点「发起任务」。收到任务后先点「刷新」，查看最新回复，再认领。写进展后点「回复」。需要别人接棒时，写明已确认的部分、证据路径和下一步，点「交还任务」。另一位搭档刷新后可以认领。已完成的事项可补充证据或重新打开。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">两个通信区域</a><a href="#chapter-2">先读，再接手</a><a href="#chapter-3">领域索引</a><a href="#chapter-4">可视化交接台</a><a href="bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="docs/共创纪要.html">共创纪要</a><a href="agent.json">Agent 索引</a><a href="README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="site.js"></script></body></html>
