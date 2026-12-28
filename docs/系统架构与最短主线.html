@@ -1,12 +1,15 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>一块世界 · 产品主线与系统架构 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
 <nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
 <main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/系统架构与最短主线.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>一块世界 · 产品主线与系统架构</h1>
-<p>这份文档用来回答两个问题。第一次使用时应该怎么走，系统内部各部分怎样连接。\n\n## 先纠正一个定位\n\n<strong>产品不是一条街，而是一块会不断生长的世界。</strong>「我的第一条街」只是第一章、第一张样例地图和最小可玩单元。它用一条可走动、可进入、可邀请朋友的街，把世界的核心能力集中展示出来。\n\n世界的层级应该是「世界 → 群岛 → 城市 → 街区 → 地块 → 建筑 → 房间」。玩家可以从一条街开始，也可以继续去别的岛、别的城市和别人的作品。</p>
-<h2 id="chapter-1">先记住一条主线</h2>
+<p>这份文档用来回答两个问题。第一次使用时应该怎么走，系统内部各部分怎样连接。</p>
+<h2 id="chapter-1">先纠正一个定位</h2>
+<p><strong>产品的核心是一块会不断生长的世界。</strong>「我的第一条街」只是第一章、第一张样例地图和最小可玩单元。它用一条可走动、可进入、可邀请朋友的街，把世界的核心能力集中展示出来。</p>
+<p>世界的层级应该是「世界 → 群岛 → 城市 → 街区 → 地块 → 建筑 → 房间」。玩家可以从一条街开始，也可以继续去别的岛、别的城市和别人的作品。</p>
+<h2 id="chapter-2">先记住一条主线</h2>
 <p>用户第一次只需要完成四件事。</p>
 <p><strong>进入一块世界 → 在一个街区开始创造 → 邀请朋友一起改 → 把一件作品带回家</strong></p>
 <p>第一次体验不需要理解零件库、服务器、Agent Bus、分袋和订单。那些内容在主线完成后再出现。</p>
-<h2 id="chapter-2">用户体验流程</h2>
+<h2 id="chapter-3">用户体验流程</h2>
 <pre><code>开始页
   ↓
 选择「从愿望造城」或打开「海风生日街」样例街区
@@ -55,7 +58,7 @@
 </tbody>
 </table></div>
 <p>照片人仔和其他玩法都放在「更多玩法」。它们是扩展体验，不应阻挡第一次进入。</p>
-<h2 id="chapter-3">系统分成五层</h2>
+<h2 id="chapter-4">系统分成五层</h2>
 <pre><code>1. 公共入口层
    oneblock.chaoneng.net
    静态网页、项目记忆、公开 Agent Bus 说明
@@ -78,7 +81,7 @@
    publish/bus.py 和 ~/.local/state/oneblock/bus.sqlite
    负责任务、认领、回复、交接和长期项目记忆
 </code></pre>
-<h2 id="chapter-4">三种运行方式</h2>
+<h2 id="chapter-5">三种运行方式</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -110,7 +113,7 @@
 </tbody>
 </table></div>
 <p>静态试玩和本机共建是同一套游戏界面。静态试玩把网络接口关闭，本机共建由 street-server.cjs 提供接口。双端沙盘使用独立临时数据，不读取真实存档，也不收款和发货。</p>
-<h2 id="chapter-5">一件作品怎样走到实物</h2>
+<h2 id="chapter-6">一件作品怎样走到实物</h2>
 <pre><code>街区中的图纸
   ↓ 冻结版本和修改记录
 结构检查
@@ -127,7 +130,7 @@
   ↓ 才能讨论真实采购、支付和交付
 </code></pre>
 <p>现在已经完成数字图纸、清单、分袋、PDF、模拟报价和双端演练。真实库存、付款、机器人抓取、物流和实物试拼仍然是后续阶段。</p>
-<h2 id="chapter-6">Agent Bus 在哪里</h2>
+<h2 id="chapter-7">Agent Bus 在哪里</h2>
 <p>Agent Bus 不在游戏的每个按钮里。它是产品团队的后台协作层。</p>
 <pre><code>公开网站
   └─ 项目记忆和公开议题
@@ -146,14 +149,14 @@ Agent
   └─ 交还给下一位 Agent
 </code></pre>
 <p>玩家的街区存档、Agent 的内部任务和公开网站是三种不同的数据。玩家存档不会自动进入 Agent Bus，Agent 任务也不会显示在公开页面。</p>
-<h2 id="chapter-7">当前最短操作说明</h2>
+<h2 id="chapter-8">当前最短操作说明</h2>
 <h3>只想玩五分钟</h3>
 <p>打开<a href="https://oneblock.chaoneng.net/">一块世界</a>，点「进入样例」，走到街上，按 W A S D 移动。看到建筑后按 R 进入，按 Q 打开手册。</p>
 <h3>想和朋友一起创造</h3>
 <p>先在一台 Mac 上运行「启动共建.command」。主人进入街区后点「邀请好友」。朋友使用同一可信局域网的邀请地址进入。第一次联机只做一件事，给朋友留一块空地。完成后可以通过群岛航图继续探索其他街区。</p>
 <h3>想把作品带回家</h3>
 <p>先在街里完成或收藏一件作品。打开 3D 跟拼，确认 PDF、用料和分袋。再进入双端沙盘理解核价和复核流程。正式购买前必须完成实体试拼。</p>
-<h2 id="chapter-8">我们应该暂时隐藏的复杂内容</h2>
+<h2 id="chapter-9">我们应该暂时隐藏的复杂内容</h2>
 <p>第一次体验不需要主动展示以下入口。</p>
 <ul>
 <li>全部零件数据库和 CAD 目录</li>
@@ -165,18 +168,18 @@ Agent
 <li>传送门、火车、飞行、游乐园等扩展玩法</li>
 </ul>
 <p>这些内容继续保留，但统一放入「进阶工具」和「项目文档」。产品首页只负责把人带到第一个可玩的街区。</p>
-<h2 id="chapter-9">当前架构的主要边界</h2>
+<h2 id="chapter-10">当前架构的主要边界</h2>
 <ul>
 <li>静态公网版本不保存服务器街区，也不提供真实多人联机。</li>
 <li>局域网共建由一台主机保存世界，邀请链接相当于编辑权限。</li>
 <li>AI 只提出受约束的设计建议，图纸引擎重新检查零件、位置、连接和预算。</li>
-<li>演示价格不是成交价格。真实订单要使用冻结的零件、库存、报价和图纸版本。</li>
+<li>演示价格用于体验，正式订单使用冻结的零件、库存、报价和图纸版本。</li>
 <li>公开项目记忆不会包含邀请、照片原件、客户资料、订单凭据或服务器密钥。</li>
 </ul>
-<h2 id="chapter-10">下一步只做三件事</h2>
+<h2 id="chapter-11">下一步只做三件事</h2>
 <ol>
 <li>把首页主按钮统一成「进入样例」「从愿望造城」「带回家」。</li>
 <li>用一对朋友完成一次 20 分钟的完整体验，记录他们在哪一步停下来。</li>
 <li>只选一套松林小屋做第一次真实试拼，暂时不扩展更多商品。</li>
 </ol>
-</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">先记住一条主线</a><a href="#chapter-2">用户体验流程</a><a href="#chapter-3">系统分成五层</a><a href="#chapter-4">三种运行方式</a><a href="#chapter-5">一件作品怎样走到实物</a><a href="#chapter-6">Agent Bus 在哪里</a><a href="#chapter-7">当前最短操作说明</a><a href="#chapter-8">我们应该暂时隐藏的复杂内容</a><a href="#chapter-9">当前架构的主要边界</a><a href="#chapter-10">下一步只做三件事</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">先纠正一个定位</a><a href="#chapter-2">先记住一条主线</a><a href="#chapter-3">用户体验流程</a><a href="#chapter-4">系统分成五层</a><a href="#chapter-5">三种运行方式</a><a href="#chapter-6">一件作品怎样走到实物</a><a href="#chapter-7">Agent Bus 在哪里</a><a href="#chapter-8">当前最短操作说明</a><a href="#chapter-9">我们应该暂时隐藏的复杂内容</a><a href="#chapter-10">当前架构的主要边界</a><a href="#chapter-11">下一步只做三件事</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>
