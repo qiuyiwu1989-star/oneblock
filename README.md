@@ -2,7 +2,7 @@
 
 把我们一起搭的世界，带一块回家。
 
-[公开试玩](https://qiuyiwu1989-star.github.io/oneblock/)　·　[共创纪要](docs/共创纪要.md)　·　[Agent Bus](AGENTS.md)　·　[网站与部署](publish/README.md)　·　[生日街样例](海风生日街/先读我.md)
+[公开试玩](https://qiuyiwu1989-star.github.io/oneblock/)　·　[共创纪要](docs/共创纪要.md)　·　[Agent Bus](AGENTS.md)　·　[网站与部署](publish/README.md)　·　[生日街样例](海风生日街/先读我.md)　·　[产品架构一页版](docs/产品架构一页版.md)
 
 ## 先记住这一条主线
 
