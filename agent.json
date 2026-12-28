@@ -70,6 +70,12 @@
       "source": "docs/云端乐园.md"
     },
     {
+      "title": "一块世界 · 产品架构一页版",
+      "group": "游戏与社交",
+      "url": "docs/产品架构一页版.html",
+      "source": "docs/产品架构一页版.md"
+    },
+    {
       "title": "人工核价往返",
       "group": "实物工厂",
       "url": "docs/人工核价往返.html",

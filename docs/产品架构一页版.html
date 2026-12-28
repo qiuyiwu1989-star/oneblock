@@ -1,0 +1,285 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>一块世界 · 产品架构一页版 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/产品架构一页版.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>一块世界 · 产品架构一页版</h1>
+<h2 id="chapter-1">一句话</h2>
+<p><strong>一块世界是一个让人和朋友、AI 一起创造，并把作品带回现实的积木世界。</strong></p>
+<p>产品只围绕三件事展开。</p>
+<pre><code class="language-text">世界  →  创造  →  带回家
+</code></pre>
+<h2 id="chapter-2">一、用户看到的产品</h2>
+<h3>1. 世界</h3>
+<p>用户进入一个可以探索的积木世界。</p>
+<ul>
+<li>世界地图</li>
+<li>群岛和城市</li>
+<li>街区和房间</li>
+<li>朋友的作品</li>
+<li>AI 生成的地点</li>
+<li>任务、故事和活动</li>
+</ul>
+<p>第一版只开放一个可玩的街区。海风生日街是新手样例，不是产品边界。</p>
+<h3>2. 创造</h3>
+<p>用户在世界里创造内容。</p>
+<ul>
+<li>用一句话让小砌提出方案</li>
+<li>选择建筑、房间和装饰</li>
+<li>自由搭建和修改</li>
+<li>邀请朋友共同建设</li>
+<li>保存作品版本</li>
+<li>发布到自己的作品架</li>
+</ul>
+<h3>3. 带回家</h3>
+<p>用户把虚拟作品转换成现实方案。</p>
+<ul>
+<li>选择一栋建筑或一个房间</li>
+<li>查看真实积木图纸</li>
+<li>查看用料和缺件</li>
+<li>查看分袋步骤</li>
+<li>查看演示价格</li>
+<li>申请人工核价</li>
+<li>实物试拼后再进入正式订单</li>
+</ul>
+<h2 id="chapter-3">二、产品内部的四个系统</h2>
+<pre><code class="language-text">一块世界
+│
+├── 世界系统
+│   地图、街区、房间、人物、任务、社交
+│
+├── 创作系统
+│   AI、小砌、模块库、搭建器、版本管理
+│
+├── 实物系统
+│   零件库、图纸、清单、报价、分袋、说明书
+│
+└── 协作系统
+    Agent Bus、项目记忆、任务、审核、发布
+</code></pre>
+<h3>世界系统</h3>
+<p>负责让用户玩得下去。</p>
+<pre><code class="language-text">World
+  └── District
+       └── Plot
+            └── Building
+                 └── Room
+</code></pre>
+<p>第一版只需要一个 World、一个 District、八块 Plot 和几栋 Building。</p>
+<h3>创作系统</h3>
+<p>负责把愿望变成可以修改的作品。</p>
+<pre><code class="language-text">用户愿望
+  ↓
+小砌提出方案
+  ↓
+用户选择和锁定
+  ↓
+模块组合
+  ↓
+积木图纸
+  ↓
+版本保存
+</code></pre>
+<p>AI 提建议，规则引擎负责检查，用户负责确认。</p>
+<h3>实物系统</h3>
+<p>负责把作品变成可以复核的生产资料。</p>
+<pre><code class="language-text">作品版本
+  ↓
+结构检查
+  ↓
+BOM 用料清单
+  ↓
+库存和缺件
+  ↓
+报价草稿
+  ↓
+分袋图册
+  ↓
+人工试拼
+  ↓
+正式订单
+</code></pre>
+<p>当前先完成数字资料和人工试拼。真实机器人和自动发货放到后面。</p>
+<h3>协作系统</h3>
+<p>负责让项目可以持续开发。</p>
+<pre><code class="language-text">项目记忆
+  ↓
+Agent 读取背景
+  ↓
+认领任务
+  ↓
+提交结果
+  ↓
+审核和交接
+</code></pre>
+<p>Agent Bus 服务研发和运营团队，玩家不会直接看到它。</p>
+<h2 id="chapter-4">三、核心数据对象</h2>
+<p>整个产品先只需要管理五种对象。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World</td>
+<td>一个持续生成的世界</td>
+</tr>
+<tr>
+<td>Place</td>
+<td>世界中的街区、岛屿、城市或房间</td>
+</tr>
+<tr>
+<td>Work</td>
+<td>用户创造的一件作品</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>一件作品在某个时间点的冻结版本</td>
+</tr>
+<tr>
+<td>Order Draft</td>
+<td>根据 Version 生成的订单草稿</td>
+</tr>
+</tbody>
+</table></div>
+<p>关键关系如下。</p>
+<pre><code class="language-text">World
+  └── Place
+       └── Work
+            └── Version
+                 ├── Brick BOM
+                 ├── Build Steps
+                 ├── Price Draft
+                 └── Order Draft
+</code></pre>
+<p>朋友共建的是同一个 World。用户下单引用的是一个固定 Version。这样世界可以继续变化，已经确认的作品仍然可以复现。</p>
+<h2 id="chapter-5">四、三个用户入口</h2>
+<p>首页只需要三个主按钮。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>按钮</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>进入世界</td>
+<td>进入当前世界和最近街区</td>
+</tr>
+<tr>
+<td>开始创造</td>
+<td>让小砌帮忙设计，或直接搭建</td>
+</tr>
+<tr>
+<td>带回家</td>
+<td>查看作品、图纸、用料和实体流程</td>
+</tr>
+</tbody>
+</table></div>
+<p>照片工坊、零件库、商家后台、Agent Bus、论文和模具研究都放进二级入口。</p>
+<h2 id="chapter-6">五、三个最重要的用户流程</h2>
+<h3>新用户流程</h3>
+<pre><code class="language-text">打开网站
+  ↓
+进入海风生日街
+  ↓
+走动和找信
+  ↓
+看到一栋喜欢的建筑
+  ↓
+点击开始创造
+</code></pre>
+<h3>创作者流程</h3>
+<pre><code class="language-text">写一句愿望
+  ↓
+查看小砌方案
+  ↓
+锁定喜欢的部分
+  ↓
+邀请朋友修改
+  ↓
+保存为作品
+</code></pre>
+<h3>实物流程</h3>
+<pre><code class="language-text">打开作品
+  ↓
+查看图纸和 3D 跟拼
+  ↓
+查看用料和演示价格
+  ↓
+申请人工核价
+  ↓
+实物试拼
+  ↓
+确认订单
+</code></pre>
+<h2 id="chapter-7">六、当前版本应该保留什么</h2>
+<h3>必须保留</h3>
+<ul>
+<li>一个世界入口</li>
+<li>一个可以走动的街区</li>
+<li>小砌造城</li>
+<li>自由搭建</li>
+<li>朋友邀请</li>
+<li>作品保存</li>
+<li>图纸和材料篮</li>
+<li>PDF 说明书</li>
+<li>项目记忆和 Agent Bus</li>
+</ul>
+<h3>暂时放到后面</h3>
+<ul>
+<li>NFT</li>
+<li>公开土地交易</li>
+<li>大型创作者市场</li>
+<li>多人公网服务器</li>
+<li>自动机器人拣货</li>
+<li>自动支付和物流</li>
+<li>自研模具</li>
+<li>全量 AI 生成世界</li>
+<li>复杂经济系统</li>
+</ul>
+<p>这些内容可以继续研究，但不会影响第一版产品跑通。</p>
+<h2 id="chapter-8">七、最小团队分工</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>只负责一件事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>世界与游戏</td>
+<td>让玩家愿意进入和回来</td>
+</tr>
+<tr>
+<td>AI 与创作</td>
+<td>让玩家更容易创造</td>
+</tr>
+<tr>
+<td>积木与结构</td>
+<td>让作品稳定、好看、可复建</td>
+</tr>
+<tr>
+<td>实物与履约</td>
+<td>让一件作品真的能拼出来</td>
+</tr>
+<tr>
+<td>Agent Bus</td>
+<td>让团队持续协作和交接</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapter-9">八、第一阶段的完成标准</h2>
+<p>一对朋友可以在 20 分钟内完成下面的事情。</p>
+<ol>
+<li>进入同一个街区。</li>
+<li>看懂街区里的建筑和空地。</li>
+<li>共同修改一块地。</li>
+<li>保存一件作品。</li>
+<li>查看这件作品的图纸、用料和演示价格。</li>
+<li>知道下一步如何进行实体试拼。</li>
+</ol>
+<p>如果这六件事跑通，产品主干就成立了。其他功能再逐步加入。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">一句话</a><a href="#chapter-2">一、用户看到的产品</a><a href="#chapter-3">二、产品内部的四个系统</a><a href="#chapter-4">三、核心数据对象</a><a href="#chapter-5">四、三个用户入口</a><a href="#chapter-6">五、三个最重要的用户流程</a><a href="#chapter-7">六、当前版本应该保留什么</a><a href="#chapter-8">七、最小团队分工</a><a href="#chapter-9">八、第一阶段的完成标准</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>
