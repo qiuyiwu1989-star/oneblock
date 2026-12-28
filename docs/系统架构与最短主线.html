@@ -1,15 +1,15 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>一块世界 · 产品主线与系统架构 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
 <nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
 <main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/系统架构与最短主线.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>一块世界 · 产品主线与系统架构</h1>
-<p>这份文档用来回答两个问题。第一次使用时应该怎么走，系统内部各部分怎样连接。</p>
+<p>这份文档用来回答两个问题。第一次使用时应该怎么走，系统内部各部分怎样连接。\n\n## 先纠正一个定位\n\n<strong>产品不是一条街，而是一块会不断生长的世界。</strong>「我的第一条街」只是第一章、第一张样例地图和最小可玩单元。它用一条可走动、可进入、可邀请朋友的街，把世界的核心能力集中展示出来。\n\n世界的层级应该是「世界 → 群岛 → 城市 → 街区 → 地块 → 建筑 → 房间」。玩家可以从一条街开始，也可以继续去别的岛、别的城市和别人的作品。</p>
 <h2 id="chapter-1">先记住一条主线</h2>
 <p>用户第一次只需要完成四件事。</p>
-<p><strong>进入一条街 → 和小砌造一条街 → 邀请朋友一起改 → 把一件作品带回家</strong></p>
+<p><strong>进入一块世界 → 在一个街区开始创造 → 邀请朋友一起改 → 把一件作品带回家</strong></p>
 <p>第一次体验不需要理解零件库、服务器、Agent Bus、分袋和订单。那些内容在主线完成后再出现。</p>
 <h2 id="chapter-2">用户体验流程</h2>
 <pre><code>开始页
   ↓
-选择「从愿望造城」或打开「海风生日街」样例
+选择「从愿望造城」或打开「海风生日街」样例街区
   ↓
 进入街区
   ├─ 走动、进屋、找信、看建筑
@@ -18,7 +18,7 @@
   ↓
 邀请朋友
   ├─ 同一台设备轮流玩
-  └─ 可信局域网启动共建后，朋友进入同一条街
+  └─ 可信局域网启动共建后，朋友进入同一街区
   ↓
 完成一件共同作品
   ↓
@@ -38,8 +38,8 @@
 </thead>
 <tbody>
 <tr>
-<td>进入样例</td>
-<td>直接进入「海风生日街」</td>
+<td>进入世界</td>
+<td>先进入一个可玩的街区</td>
 <td>立刻看到完整街景和三封信</td>
 </tr>
 <tr>
@@ -99,7 +99,7 @@
 <td>本机共建</td>
 <td>主人和同一局域网的朋友</td>
 <td>主机的 ~/.brick-street</td>
-<td>同一条街共建、邀请、同步、可选本机 AI</td>
+<td>同一世界里的街区共建、邀请、同步和可选本机 AI</td>
 </tr>
 <tr>
 <td>双端沙盘</td>
@@ -150,7 +150,7 @@ Agent
 <h3>只想玩五分钟</h3>
 <p>打开<a href="https://oneblock.chaoneng.net/">一块世界</a>，点「进入样例」，走到街上，按 W A S D 移动。看到建筑后按 R 进入，按 Q 打开手册。</p>
 <h3>想和朋友一起创造</h3>
-<p>先在一台 Mac 上运行「启动共建.command」。主人进入街区后点「邀请好友」。朋友使用同一可信局域网的邀请地址进入。第一次联机只做一件事，给朋友留一块空地。</p>
+<p>先在一台 Mac 上运行「启动共建.command」。主人进入街区后点「邀请好友」。朋友使用同一可信局域网的邀请地址进入。第一次联机只做一件事，给朋友留一块空地。完成后可以通过群岛航图继续探索其他街区。</p>
 <h3>想把作品带回家</h3>
 <p>先在街里完成或收藏一件作品。打开 3D 跟拼，确认 PDF、用料和分袋。再进入双端沙盘理解核价和复核流程。正式购买前必须完成实体试拼。</p>
 <h2 id="chapter-8">我们应该暂时隐藏的复杂内容</h2>
@@ -164,7 +164,7 @@ Agent
 <li>论文、发行研究和模具设计</li>
 <li>传送门、火车、飞行、游乐园等扩展玩法</li>
 </ul>
-<p>这些内容继续保留，但统一放入「进阶工具」和「项目文档」。产品首页只负责把人带到第一条街。</p>
+<p>这些内容继续保留，但统一放入「进阶工具」和「项目文档」。产品首页只负责把人带到第一个可玩的街区。</p>
 <h2 id="chapter-9">当前架构的主要边界</h2>
 <ul>
 <li>静态公网版本不保存服务器街区，也不提供真实多人联机。</li>
