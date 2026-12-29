@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>异形件设计与制造路线 · 一块世界</title><link rel="stylesheet" href="../site.css"></head><body>
+<nav class="wrap"><a class="logo" href="../index.html"><i class="brick"></i>一块世界</a><div class="tabs"><a href="../index.html" >游玩</a><a href="../memory.html" aria-current="page">项目记忆</a><a href="../bus.html" >Agent Bus</a><a href="https://github.com/qiuyiwu1989-star/oneblock">GitHub ↗</a></div></nav>
+<main><div class="wrap"><a href="../memory.html">← 文档目录</a>　<a href="../docs/异形件设计与制造路线.md">原始 Markdown</a><div class="layout"><article class="sheet"><h1>异形件设计与制造路线</h1>
+<p>异形件用于让一块世界拥有拱门、斜坡、悬挑屋檐、跨缝桥和其他标准矩形件难以表达的形状。它是世界的扩展能力，不应成为每个作品都必须理解的复杂入口。</p>
+<h2 id="chapter-1">设计原则</h2>
+<ol>
+<li><strong>先接口，再外形。</strong> 底部连接点、方向、可拆卸路径和顶部是否允许继续叠接，先于曲线和装饰。</li>
+<li><strong>用形状家族复用。</strong> 先做拱门、斜坡、悬挑屋檐、跨缝桥四个家族。每个家族只改变宽、进深、高度和颜色，避免生成无法复建的孤例。</li>
+<li><strong>标准件优先。</strong> 如果标准件或多件组合能稳定表达形状，就先使用标准件。只有重复出现的结构问题、安装问题或识别问题，才进入自研件评审。</li>
+<li><strong>虚拟和实物共用版本。</strong> 游戏里的外形、接口和版本号，必须能导出成设计 JSON，之后再关联 CAD、材料、试制记录和报价。</li>
+</ol>
+<h2 id="chapter-2">最小数据</h2>
+<pre><code class="language-json">{
+  &quot;schema&quot;: &quot;oneblock.shape.v1&quot;,
+  &quot;id&quot;: &quot;OWN-SHAPE-ARCH&quot;,
+  &quot;grid&quot;: {&quot;stud_pitch_mm&quot;: 8, &quot;plate_height_mm&quot;: 3.2},
+  &quot;interfaces&quot;: {&quot;bottom&quot;: &quot;standard_stud&quot;, &quot;top&quot;: &quot;standard_stud&quot;, &quot;mirror&quot;: false},
+  &quot;review&quot;: {&quot;digital_check&quot;: &quot;pass&quot;, &quot;prototype&quot;: &quot;required&quot;, &quot;mold&quot;: &quot;not_started&quot;}
+}
+</code></pre>
+<p>数字设计台只做参数化预览、接口提醒和版本导出。8 mm 节距和 3.2 mm 板高来自当前尺寸参考，不能当作模具尺寸、公差或扣合力结论。</p>
+<h2 id="chapter-3">从形状到实体</h2>
+<pre><code class="language-text">参数化设计
+  ↓
+连接、碰撞、边界和装配路径检查
+  ↓
+树脂打印外形样件
+  ↓
+拟量产材料与颜色的样件
+  ↓
+尺寸、翘曲、装入力、拔出力和拼拆寿命
+  ↓
+模厂 DFM 评审、单腔试模、批次留样
+  ↓
+材料、适龄性、认证、知识产权和包装审查
+  ↓
+冻结版本后进入 BOM、分袋和报价
+</code></pre>
+<p>打印件只能筛选外形、手指可达性和干涉。它不能证明量产材料的扣合性能，也不能直接交付儿童。跨缝件要同时记录相邻地块坐标、方向和两边的版本，单独列入跨缝袋。</p>
+<h2 id="chapter-4">产品中的位置</h2>
+<ul>
+<li><strong>世界层</strong>只显示形状名称和用途，例如“拱门”“屋檐”“跨缝桥”。玩家先把它当作可使用的建筑部件。</li>
+<li><strong>创作层</strong>允许 AI 建议形状家族和参数，规则引擎检查接口、支撑、碰撞、预算和最大件数。AI 不能直接冻结制造版本。</li>
+<li><strong>实物层</strong>显示标准组合、异形件原型、试拼状态和价格状态。自研件没有合格批次前，价格只能显示为“待核价”。</li>
+<li><strong>发行层</strong>每一件自研件都要有自有 SKU、版本、图纸、材料、颜色、模穴和批次。不得填写第三方 Element ID，也不得暗示获得 LEGO 认证或背书。</li>
+</ul>
+<h2 id="chapter-5">首轮建议</h2>
+<p>先把设计台中的拱门和跨缝桥做成两件内部样件。拱门验证视觉价值和重复使用，跨缝桥验证是否真的比标准薄板组合更稳、更省分拣。若标准件已经能稳定解决问题，就保留标准件方案，把模具预算留给真正高频的结构。</p>
+<p>相关依据见<a href="../docs/自研件与模具.html">自研件与模具</a>、<a href="../docs/积木组合算法实验.html">积木组合算法实验</a>、<a href="../docs/尺寸依据.html">尺寸依据</a>和<a href="../docs/从样品到首单.html">从样品到首单</a>。</p>
+</article><aside class="sheet"><b>本篇导航</b><a href="#chapter-1">设计原则</a><a href="#chapter-2">最小数据</a><a href="#chapter-3">从形状到实体</a><a href="#chapter-4">产品中的位置</a><a href="#chapter-5">首轮建议</a><a href="../bus.html">进入 Agent Bus →</a></aside></div></div></main><footer><div class="wrap tabs"><b>OneBlock</b><a href="../docs/共创纪要.html">共创纪要</a><a href="../agent.json">Agent 索引</a><a href="../README.html">项目手册与出处</a><a href="#">回到顶部 ↑</a></div></footer><script src="../site.js"></script></body></html>

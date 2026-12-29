@@ -190,6 +190,12 @@
       "source": "docs/尺寸依据.md"
     },
     {
+      "title": "异形件设计与制造路线",
+      "group": "游戏与社交",
+      "url": "docs/异形件设计与制造路线.html",
+      "source": "docs/异形件设计与制造路线.md"
+    },
+    {
       "title": "扫码共建",
       "group": "开发与测试",
       "url": "docs/扫码共建.html",
