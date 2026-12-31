@@ -22,6 +22,7 @@ nav a:hover,.help a:hover,footer a:hover{color:#00896f}
 h1{font-size:clamp(44px,5.25vw,77px);line-height:1.18;white-space:nowrap;letter-spacing:-.04em;font-weight:1000;margin:16px 0 19px;text-shadow:1px 3px #fff}
 #lead{font-size:clamp(16px,1.34vw,20px);max-width:23em;line-height:1.85;font-weight:550;text-wrap:pretty;color:#315963}
 .join{gap:15px;margin-top:32px}
+.plainStart{color:var(--teal);font-weight:800;padding:10px 4px;align-self:center}.plainStart:hover{text-decoration:underline}
 .postcard{position:relative;transform:rotate(1.6deg);border:2.5px solid var(--ink);padding:8px;border-radius:28px;background:#fffdf3;box-shadow:0 6px var(--ink),0 16px 23px #14435620}
 #sceneLink{display:block;overflow:hidden;border-radius:19px}#scene{width:100%;aspect-ratio:1.63;object-fit:cover;object-position:50% 54%;touch-action:pan-y pinch-zoom;transition:transform .4s}
 #scene:hover{transform:scale(1.025)}
@@ -113,6 +114,12 @@ footer.wrap{padding:28px 0;gap:27px;font-size:14px}footer b{margin-right:auto}fo
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .mobileReal{display:none}
+.quickCards{grid-template-columns:minmax(220px,1fr) minmax(220px,1.6fr)}
+.quickCardsInner{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.moreSteps{min-width:0}.moreSteps summary{display:flex;align-items:center;min-height:100%;padding:18px 17px;border:1.5px solid #aec3b9;border-radius:17px;background:#fffefb;box-shadow:0 3px #b6cbc08f;font-weight:800;cursor:pointer}.moreSteps[open] summary{border-radius:17px 17px 0 0;box-shadow:none}
+.quickCard:first-child{background:#fff5c9;border-color:#173c46}
+@media(max-width:840px){.quickCards{grid-template-columns:1fr}.quickCardsInner{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.quickCardsInner{gap:7px}.moreSteps summary{padding:13px 11px;min-height:48px}}
 .printTitle{font-size:20px;margin:25px 0 15px}
 .printFiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .printFiles a{display:flex;gap:6px;justify-content:space-between;align-items:center;padding:13px 15px;border:1px solid #ffffff57;background:#ffffff09;border-radius:15px}
