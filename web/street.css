@@ -235,6 +235,9 @@ body.build #header{display:none}.fill{width:100%}.small{font-size:12px;padding:6
 #explore{display:flex;position:absolute;right:var(--p);top:calc(78px + var(--p));gap:8px}
 .indoors #explore,.indoors #welcome,.build #welcome{display:none}
 #explore button{font-size:14px;min-height:38px;gap:7px;box-shadow:var(--shadow);border-radius:18px;padding:7px 14px}
+#moreTools{background:#173b55d9;color:#fff;border:1px solid #ffffff42}
+body.simple-ui #explore #kits,body.simple-ui #explore #beyond,body.simple-ui #views,body.simple-ui #localTime,body.simple-ui #postOffice,body.simple-ui #market{display:none}
+body.simple-ui #moreTools{background:#fff6cf;color:#183349}
 #beyond{background:#102c42ef;color:#fffcf1;border:1px solid #ffffff47}
 #beyond svg{color:#aee5ff}
 #coordinates{color:#fae6aa;font-size:12px;max-width:96px;overflow:hidden;text-overflow:ellipsis}

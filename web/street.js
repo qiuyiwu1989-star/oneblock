@@ -896,6 +896,7 @@ const calls={
  ...aid.calls,...kitRoom.calls,...rooms.calls,...roads.calls,...islands.calls,...miniature.calls,...homeStudio.calls,door:()=>portal.visit(game.near())||park.visit(game.near())||postRide.visit(game.near())||homeStudio.visit(game.near())||rooms.calls.door(),
  mission,carry:c=>carry(+c),deliver,'find-flowers':()=>{hide();game.teleport(lots[player.carry?0:1]);mission()},
  close:hide,invite,copy:copyInvite,help:()=>discovery.open(),controls,orders,person:customize,map:()=>atlas(),mini:()=>atlas(),new:()=>atlas(true),select:shortcut,view:shortcut,
+ moreTools:()=>{const simple=document.body.classList.toggle('simple-ui');document.body.classList.toggle('advanced-ui',!simple);const b=$('#moreTools');if(b){b.setAttribute('aria-expanded',String(!simple));b.title=simple?'显示更多工具':'收起更多工具';b.querySelector('span').textContent=simple?'更多':'收起'}},
  reset:()=>game.reset(),overview:()=>rooms.overview(),bird:()=>{hide();game.overview()},connect:async()=>{hide();if(await connect())invite()},
  go:()=>{hide();game.teleport(lots[selected.key])},build:i=>start(lots[i]),see:i=>inspect(lots[i]),finish,
  part:id=>{partId=id;turn=0;tool='add';if(!B.ids(id,color).length)color=B.swatches.find(c=>B.ids(id,c).length);trayDraw()},
